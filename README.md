@@ -1,0 +1,25 @@
+# Six Exact Laws Cap Supercurrent and Set Voltage Floors in 3D Ginzburg-Landau Superconductors
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-25)  
+**Permanent record:** https://mathpreprints.org/GVBCD.SFRCS  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25640502  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25640501
+
+## Abstract
+
+Classical exact supercurrent ceilings in Ginzburg–Landau (GL) theory cover 1D uniform wires (J_dep = 2/(3√3)), finite-L/ξ 1D bridges, short links (Aslamazov–Larkin I_c R_n), and 1D thin rings. We prove six exact, smoothness-free supercurrent ceilings and voltage/dissipation floors for weak H¹ ∩ L^∞ solutions of 3D nonlinear GL and time-dependent GL (TDGL) equations on bounded Lipschitz domains with separated contacts, inhomogeneity, anisotropy, total field A = A_ext + A_self (κ ∈ (0, ∞)), and 3D vortices. Two weak identities—a gauge-shift identity and a corner-safe harmonic-foliation inequality requiring no boundary smoothness or division by |ψ|—yield: (i) a depairing–Josephson family attaining 1.000000 sharpness in long-wire and zero-field, insulating-wall (Γ_R = ∅), constant-trace short-bridge (homothetic diam Ω ≪ ξ) limits; (ii) a ceiling |I| ≤ (2/(3√3)) A (1 − λ₁^Bloch(A))₊^{3/2} on homogeneous isotropic gauge-periodic conductors plus finite-length collar, capturing bulk H_{c2} and surface/corner sheaths (smooth limit H_{c3}/H_{c2} → Θ₀⁻¹ ≈ 1.695); (iii) a sharp-corner and bottleneck law from conductance G_M; (iv) fixed-stiffness, fixed-A pinning monotonicity, exact sheet/wire anisotropy, and exponential 3D SNS decay; (v) a 3D ring ceiling giving I = 0 at half-integer flux in the 1D thin-ring limit (R ≤ (1/2)ξ, hole-confined flux); and (vi) dynamic TDGL floors (|V̄| ≥ R_n (|Ī| − I_bound)₊ for NSN/Robin; static-A power floors for banks) amid vortices and phase slips. Across six numerical suites (to 45,000 voxels), zero violations occur; 18 cryogenic datasets serve as scale references.
+
+## Contents
+
+- `paper/superconductor_current_law_v1.pdf`: the paper (v1, 27 pages).
+- `paper/superconductor_current_law_v1.tex`: its LaTeX source.
+- `paper/figure_law.pdf, paper/figure_data.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

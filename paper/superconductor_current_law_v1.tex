@@ -1,0 +1,1069 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{graphicx,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Six Exact Laws Cap Supercurrent and Set Voltage Floors in 3D Ginzburg-Landau Superconductors},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bn}{\hat{\mathbf{n}}}
+\newcommand{\be}{\hat{\mathbf{e}}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bomega}{\boldsymbol{\omega}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\newcommand{\psih}{\psi_{\mathrm{harm}}}
+\newcommand{\lammix}{\lambda_1^{\mathrm{mix}}}
+\newcommand{\lambloch}{\lambda_1^{\mathrm{Bloch}}}
+\newcommand{\lamneu}{\lambda_1^{\mathrm{Neu}}}
+\newcommand{\lamnsn}{\lambda_1^{\mathrm{NSN}}}
+\newcommand{\mumix}{\mu_1^{\mathrm{mix}}}
+\newcommand{\mubloch}{\mu_1^{\mathrm{Bloch}}}
+\newcommand{\Idep}{I_{\mathrm{dep}}}
+\newcommand{\Jdep}{J_{\mathrm{dep}}}
+\newcommand{\Rn}{R_n}
+
+\title[Six Exact Laws for 3D Ginzburg--Landau Superconductors]{Six Exact Laws Cap Supercurrent and Set Voltage Floors in 3D Ginzburg--Landau Superconductors}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q56, 82D55; Secondary 35B45, 35P15}
+\keywords{Ginzburg--Landau equations, time-dependent Ginzburg--Landau, depairing current, critical current, surface superconductivity, Little--Parks effect, voltage floor}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25640502}{December 25, 2026, 20:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GVBCD.SFRCS}{mathpreprints.org/GVBCD.SFRCS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Classical exact supercurrent ceilings in Ginzburg--Landau (GL) theory cover 1D uniform wires ($J_{\mathrm{dep}}=\frac{2}{3\sqrt{3}}$), finite-$L/\xi$ 1D bridges, short links (Aslamazov--Larkin $I_c R_n$), and 1D thin rings. We prove six exact, smoothness-free supercurrent ceilings and voltage/dissipation floors for weak $H^1\cap L^\infty$ solutions of 3D nonlinear GL and time-dependent GL (TDGL) equations on bounded Lipschitz domains with separated contacts, inhomogeneity, anisotropy, total field $\mathbf{A}=\mathbf{A}_{\mathrm{ext}}+\mathbf{A}_{\mathrm{self}}$ ($\kappa\in(0,\infty)$), and 3D vortices. Two weak identities---a gauge-shift identity and a corner-safe harmonic-foliation inequality requiring no boundary smoothness or division by $|\psi|$---yield: (i) a depairing--Josephson family attaining $1.000000$ sharpness in long-wire and zero-field, insulating-wall ($\Gamma_R=\emptyset$), constant-trace short-bridge (homothetic $\mathrm{diam}\,\Omega\ll\xi$) limits; (ii) a ceiling $|I|\le \frac{2}{3\sqrt{3}} A(1-\lambda_1^{\mathrm{Bloch}}(\mathbf{A}))_+^{3/2}$ on homogeneous isotropic gauge-periodic conductors plus finite-length collar, capturing bulk $H_{c2}$ and surface/corner sheaths (smooth limit $H_{c3}/H_{c2}\to\Theta_0^{-1}\approx 1.695$); (iii) a sharp-corner and bottleneck law from conductance $G_{\mathbf{M}}$; (iv) fixed-stiffness, fixed-$\mathbf{A}$ pinning monotonicity, exact sheet/wire anisotropy, and exponential 3D SNS decay; (v) a 3D ring ceiling giving $I=0$ at half-integer flux in the 1D thin-ring limit ($R\le\frac{1}{2}\xi$, hole-confined flux); and (vi) dynamic TDGL floors ($|\overline{V}|\ge R_n(|\overline{I}|-I_{\mathrm{bound}})_+$ for NSN/Robin; static-$\mathbf{A}$ power floors for banks) amid vortices and phase slips. Across six numerical suites (to $45{,}000$ voxels), zero violations occur; 18 cryogenic datasets serve as scale references.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GVBCD.SFRCS}{mathpreprints.org/GVBCD.SFRCS} and \href{https://github.com/david44hello/paper_superconductor_current_law/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 20:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25640502}{doi:10.5281/zenodo.25640502} (latest \href{https://doi.org/10.5281/zenodo.25640501}{25640501}) \textperiodcentered{} \href{https://github.com/david44hello/paper_superconductor_current_law/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+The maximum dissipationless electrical current $I_c$ that a superconductor can carry sets the engineering envelope of high-field accelerator and fusion magnets, superconducting nanowire single-photon detectors (SNSPDs), superconducting quantum circuits, and nanoscale weak links \cite{tinkham2004,likharev1979,frasca2019}. Within Ginzburg--Landau (GL) theory \cite{ginzburg1950,degennes1966,du1992}, two classic analytical benchmarks anchor opposite geometric extremes:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item In an infinitely long, uniform, zero-field one-dimensional (1D) wire, Ginzburg \cite{ginzburg1958} (and Bardeen \cite{bardeen1962} microscopically) showed that the supercurrent density cannot exceed the bulk depairing density
+  \begin{equation}
+    J_{\mathrm{dep}} = \frac{2}{3\sqrt{3}} \le 0.3850 \qquad \left(J_{\mathrm{dep}}^{\mathrm{SI}} = \frac{\Phi_0}{3\sqrt{3}\pi\mu_0\lambda^2\xi} \text{ in SI units}\right).
+    \label{eq:jdep_intro}
+  \end{equation}
+  \item In a vanishingly short constriction ($L \ll \xi$) between wide superconducting banks, Aslamazov and Larkin \cite{aslamazov1969} showed that the GL equation reduces to Laplace's equation, giving a Josephson critical current proportional to the normal-state conductance $G_{\mathrm{phys}} = R_n^{-1}$, with universal $I_c R_n$ product (see Table~\ref{tab:si} and \cite{likharev1979}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure_law.pdf}
+\caption{Verification of Theorems~\ref{thm:master}--\ref{thm:tdgl} across all six physical regimes. \textbf{(a)} Theorem~\ref{thm:master}: 1D exact first-integral crossover ($L/\xi \in [0.05, 200]$, ceiling within $1.0001\times$--$1.111\times$) and 3D Dayem bridges ($L/\xi\in[0.6,8.0]$, Newton residual $\le 6.37\times 10^{-14}$, $1.081\times$--$1.397\times$). \textbf{(b)} Theorem~\ref{thm:magnetic}: converged 3D magnetic slab ($60\times 40\times 10$, $\bB\parallel\hat{\mathbf{z}}$, $B/H_{c2}\in[0,1.75]$, 0--21 vortices, maximizing-twist relative residual $\le 8.84\times 10^{-7}$, worst-all-twist $\le 2.13\times 10^{-5}$) tracking bulk suppression and surface-sheath localization up to the discrete $h=0.20$ Peierls-operator threshold $H_{c3}^{(h=0.20)}\approx 1.714\,H_{c2}$ (continuum flat-face limit $\Theta_0^{-1}H_{c2}\approx 1.695\,H_{c2}$ as $h\to 0$; inset: $|\psi|_{\mathrm{edge}}/|\psi|_{\mathrm{bulk}}$ on superconducting fields rising to $39.9\times$ at $1.60\,H_{c2}$, with normal state $|\psi|<10^{-12}$ at $1.75\,H_{c2}$). \textbf{(c)} Theorems~\ref{thm:bends} and~\ref{thm:inhom}: 3D sharp bends and notched constriction (Newton residual $\le 4.41\times 10^{-14}$, $70.6\%$--$93.7\%$ saturation), 3D pinning monotonicity ($f_{\mathrm{pin}}\in[0,0.458]$, rel.\ res.\ $\le 9.78\times 10^{-11}$), and 3D SNS exponential decay ($L_N/\xi_N\in[0.5,6.0]$ vs.\ exact Theorem~\ref{thm:inhom}(c) ceiling). \textbf{(d)} Theorems~\ref{thm:ring} and~\ref{thm:tdgl}: 3D Little--Parks rings ($R=0.75\xi$ oscillating and $R=0.48\xi$ exact $I=0$ destruction at $\Phi/\Phi_0=0.5, 1.5$) and dynamic 3D TDGL voltage floor $|\overline{V}| \ge R_n(|\overline{I}|-I_{\mathrm{bound}}^{\mathrm{NSN}})_+$ with phase-slip oscillation bars.}
+\label{fig:law}
+\end{figure}
+
+Alongside classical 1D exact solutions for finite-$L/\xi$ bridges \cite{likharev1979} and 1D thin Little--Parks rings \cite{little1962}, almost every real three-dimensional (3D) superconducting device lies beyond 1D: finite-length 3D Dayem bridges \cite{vijay2010}, sharp $90^\circ$ and $180^\circ$ bends exhibiting London-model and GL current crowding \cite{clem2011,jonsson2022,henrich2012,hortensius2012}, Type-II conductors threaded by dense 3D Abrikosov vortex lattices in applied and self-generated magnetic fields up to the bulk upper critical field $H_{c2}$ and Saint-James--de Gennes surface sheath field $H_{c3}$ \cite{saintjames1963,fournais2006,fournais2010,sandier2007}, nanostructured pinning landscapes \cite{sadovskyy2015,talantsev2015}, layered anisotropic cuprates \cite{nawaz2013}, multiply connected Little--Parks rings \cite{little1962}, normal-metal SNS junctions, and dissipative time-dependent states governed by phase-slip oscillations and vortex flow \cite{kramer1977,rubinstein2010}.
+
+In mathematical GL theory, landmark theorems establish the breakdown of superconductivity above $H_{c3}$ \cite{giorgi1999,fournais2006,fournais2010}, the energy of vortex configurations \cite{sandier2007}, and the global stability of the normal state under sufficiently large applied electric current $I \gg 1$ \cite{almog2008,almog2014}. However, to our knowledge no prior work establishes an explicit, smoothness-free framework of quantitative upper bounds on the steady supercurrent $I$ in arbitrary 3D Lipschitz geometries whose bounds collectively: (a) achieve exact $1.000000$ sharpness in both the Ginzburg depairing limit ($L/\xi\to\infty$) and the zero-field Aslamazov--Larkin short-bridge limit ($L/\xi\to 0$), (b) incorporate arbitrary total magnetic fields $\bA = \bA_{\mathrm{ext}} + \bA_{\mathrm{self}}$ and arbitrary 3D vortices via the ground magnetic Schr{\"o}dinger eigenvalue $\lambda_1(\bA)$, (c) hold on sharp re-entrant 3D corners without $C^2$ smoothness assumptions, and (d) extend rigorously to quantitative lower bounds on the time-averaged voltage $\overline{V}$ and Joule dissipation $\overline{P_{\mathrm{Joule}}}$ in dynamic 3D TDGL solutions.
+
+\medskip
+\noindent\textbf{Core mechanism and main results.}
+Why can a single elementary framework govern all six regimes? The steady 3D GL equation has a hidden structural rigidity: multiplying its weak form by $\chi^2\psi^*$ (for a real cutoff $\chi$ vanishing on the current contacts) and completing a covariant square with a gauge-shift vector field $\bomega$ produces an exact identity (Lemma~\ref{lem:masterA}) in which the current projection $2\int_\Omega \chi^2\bomega\cdot\bJ\,dV$ plus the shifted kinetic energy $\int_\Omega |\bD_{\bomega}(\chi\psi)|_{\bM}^2\,dV$ equals a pure local concave quadratic functional of $|\psi|^2$. Because the identity never divides by $|\psi|$ and never differentiates $\arg\psi$, it remains exact across arbitrarily complicated 3D vortex cores, phase singularities, and finite-$\kappa$ self-fields. Bounding the kinetic energy from below by the ground magnetic Schr{\"o}dinger eigenvalue $\lambda_1$ and maximizing the concave quadratic pointwise over $|\psi|^2 \in [0, M_\infty^2]$ immediately yields exact, closed-form ceilings. A complementary weak harmonic-foliation inequality (Lemma~\ref{lem:masterB}), using a $\delta$-cutoff argument on the normal-state potential $\psih$, removes all $C^2$ corner-regularity assumptions and yields a parameter-free bound directly in terms of the normal-state conductance $G_{\bM}$ even when $|\nabla\psih|=\infty$ at sharp re-entrant corners.
+
+From these two weak identities we establish six theorems:
+\begin{enumerate}[label=\textbf{Theorem~\arabic*},leftmargin=*,nosep]
+  \item[\textbf{Theorem~\ref{thm:master}}] (\emph{Universal 3D Depairing--Josephson Master Law}): Provides a unified family of three ceilings---a gauge-shift ceiling \eqref{eq:T1a}, a corner-safe harmonic-conductance ceiling \eqref{eq:T1b}--\eqref{eq:T1bprime}, and a zero-field torsion ceiling \eqref{eq:T1c}---attaining exact $1.000000$ sharpness both as $L/\xi\to 0$ (Aslamazov--Larkin at $\bA=\mathbf{0}$, $\Gamma_R=\emptyset$, $\rho_0=\rho_1=1$; Theorem~\ref{thm:master}(c)) and as $L/\xi\to\infty$ (Ginzburg depairing; Theorem~\ref{thm:master}(d)).
+  \item[\textbf{Theorem~\ref{thm:magnetic}}] (\emph{3D Magnetic-Field Suppression and Self-Field Stability}): Proves $|I|\le \frac{2}{3\sqrt{3}} A(1-\lambloch(\bA))_+^{3/2}$ on homogeneous isotropic gauge-periodic 3D conductors, with an explicit finite-length collar correction \eqref{eq:T2bprime}, automatic coverage of bulk $H_{c2}$ and surface/corner sheaths up to $H_{c3}(\Omega)$ (smooth-surface large-domain limit $H_{c3}(\Omega)/H_{c2}\to\Theta_0^{-1}\approx 1.695$; Corollary~\ref{cor:hc2hc3}), and explicit finite-$\kappa$ self-field stability (Corollary~\ref{cor:selffield}).
+  \item[\textbf{Theorem~\ref{thm:bends}}] (\emph{Sharp Bends, Current Crowding, and Bottlenecks}): Proves that the harmonic ceiling holds verbatim at sharp $90^\circ$/$180^\circ$ corners and finite-width slits, and that any cleanly separating bottleneck subdomain $U\subset\Omega$ (with $\Omega\setminus\overline{U}=\Omega_0\sqcup\Omega_1$ and separated cuts $\overline{\Sigma_0}\cap\overline{\Sigma_1}=\emptyset$, excluding external bypass paths) independently caps $I$ via the trace-modulus ceilings irrespective of arbitrarily large banks or wide arms.
+  \item[\textbf{Theorem~\ref{thm:inhom}}] (\emph{Inhomogeneous Pinning, Anisotropy, and 3D SNS Decay}): Proves pinning monotonicity (no normal or depressed-$T_c$ pinning microstructure at fixed stiffness tensor $\bM$ can raise $I_c$ above the clean depairing ceiling at any fixed total vector potential $\bA$), exact directional anisotropic depairing laws \eqref{eq:T4b}--\eqref{eq:T4bwire} for both transversely periodic and laterally insulated conductors, and a 3D exponential SNS barrier ceiling \eqref{eq:T4c} via a weak anisotropic Kato diamagnetic envelope.
+  \item[\textbf{Theorem~\ref{thm:ring}}] (\emph{Multiply Connected 3D Rings and Little--Parks Destruction}): Using a single-valued weak harmonic circulation 1-form $\bomega\in L^2$, proves an exact two-sided flux-modulated ring ceiling \eqref{eq:T5a}--\eqref{eq:T5b} with zero collar term, establishing exact $I=0$ destruction at half-integer flux in the 1D thin-ring limit ($R \le \tfrac{1}{2}\xi$) and capturing generic flux-biased non-reciprocity $I_+(R,f)\neq I_-(R,f)$.
+  \item[\textbf{Theorem~\ref{thm:tdgl}}] (\emph{Dynamic 3D TDGL Voltage and Dissipation Floors}): Extends the gauge-shift identity to time-averaged 3D gauge-invariant TDGL solutions, proving the exact linear Ohmic floors $\overline{V} \ge \Rn(\overline{I} - I_{\mathrm{bound}}^{\mathrm{NSN}})$ and $|\overline{V}| \ge \Rn(|\overline{I}| - I_{\mathrm{bound}}^{\mathrm{NSN}})_+$ for normal-metal/Robin contacts \eqref{eq:T6a} and the dissipation/voltage floor $\overline{I\cdot V} \ge R_w(|\overline{I}|-I_{\mathrm{bound}})_+^2$ (for static $\bA$) for superconducting banks \eqref{eq:T6b}--\eqref{eq:T6bprime}.
+\end{enumerate}
+
+
+Figure~\ref{fig:law} summarizes all six theorem regimes alongside classical limits and 3D numerical verification. The paper is organized as follows. Section~\ref{sec:setting} defines the weak $H^1$ GL setting, contact taxonomy, normal-state conductance, and exact SI dimensional restoration (Table~\ref{tab:si}). Section~\ref{sec:lemmas} proves the four foundational lemmas. Sections~\ref{sec:thm1}--\ref{sec:thm6} present Theorems~\ref{thm:master}--\ref{thm:tdgl} with complete numbered proofs. Section~\ref{sec:numerics} reports six verification suites spanning exact 1D quadrature, 3D GPU TDGL simulations (up to $45{,}000$ voxels), and exact analytical anisotropic Bloch-wave benchmarks, followed by comparison against 18 published experimental nanowire, nanobridge, bend, and thin-film benchmarks. Section~\ref{sec:scope} states the physical scope, model boundaries (near-$T_c$ GL vs.\ low-temperature microscopic BCS/Usadel theory), and numbered open questions.
+
+\section{Mathematical Setting, Contact Taxonomy, and SI Restoration}\label{sec:setting}
+
+\subsection{Domain, Coefficients, and Weak Steady GL Equation}
+Let $\Omega \subset \R^d$ ($d \in \{1,2,3\}$; primary focus $d=3$) be a bounded connected Lipschitz domain with outward unit normal $\bn$ on $\partial\Omega$. Partition $\partial\Omega$ (up to $(d-1)$-dimensional Hausdorff measure zero) into pairwise disjoint measurable subsets
+\begin{equation}
+  \partial\Omega = \Gamma_0 \cup \Gamma_1 \cup \Gamma_N \cup \Gamma_R,
+\end{equation}
+where $\Gamma_0, \Gamma_1$ are two separated current contacts of positive surface measure satisfying $\overline{\Gamma_0}\cap\overline{\Gamma_1}=\emptyset$ (equivalently $\operatorname{dist}(\Gamma_0,\Gamma_1)>0$, ensuring the existence of a smooth lifting $w_0\in C^\infty(\overline{\Omega};[0,1])$ with $w_0|_{\Gamma_0}=0$, $w_0|_{\Gamma_1}=1$; empty in the closed-ring geometry of Theorem~\ref{thm:ring}), $\Gamma_N$ is the insulating boundary, and $\Gamma_R$ (possibly empty) is a lateral normal-metal or ferromagnetic cladding boundary with de Gennes Robin extrapolation length $b \in L^\infty(\Gamma_R)$ satisfying $b(\bx) \ge b_- > 0$ a.e.
+
+We assume minimal regularity on the material coefficients and electromagnetic potential:
+\begin{enumerate}[label=(H\arabic*),nosep]
+  \item \emph{Anisotropic inverse-mass / stiffness tensor:} $\bM \in L^\infty(\Omega;\R^{d\times d}_{\mathrm{sym}})$ is uniformly elliptic: $m_-|\bxi|^2 \le \bxi^\top \bM(\bx)\bxi \le m_+|\bxi|^2$ for all $\bxi\in\R^d$ and a.e.\ $\bx\in\Omega$, with $0 < m_- \le m_+ < \infty$. Write $|\bv|_{\bM}^2 := \bv^*\cdot(\bM\bv)$ for $\bv\in\C^d$. (Isotropic homogeneous case: $\bM \equiv \mathbf{I}$.)
+  \item \emph{Condensation coefficients:} $\alpha,\beta \in L^\infty(\Omega;\R)$ with $\beta(\bx) \ge \beta_- > 0$ a.e.\ in $\Omega$; $\alpha(\bx)$ may change sign ($\alpha>0$ superconducting, $\alpha\le 0$ normal defect or barrier). Set $\alpha_+ := \max(\alpha, 0)$. (Homogeneous case: $\alpha \equiv 1$, $\beta \equiv 1$.)
+  \item \emph{Total magnetic vector potential:} $\bA \in L^\infty(\Omega;\R^d)$ (or $\bA \in H^1(\Omega;\R^d)$ for $d\le 3$, ensuring $\bA\psi\in L^2$ for $\psi\in H^1\cap L^\infty$). Crucially, $\bA = \bA_{\mathrm{ext}} + \bA_{\mathrm{self}}$ denotes the \emph{total} vector potential, covering both the fixed-field high-$\kappa$ limit and full coupled Ginzburg--Landau--Maxwell systems at arbitrary $\kappa \in (0,\infty)$. Define the covariant gradient $\bD\psi := (\nabla - i\bA)\psi$.
+  \item \emph{Weak steady GL solution:} Set $V_0 := \{\varphi \in H^1(\Omega;\C) : \varphi|_{\Gamma_0\cup\Gamma_1}=0\}$ in the trace sense (when $\Gamma_0=\Gamma_1=\emptyset$, $V_0 = H^1(\Omega;\C)$). An order parameter $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ is a weak solution of the steady GL equation if
+  \begin{equation}
+    \int_\Omega (\bD\varphi)^*\cdot\bM\bD\psi\,dV + \int_{\Gamma_R}\frac{1}{b}\,\varphi^*\psi\,dS = \int_\Omega \varphi^*(\alpha - \beta|\psi|^2)\psi\,dV \qquad \forall\,\varphi \in V_0.
+    \tag{GL-w}\label{eq:GLw}
+  \end{equation}
+  The supercurrent density is $\bJ := \operatorname{Im}(\psi^*\bM\bD\psi) \in L^2(\Omega;\R^d)$. Notice that on $\Gamma_R$ the real de Gennes condition $\bn\cdot(\bM\bD\psi) + b^{-1}\psi = 0$ yields $\bJ\cdot\bn = \operatorname{Im}(-b^{-1}|\psi|^2) = 0$, so zero supercurrent leaks laterally.
+\end{enumerate}
+
+\subsection{Contact Boundary Condition Taxonomy}
+Explicitly distinguishing contact types prevents a common pitfall in steady vs.\ dynamic GL formulations:
+\begin{itemize}[nosep]
+  \item \emph{Static transport (Theorems~\ref{thm:master}--\ref{thm:inhom}):} Nonzero steady supercurrent $I \neq 0$ enters through superconducting banks $\Gamma_0, \Gamma_1$ (requiring only the trace bound $|\psi|_{\Gamma_0\cup\Gamma_1}\le M_{\mathrm{b}}$, with no normal-derivative condition on $\Gamma_0\cup\Gamma_1$) or across a periodic channel ($\chi\equiv 1$). Purely real homogeneous Dirichlet ($\psi=0$) or real Robin ($\bn\cdot\bM\bD\psi + b_c^{-1}\psi=0$) contacts force $\bJ\cdot\bn = 0$ on $\Gamma_0\cup\Gamma_1$ and therefore $I=0$ in static pure-supercurrent GL; such contacts carry nonzero current only in the dynamic two-fluid TDGL setting (Theorem~\ref{thm:tdgl}(a)), where current enters as normal current $\bJ_n$ and converts into $\bJ_s$ inside $\Omega$.
+  \item \emph{Closed rings (Theorem~\ref{thm:ring}):} $\Gamma_0 = \Gamma_1 = \emptyset$, $\partial\Omega = \Gamma_N\cup\Gamma_R$, $\chi\equiv 1$, zero collar term, nonzero persistent circulating current $I$.
+  \item \emph{Dynamic 3D TDGL (Theorem~\ref{thm:tdgl}):} Covers both (a) NSN normal-metal / Robin contacts and (b) superconducting banks with Josephson boundary condition $D_t\psi|_{\Gamma_0\cup\Gamma_1}=0$.
+\end{itemize}
+
+\subsection{Normal-State Harmonic Potential, Conductance, and Pointwise Maximizer $\Phi_M$}
+Because $\overline{\Gamma_0}\cap\overline{\Gamma_1}=\emptyset$ guarantees a lifting $w_0\in H^1(\Omega;\R)\cap L^\infty(\Omega)$ with $w_0|_{\Gamma_0}=0$ and $w_0|_{\Gamma_1}=1$, Lax--Milgram \cite{evans2010,gilbarg2001} yields a unique weak harmonic potential $\psih \in H^1(\Omega;\R)$ solving
+\begin{equation}
+  \int_\Omega \nabla\zeta\cdot\bM\nabla\psih\,dV = 0 \quad \forall\,\zeta\in H^1(\Omega;\R),\;\zeta|_{\Gamma_0\cup\Gamma_1}=0, \qquad \psih|_{\Gamma_0}=0,\;\;\psih|_{\Gamma_1}=1.
+  \label{eq:psih}
+\end{equation}
+By the weak maximum principle \cite{gilbarg2001}, $0 \le \psih(\bx) \le 1$ a.e.\ in $\Omega$. Define the dimensionless geometric conductance
+\begin{equation}
+  G_{\bM} := \int_\Omega |\nabla\psih|_{\bM}^2\,dV > 0.
+\end{equation}
+In the isotropic homogeneous 3D case ($\bM = \mathbf{I}$, normal conductivity $\sigma_n$), the physical normal-state resistance is $R_n = (\sigma_n\xi G_{\mathbf{I}})^{-1}$.
+
+For any $M \ge 0$, $a \in \R$, and $b \ge 0$, define the concave-quadratic maximizer
+\begin{equation}
+  \Phi_M(a,b) := \sup_{X \in [0,M]} (a X - b X^2) =
+  \begin{cases}
+    0, & a \le 0,\\
+    \dfrac{a^2}{4b}, & 0 < a \le 2bM,\\
+    aM - bM^2, & a > 2bM.
+  \end{cases}
+  \label{eq:PhiM}
+\end{equation}
+When $b=0$ and $a>0$, the third branch gives $\Phi_M(a,0)=aM$. Moreover, $\Phi_M$ is continuous on $\R\times[0,\infty)$, non-decreasing in $a$, and non-increasing in $b$.
+
+\subsection{Exact SI Dimensional Restoration}
+Starting from the physical 3D GL free energy (Cooper pair charge $e^* = 2e$, pair mass $m^*$, $\alpha_{\mathrm{phys}} = -|\alpha_0| < 0$ below $T_c$, $\beta_{\mathrm{phys}}>0$),
+\begin{multline}
+  \mathcal{F}_{\mathrm{phys}}[\Psi,\bA_{\mathrm{phys}}] = \int_{\Omega_{\mathrm{phys}}} \!\left[\frac{\hbar^2}{2m^*}\left|\left(\nabla - \frac{ie^*}{\hbar}\bA_{\mathrm{phys}}\right)\Psi\right|^2\right.\\
+  \left.+ \alpha_{\mathrm{phys}}|\Psi|^2 + \frac{\beta_{\mathrm{phys}}}{2}|\Psi|^4 + \frac{|\nabla\times\bA_{\mathrm{phys}}|^2}{2\mu_0}\right]\!dV,
+\end{multline}
+Table~\ref{tab:si} gives the exact conversion between dimensionless GL variables and SI units.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact dimensional restoration between dimensionless GL units and SI units.}
+\label{tab:si}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Dimless GL & Exact SI Expression & Check \\
+\midrule
+Flux quantum & $2\pi$ & $\Phi_0 = \frac{h}{2e} = \frac{2\pi\hbar}{e^*} \approx 2.06783\times 10^{-15}\,\mathrm{Wb}$ & CODATA \\
+Coherence length & $1$ & $\xi = \hbar/\sqrt{2m^*|\alpha_0|}$ & $\bx_{\mathrm{phys}} = \xi\,\bx$ \\
+Penetration depth & $\kappa = \lambda/\xi$ & $\lambda = \sqrt{m^*/(\mu_0(e^*)^2\psi_\infty^2)}$, $\psi_\infty^2 = |\alpha_0|/\beta_{\mathrm{phys}}$ & $\kappa = \lambda/\xi$ \\
+Upper critical field & $1$ & $B_{c2} = \mu_0 H_{c2} = \Phi_0/(2\pi\xi^2)$ & $\bA_{\mathrm{phys}} = \frac{\Phi_0}{2\pi\xi}\bA$ \\
+Surface field (half-space) & $\Theta_0^{-1} \approx 1.6946$ & $B_{c3}^{\mathrm{half}} = \Theta_0^{-1} B_{c2} \approx 1.6946\,B_{c2}$ & $\Theta_0 \approx 0.59010$ \cite{fournais2010} \\
+Current density unit & $J_0 = 1$ & $J_0 = \Phi_0/(2\pi\mu_0\lambda^2\xi)$ & $\bJ_{\mathrm{phys}} = J_0\,\bJ$ \\
+Bulk depairing density & $\frac{2}{3\sqrt{3}} \le 0.3850$ & $J_{\mathrm{dep}}^{\mathrm{SI}} = \Phi_0/(3\sqrt{3}\pi\mu_0\lambda^2\xi)$ & Tinkham \cite{tinkham2004} \\
+Total current unit (3D) & $I_0 = 1$ & $I_0 = J_0\xi^2 = \Phi_0\xi/(2\pi\mu_0\lambda^2)$ & $I_{\mathrm{phys}} = I_0\,I$ \\
+Short-bridge $I_c R_n$ & $I_{\mathrm{AL}}/G_{\mathbf{I}} = 1$ & $I_c R_n = \Phi_0/(2\pi\mu_0\lambda^2\sigma_n) \overset{\text{dirty}}{=} \frac{\pi\Delta^2}{4ek_B T_c}$ & Aslamazov--Larkin \cite{aslamazov1969} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fundamental Weak Lemmas}\label{sec:lemmas}
+
+Every theorem in this paper rests on four self-contained weak $H^1$ lemmas that require no boundary smoothness beyond Lipschitz regularity and never divide by $|\psi|$.
+
+\begin{lemma}[Weak Supercurrent Conservation and Flux Invariance]\label{lem:cons}
+Let $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ satisfy \eqref{eq:GLw}. Then:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item $\int_\Omega \nabla\zeta\cdot\bJ\,dV = 0$ for every real $\zeta \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ with $\zeta|_{\Gamma_0\cup\Gamma_1}=0$.
+  \item Assuming $\Gamma_0, \Gamma_1 \neq \emptyset$ with $\overline{\Gamma_0}\cap\overline{\Gamma_1}=\emptyset$, the set of admissible potentials $w \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ satisfying $w|_{\Gamma_0}=0$ and $w|_{\Gamma_1}=1$ is nonempty, and the weak transport supercurrent
+  \begin{equation}
+    I := \int_\Omega \nabla w\cdot\bJ\,dV
+    \label{eq:Idef}
+  \end{equation}
+  takes the identical real value for every $w \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ satisfying $w|_{\Gamma_0}=0$ and $w|_{\Gamma_1}=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} For any real $\zeta \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ vanishing on $\Gamma_0\cup\Gamma_1$, the product $\varphi := i\zeta\psi$ belongs to $V_0$, with $\bD\varphi = i(\nabla\zeta)\psi + i\zeta\bD\psi$.\\
+\emph{Step 2.} Substituting $\varphi = i\zeta\psi$ into \eqref{eq:GLw} yields
+\begin{equation*}
+  \int_\Omega \!\left[-i(\nabla\zeta)\cdot(\psi^*\bM\bD\psi) - i\zeta|\bD\psi|_{\bM}^2\right]\!dV + \int_{\Gamma_R}\frac{-i\zeta}{b}|\psi|^2\,dS = \int_\Omega (-i\zeta)(\alpha - \beta|\psi|^2)|\psi|^2\,dV.
+\end{equation*}
+\emph{Step 3.} Because $\zeta$, $|\bD\psi|_{\bM}^2$, $b$, $\alpha$, $\beta$, and $|\psi|^2$ are real, every term except $-i(\nabla\zeta)\cdot(\psi^*\bM\bD\psi)$ is purely imaginary. Taking real parts and using $\operatorname{Re}(-iz) = \operatorname{Im}(z)$ gives $\int_\Omega \nabla\zeta\cdot\bJ\,dV = 0$.\\
+\emph{Step 4.} Given any two admissible $w_1, w_2 \in H^1\cap L^\infty$ with $w_j|_{\Gamma_0}=0$ and $w_j|_{\Gamma_1}=1$, their difference $\zeta = w_1-w_2$ vanishes on $\Gamma_0\cup\Gamma_1$, so $\int_\Omega \nabla w_1\cdot\bJ\,dV = \int_\Omega \nabla w_2\cdot\bJ\,dV$.
+\end{proof}
+
+\begin{lemma}[Weak Stampacchia Maximum Principle for $|\psi|$]\label{lem:maxp}
+Let $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ satisfy \eqref{eq:GLw}, and define
+\begin{equation}
+  M_\infty^2 := \max\!\left(0,\; \operatorname{ess\,sup}_\Omega \frac{\alpha(\bx)}{\beta(\bx)},\; \operatorname{ess\,sup}_{\Gamma_0\cup\Gamma_1} |\psi|^2\right)
+  \label{eq:Minf}
+\end{equation}
+(omitting the boundary term if $\Gamma_0=\Gamma_1=\emptyset$). Then $|\psi(\bx)|^2 \le M_\infty^2$ for a.e.\ $\bx\in\Omega$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Set $v := (|\psi|^2 - M_\infty^2)_+$. Because $\psi\in H^1\cap L^\infty$, we have $|\psi|^2 \in H^1\cap L^\infty$ with $\nabla(|\psi|^2) = 2\operatorname{Re}(\psi^*\nabla\psi) = 2\operatorname{Re}(\psi^*\bD\psi)$.\\
+\emph{Step 2.} By Stampacchia's truncation lemma \cite{kinderlehrer2000,gilbarg2001}, $v\in H^1(\Omega;\R)\cap L^\infty(\Omega)$ with $\nabla v = \mathbf{1}_{\{|\psi|^2 > M_\infty^2\}}\nabla(|\psi|^2)$ a.e.\ and $v|_{\Gamma_0\cup\Gamma_1} = 0$, so $\varphi := v\psi \in V_0$.\\
+\emph{Step 3.} Substituting $\varphi = v\psi$ into \eqref{eq:GLw} and taking real parts yields
+\begin{multline*}
+  \int_\Omega v|\bD\psi|_{\bM}^2\,dV + \frac{1}{2}\int_{\{|\psi|^2 > M_\infty^2\}} |\nabla(|\psi|^2)|_{\bM}^2\,dV + \int_{\Gamma_R}\frac{v}{b}|\psi|^2\,dS \\
+  = \int_\Omega v(\alpha - \beta|\psi|^2)|\psi|^2\,dV.
+\end{multline*}
+\emph{Step 4.} All three terms on the left are nonnegative. On $\{v > 0\}$, we have $\beta|\psi|^2 > \beta M_\infty^2 \ge \alpha$ a.e.\ (as $\beta \ge \beta_- > 0$), so the right-hand integrand is strictly negative wherever $v > 0$. Thus $v = 0$ a.e.\ in $\Omega$.
+\end{proof}
+
+\begin{lemma}[Master Identity A --- Exact 3D Anisotropic Gauge-Shift Identity]\label{lem:masterA}
+Let $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ satisfy \eqref{eq:GLw}. Let $\chi \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ satisfy $\chi|_{\Gamma_0\cup\Gamma_1}=0$ (unrestricted in $H^1\cap L^\infty$ when $\Gamma_0=\Gamma_1=\emptyset$), and let $\bomega \in L^2(\Omega;\R^d)$ be any real square-integrable vector field (in particular, $\bomega = \nabla\theta$ for any $\theta \in H^1(\Omega;\R)\cap L^\infty(\Omega)$, valid even at sharp re-entrant corners since $\psi\in L^\infty$ ensures $\bomega\psi\in L^2$ and $|\bomega|_{\bM}^2|\psi|^2\in L^1$). Setting $\bD_{\bomega} := \bD - i\bomega = \nabla - i(\bA + \bomega)$, we have
+\begin{multline}
+  2\int_\Omega \chi^2\bomega\cdot\bJ\,dV + \int_\Omega |\bD_{\bomega}(\chi\psi)|_{\bM}^2\,dV + \int_{\Gamma_R}\frac{\chi^2}{b}|\psi|^2\,dS \\
+  = \int_\Omega \!\left[\chi^2(\alpha - \beta|\psi|^2) + |\nabla\chi|_{\bM}^2 + \chi^2|\bomega|_{\bM}^2\right]|\psi|^2\,dV.
+  \tag{ID-A}\label{eq:IDA}
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Since $\chi,\psi \in H^1\cap L^\infty$ and $\chi|_{\Gamma_0\cup\Gamma_1}=0$, the test function $\varphi := \chi^2\psi$ belongs to $V_0$, with $\bD(\chi^2\psi) = \chi^2\bD\psi + 2\chi(\nabla\chi)\psi$.\\
+\emph{Step 2.} Substituting $\varphi = \chi^2\psi$ into \eqref{eq:GLw} and taking real parts (using real symmetry of $\bM$) yields
+\begin{multline}
+  \int_\Omega \chi^2|\bD\psi|_{\bM}^2\,dV + 2\int_\Omega \chi\nabla\chi\cdot\operatorname{Re}(\psi^*\bM\bD\psi)\,dV + \int_{\Gamma_R}\frac{\chi^2}{b}|\psi|^2\,dS \\
+  = \int_\Omega \chi^2(\alpha - \beta|\psi|^2)|\psi|^2\,dV.
+  \label{eq:lem3_1}
+\end{multline}
+\emph{Step 3.} Pointwise a.e., write $\bD_{\bomega}(\chi\psi) = \mathbf{a} + \mathbf{b}$ with $\mathbf{a} := \chi\bD\psi$ and $\mathbf{b} := (\nabla\chi - i\chi\bomega)\psi$. Expanding $|\mathbf{a}+\mathbf{b}|_{\bM}^2 = |\mathbf{a}|_{\bM}^2 + |\mathbf{b}|_{\bM}^2 + 2\operatorname{Re}(\mathbf{a}^*\cdot\bM\mathbf{b})$ using real symmetry of $\bM$ gives
+\begin{align*}
+  |\mathbf{a}|_{\bM}^2 &= \chi^2|\bD\psi|_{\bM}^2, \qquad |\mathbf{b}|_{\bM}^2 = \big(|\nabla\chi|_{\bM}^2 + \chi^2|\bomega|_{\bM}^2\big)|\psi|^2,\\
+  2\operatorname{Re}(\mathbf{a}^*\cdot\bM\mathbf{b}) &= 2\chi\nabla\chi\cdot\operatorname{Re}(\psi^*\bM\bD\psi) - 2\chi^2\bomega\cdot\operatorname{Im}(\psi^*\bM\bD\psi).
+\end{align*}
+\emph{Step 4.} Integrating Step~3 over $\Omega$ and substituting \eqref{eq:lem3_1} eliminates the $\chi^2|\bD\psi|_{\bM}^2$ and $2\chi\nabla\chi\cdot\operatorname{Re}(\psi^*\bM\bD\psi)$ integrals identically and yields \eqref{eq:IDA}.
+\end{proof}
+
+\begin{remark}
+When $\bomega = \nabla\theta$ with $\theta \in H^1(\Omega;\R)\cap L^\infty(\Omega)$, the chain rule gives $e^{-i\theta}\in H^1\cap L^\infty$ and $\bD_{\nabla\theta}(\chi\psi) = e^{i\theta}\bD(\chi e^{-i\theta}\psi)$, so $|\bD_{\nabla\theta}(\chi\psi)|_{\bM}^2 = |\bD(\chi e^{-i\theta}\psi)|_{\bM}^2$ a.e. Working with $\bD_{\bomega}(\chi\psi)$ applies uniformly both to exact gradients and to closed circulation 1-forms on multiply connected rings without multi-valued phases.
+\end{remark}
+
+\begin{lemma}[Master Identity B --- Weak Harmonic-Foliated $\eta$-Modulus Inequality]\label{lem:masterB}
+Let $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ satisfy \eqref{eq:GLw} with $|\psi|^2 \le M_\infty^2$ a.e. Let $f \in C^2([0,1];[0,\infty))$ satisfy $f(0) = f(1) = 0$, $f'(0) \ge 0$, and $f'(1) \le 0$. Set $\eta := f(\psih) \in H^1(\Omega;[0,\infty))\cap L^\infty(\Omega)$. Then, with no $C^2$ regularity assumed on $\partial\Omega$ or $\psih$:
+\begin{multline}
+  \int_\Omega \eta|\bD\psi|_{\bM}^2\,dV + \int_{\Gamma_R}\frac{\eta}{b}|\psi|^2\,dS \le \int_\Omega \eta(\alpha - \beta|\psi|^2)|\psi|^2\,dV \\
+  + \frac{1}{2}\int_\Omega f''(\psih)|\nabla\psih|_{\bM}^2|\psi|^2\,dV + \frac{f'(0) + |f'(1)|}{2}\,M_\infty^2 G_{\bM}.
+  \tag{ID-B}\label{eq:IDB}
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Set $\zeta := M_\infty^2 - |\psi|^2 \in H^1(\Omega;\R)\cap L^\infty(\Omega)$, so $\zeta \ge 0$ a.e.\ (Lemma~\ref{lem:maxp}) and $\nabla(|\psi|^2) = -\nabla\zeta$.\\
+\emph{Step 2.} Since $f(0)=f(1)=0$, $\eta = f(\psih)$ vanishes on $\Gamma_0\cup\Gamma_1$, so $\varphi := \eta\psi \in V_0$. Testing \eqref{eq:GLw} with $\varphi = \eta\psi$ and taking real parts yields
+\begin{equation}
+  \int_\Omega \eta|\bD\psi|_{\bM}^2\,dV - \frac{1}{2}\int_\Omega f'(\psih)\nabla\psih\cdot\bM\nabla\zeta\,dV + \int_{\Gamma_R}\frac{\eta}{b}|\psi|^2\,dS = \int_\Omega \eta(\alpha - \beta|\psi|^2)|\psi|^2\,dV.
+  \label{eq:lem4_1}
+\end{equation}
+\emph{Step 3.} Decompose $f'(s) = f'(0)(1-s) + f'(1)s + \tilde{g}(s)$, where $\tilde{g} \in C^1([0,1])$ satisfies $\tilde{g}(0) = \tilde{g}(1) = 0$ and $\tilde{g}'(s) = f''(s) + f'(0) - f'(1)$.\\
+\emph{Step 4.} Testing \eqref{eq:psih} against $\tilde{g}(\psih)\zeta \in H^1(\Omega)\cap L^\infty(\Omega)$ (which vanishes on $\Gamma_0\cup\Gamma_1$) gives
+\begin{equation}
+  \int_\Omega \tilde{g}(\psih)\nabla\psih\cdot\bM\nabla\zeta\,dV = -\int_\Omega \tilde{g}'(\psih)|\nabla\psih|_{\bM}^2\,\zeta\,dV.
+  \label{eq:lem4_2}
+\end{equation}
+\emph{Step 5.} Fix $\delta \in (0,1/2)$ and set $\zeta_\delta := \zeta\min(\psih/\delta, 1)$, so $(1-\psih)\zeta_\delta \in H^1\cap L^\infty$ vanishes on $\Gamma_0\cup\Gamma_1$. Testing \eqref{eq:psih} against $(1-\psih)\zeta_\delta$ yields
+\begin{align*}
+  &\int_{\{\psih>\delta\}} (1-\psih)\nabla\psih\cdot\bM\nabla\zeta\,dV + \int_{\{\psih<\delta\}} (1-\psih)\frac{\psih}{\delta}\nabla\psih\cdot\bM\nabla\zeta\,dV \\
+  &\qquad = \int_{\{\psih>\delta\}} \zeta|\nabla\psih|_{\bM}^2\,dV - \frac{1}{\delta}\int_{\{\psih<\delta\}} (1-2\psih)\zeta|\nabla\psih|_{\bM}^2\,dV \\
+  &\qquad \le \int_{\{\psih>\delta\}} \zeta|\nabla\psih|_{\bM}^2\,dV,
+\end{align*}
+since $1-2\psih > 0$ and $\zeta \ge 0$ on $\{\psih<\delta\}$. Because $\nabla\psih = 0$ a.e.\ on $\{\psih=0\}$ by Stampacchia's lemma, the second integral on the left is supported on $\{0<\psih<\delta\}$ and dominated by $|\nabla\psih|_{\bM}|\nabla\zeta|_{\bM}\in L^1(\Omega)$; letting $\delta\to 0^+$ by dominated convergence \cite{lieb2001} gives
+\begin{equation}
+  \int_\Omega (1-\psih)\nabla\psih\cdot\bM\nabla\zeta\,dV \le \int_\Omega \zeta|\nabla\psih|_{\bM}^2\,dV.
+  \label{eq:lem4_3}
+\end{equation}
+By symmetry ($\psih \leftrightarrow 1-\psih$),
+\begin{equation}
+  \int_\Omega \psih\nabla\psih\cdot\bM\nabla\zeta\,dV \ge -\int_\Omega \zeta|\nabla\psih|_{\bM}^2\,dV.
+  \label{eq:lem4_4}
+\end{equation}
+\emph{Step 6.} Combining \eqref{eq:lem4_2}--\eqref{eq:lem4_4} with $f'(0)\ge 0$ and $f'(1) = -|f'(1)| \le 0$ yields
+\begin{multline*}
+  \int_\Omega f'(\psih)\nabla\psih\cdot\bM\nabla\zeta\,dV \le \int_\Omega \!\big(f'(0) - f'(1) - \tilde{g}'(\psih)\big)|\nabla\psih|_{\bM}^2\,\zeta\,dV \\
+  = -\int_\Omega f''(\psih)|\nabla\psih|_{\bM}^2(M_\infty^2 - |\psi|^2)\,dV.
+\end{multline*}
+\emph{Step 7.} Testing \eqref{eq:psih} against $\tilde{g}(\psih)$ gives $\int_\Omega (f''(\psih) + f'(0) - f'(1))|\nabla\psih|_{\bM}^2\,dV = 0$, hence $\int_\Omega f''(\psih)|\nabla\psih|_{\bM}^2\,dV = -(f'(0)+|f'(1)|)G_{\bM}$.\\
+\emph{Step 8.} Substituting Steps~6 and~7 into \eqref{eq:lem4_1} and rearranging produces \eqref{eq:IDB}.
+\end{proof}
+
+\section{Theorem 1: Universal 3D Depairing--Josephson Master Law}\label{sec:thm1}
+
+Define the lowest mixed Dirichlet-on-$(\Gamma_0\cup\Gamma_1)$ / Neumann-on-$\Gamma_N$ / Robin-on-$\Gamma_R$ magnetic Schr{\"o}dinger eigenvalue \cite{reed1978,fournais2010}:
+\begin{equation}
+  \lammix(\Omega;\bA,\bM,b) := \inf_{\phi\in V_0\setminus\{0\}} \frac{\int_\Omega |\bD\phi|_{\bM}^2\,dV + \int_{\Gamma_R} b^{-1}|\phi|^2\,dS}{\int_\Omega |\phi|^2\,dV} \ge 0.
+\end{equation}
+
+\begin{theorem}[Universal 3D Depairing--Josephson Ceiling]\label{thm:master}
+Let $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ satisfy \eqref{eq:GLw} with $M_\infty^2$ from \eqref{eq:Minf}.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Gauge-Shift Ceiling)} For every admissible pair $(\chi,\theta)$ with $\chi \in H^1(\Omega;\R)\cap L^\infty(\Omega)$, $\chi|_{\Gamma_0\cup\Gamma_1}=0$, and $\theta \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ such that $\chi^2\nabla\theta = q\nabla w$ a.e.\ for some $q>0$ and some $w \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ with $w|_{\Gamma_0}=0$, $w|_{\Gamma_1}=1$ (for instance, either \emph{collar-separated}, $\chi\equiv 1$ on $\operatorname{supp}(\nabla w)$ and $\theta=qw$, or \emph{co-foliated}, $\chi = g(\Psi)$ and $\theta = qH(\Psi)$ for any $\Psi\in H^1(\Omega;[0,1])$ with $\Psi|_{\Gamma_0}=0$, $\Psi|_{\Gamma_1}=1$, $g,H\in W^{1,\infty}([0,1])$, $g(0)=g(1)=0$, $\int_0^1 g(s)^2 H'(s)\,ds = 1$):
+  \begin{equation}
+    |I| \le \frac{1}{2q}\int_\Omega \Phi_{M_\infty^2}\!\left(\chi^2\big(\alpha - \lammix(\Omega;\bA,\bM,b) + |\nabla\theta|_{\bM}^2\big) + |\nabla\chi|_{\bM}^2,\;\; \chi^2\beta\right)\!dV.
+    \tag{T1a}\label{eq:T1a}
+  \end{equation}
+
+  \item \emph{(Complementary Harmonic $\eta$-Modulus Ceiling)} For every $\lambda > 0$,
+  \begin{equation}
+    |I| \le \frac{\pi M_\infty^2 G_{\bM}}{2\lambda} + \int_\Omega \sin(\pi\psih)\,\Phi_{M_\infty^2}\!\left(\frac{\alpha}{2\lambda} + \left(\frac{\lambda}{8} - \frac{1}{4\lambda}\right)\pi^2|\nabla\psih|_{\bM}^2,\;\; \frac{\beta}{2\lambda}\right)\!dV.
+    \tag{T1b}\label{eq:T1b}
+  \end{equation}
+  In particular, setting $\lambda = \sqrt{2}$ cancels $|\nabla\psih|_{\bM}^2$ identically at every point and yields the parameter-free closed-form 3D bound (finite even when $|\nabla\psih|=\infty$ at sharp re-entrant corners):
+  \begin{equation}
+    \begin{aligned}
+      |I| &\le \frac{\pi}{2\sqrt{2}}\,M_\infty^2 G_{\bM} + \frac{1}{8\sqrt{2}}\int_\Omega \sin(\pi\psih)\,\frac{\alpha_+(\bx)^2}{\beta(\bx)}\,dV \\
+          &\le 1.111\,M_\infty^2 G_{\bM} + 0.0884\int_\Omega \sin(\pi\psih)\,\frac{\alpha_+(\bx)^2}{\beta(\bx)}\,dV.
+    \end{aligned}
+    \tag{T1b'}\label{eq:T1bprime}
+  \end{equation}
+
+  \item \emph{(Exact Short-Bridge Aslamazov--Larkin Law)} Suppose $\bA = \mathbf{0}$, $\Gamma_R = \emptyset$, and $\psi|_{\Gamma_0} = \rho_0 e^{i\varphi_0}$, $\psi|_{\Gamma_1} = \rho_1 e^{i\varphi_1}$ with constants $0 \le \rho_0,\rho_1 \le M_\infty$ and $\varphi_0,\varphi_1\in\R$. Let $\tau \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ (bounded by Stampacchia's elliptic $L^\infty$ truncation method for mixed Dirichlet--Neumann BCs on Lipschitz domains, cf.\ \cite[Thm.~8.15]{gilbarg2001}) be the nonnegative weak torsion function solving $-\nabla\cdot(\bM\nabla\tau)=1$ in $\Omega$, $\tau|_{\Gamma_0\cup\Gamma_1}=0$, $\bn\cdot(\bM\nabla\tau)|_{\Gamma_N}=0$, and let $F_{\max} := \sup_{0\le r\le M_\infty}\operatorname{ess\,sup}_\Omega |\alpha - \beta r^2|r$ ($F_{\max} = \frac{2}{3\sqrt{3}}$ for homogeneous $\alpha=\beta=M_\infty=1$). Then
+  \begin{equation}
+    |I| \le \rho_0\rho_1 G_{\bM} + 4 M_\infty F_{\max}\|\tau\|_{L^\infty(\Omega)} G_{\bM} + F_{\max}^2 \|\tau\|_{L^\infty(\Omega)}^{3/2}\sqrt{|\Omega|\,G_{\bM}}.
+    \tag{T1c}\label{eq:T1c}
+  \end{equation}
+  On a uniform bridge of cross-section $A$ and length $L$ ($\alpha=\beta=M_\infty=1$, $\rho_0=\rho_1=1$, $\bM=\mathbf{I}$, $\|\tau\|_{L^\infty}=L^2/8$, $G_{\mathbf{I}}=A/L$, $|\Omega|=AL$), \eqref{eq:T1c} reduces to $|I| \le G_{\mathbf{I}}\big(1 + \frac{1}{3\sqrt{3}}L^2 + \frac{1}{108\sqrt{2}}L^4\big) \to G_{\mathbf{I}}$ as $L/\xi\to 0$, achieving exact $1.000000$ sharpness in the Aslamazov--Larkin short-bridge limit.
+
+  \item \emph{(Exact Long-Wire Depairing Sharpness)} On a uniform insulated 3D wire $\Omega = [0,L]\times\Sigma$ ($\Gamma_R=\emptyset$, $\alpha=\beta=M_\infty=1$, $\bM=\mathbf{I}$, $\bA=\mathbf{0}$, $|\Sigma|=A$), \eqref{eq:T1a} yields $|I| \le \frac{2}{3\sqrt{3}} A\big(1 + O(L^{-1})\big) \to \frac{2}{3\sqrt{3}}A$ as $L\to\infty$, and on a gauge-periodic wire ($\chi\equiv 1$; or strictly $L$-periodic whenever $L/\sqrt{3}\in 2\pi\Z$) gives exact $|I| \le \frac{2}{3\sqrt{3}}A$ for all $L>0$, attained with equality by $\psi(\bx)=\sqrt{2/3}\,e^{ix_1/\sqrt{3}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).}
+\emph{Step 1.} Set $\bomega := \pm\nabla\theta \in L^2(\Omega;\R^d)$ in Lemma~\ref{lem:masterA}. By hypothesis $\chi^2\nabla\theta = q\nabla w$, so Lemma~\ref{lem:cons} gives $2\int_\Omega \chi^2\bomega\cdot\bJ\,dV = \pm 2qI$ while $|\bomega|_{\bM}^2 = |\nabla\theta|_{\bM}^2$ is invariant under sign reversal.\\
+\emph{Step 2.} Because $\chi\in H^1\cap L^\infty$ vanishes on $\Gamma_0\cup\Gamma_1$ and $\theta,\psi\in H^1\cap L^\infty$, the function $\phi := \chi e^{\mp i\theta}\psi$ belongs to $V_0$, with $|\phi|^2=\chi^2|\psi|^2$ and $|\bD\phi|_{\bM}^2 = |\bD_{\pm\nabla\theta}(\chi\psi)|_{\bM}^2$ a.e. By the Rayleigh--Ritz characterization of $\lammix$,
+\begin{equation*}
+  \int_\Omega |\bD_{\pm\nabla\theta}(\chi\psi)|_{\bM}^2\,dV + \int_{\Gamma_R}\frac{\chi^2}{b}|\psi|^2\,dS \ge \lammix(\Omega;\bA,\bM,b)\int_\Omega \chi^2|\psi|^2\,dV.
+\end{equation*}
+\emph{Step 3.} Inserting Steps~1--2 into \eqref{eq:IDA}, maximizing pointwise over $|\psi(\bx)|^2 \in [0,M_\infty^2]$ (Lemma~\ref{lem:maxp}) via $\Phi_{M_\infty^2}$, and dividing by $2q>0$ gives \eqref{eq:T1a}. (For the co-foliated choice $\chi=g(\Psi)$, $\theta=qH(\Psi)$, the chain rule gives $\chi^2\nabla\theta = q\nabla F(\Psi)$ where $F(s)=\int_0^s g(t)^2 H'(t)\,dt$ satisfies $F(0)=0, F(1)=1$.)
+
+\emph{Part (b).}
+\emph{Step 1.} Apply Lemma~\ref{lem:masterB} with $f(s)=\sin(\pi s)$ ($f'(0)=\pi$, $|f'(1)|=\pi$, $f''(s)=-\pi^2\sin(\pi s)$), setting $\eta = \sin(\pi\psih)$:
+\begin{equation}
+  \int_\Omega \eta|\bD\psi|_{\bM}^2\,dV \le \int_\Omega \eta(\alpha - \beta|\psi|^2)|\psi|^2\,dV - \frac{\pi^2}{2}\int_\Omega \eta|\nabla\psih|_{\bM}^2|\psi|^2\,dV + \pi M_\infty^2 G_{\bM}.
+  \label{eq:thm1b_1}
+\end{equation}
+\emph{Step 2.} Define $w := \frac{1}{2}(1-\cos(\pi\psih)) \in H^1\cap L^\infty$, which satisfies $w|_{\Gamma_0}=0$, $w|_{\Gamma_1}=1$, and $\nabla w = \frac{\pi}{2}\eta\nabla\psih$ a.e.\\
+\emph{Step 3.} Pointwise a.e., by Cauchy--Schwarz for $\bM$ and Young's inequality with $\lambda > 0$ (no division by $|\psi|$):
+\begin{multline*}
+  |\nabla w\cdot\bJ| \le |\psi|\,|\nabla w|_{\bM}\,|\bD\psi|_{\bM} = \big(\sqrt{\eta}|\bD\psi|_{\bM}\big)\!\left(\frac{\pi}{2}\sqrt{\eta}|\nabla\psih|_{\bM}|\psi|\right) \\
+  \le \frac{1}{2\lambda}\eta|\bD\psi|_{\bM}^2 + \frac{\lambda\pi^2}{8}\eta|\nabla\psih|_{\bM}^2|\psi|^2.
+\end{multline*}
+\emph{Step 4.} Integrating over $\Omega$, using Lemma~\ref{lem:cons} ($I=\int_\Omega \nabla w\cdot\bJ\,dV$), inserting \eqref{eq:thm1b_1}, and applying $\Phi_{M_\infty^2}$ pointwise yields \eqref{eq:T1b}. Setting $\lambda=\sqrt{2}$ eliminates $|\nabla\psih|_{\bM}^2$ and gives \eqref{eq:T1bprime} since $\Phi_{M_\infty^2}(\frac{\alpha}{2\sqrt{2}},\frac{\beta}{2\sqrt{2}}) \le \frac{\alpha_+^2}{8\sqrt{2}\,\beta}$.
+
+\emph{Part (c).}
+\emph{Step 1.} Set $\psi_0 := (1-\psih)\rho_0 e^{i\varphi_0} + \psih\rho_1 e^{i\varphi_1}$ and $v := \psi - \psi_0 \in V_0$. Since $\psi_0$ is $\bM$-harmonic, subtracting its weak equation from \eqref{eq:GLw} (with $\bA=\mathbf{0}$, $\Gamma_R=\emptyset$) gives
+\begin{equation*}
+  \int_\Omega (\nabla\varphi)^*\cdot\bM\nabla v\,dV = \int_\Omega \varphi^* f\,dV \qquad \forall\,\varphi\in V_0, \qquad f := (\alpha - \beta|\psi|^2)\psi,
+\end{equation*}
+with $|f(\bx)| \le F_{\max}$ a.e.\ by Lemma~\ref{lem:maxp}.\\
+\emph{Step 2.} For any fixed angle $\gamma\in\R$, set $u_\gamma := \operatorname{Re}(e^{-i\gamma}v)$. Testing the real part against $\zeta = (u_\gamma - F_{\max}\tau)_+ \in V_0(\Omega;\R) := \{\eta\in H^1(\Omega;\R) : \eta|_{\Gamma_0\cup\Gamma_1}=0\}$ gives $\int_\Omega |\nabla\zeta|_{\bM}^2\,dV \le 0$, hence $u_\gamma \le F_{\max}\tau$ a.e. Taking the supremum over a countable dense set of $\gamma\in[0,2\pi)$ proves $|v(\bx)| \le F_{\max}\tau(\bx) \le F_{\max}\|\tau\|_{L^\infty(\Omega)}$ a.e.\\
+\emph{Step 3.} Testing Step~1 with $\varphi = v$ yields $\int_\Omega |\nabla v|_{\bM}^2\,dV \le F_{\max}\int_\Omega |v|\,dV \le F_{\max}^2\|\tau\|_{L^\infty(\Omega)}|\Omega|$.\\
+\emph{Step 4.} Expanding $I = \int_\Omega \nabla\psih\cdot\operatorname{Im}(\psi^*\bM\nabla\psi)\,dV$ via $\psi = \psi_0 + v$:
+\begin{itemize}[nosep]
+  \item $\big|\int_\Omega \nabla\psih\cdot\operatorname{Im}(\psi_0^*\bM\nabla\psi_0)\,dV\big| = \rho_0\rho_1|\sin(\varphi_1-\varphi_0)|G_{\bM} \le \rho_0\rho_1 G_{\bM}$.
+  \item Since $\psi_0^* v \in V_0$ and $\psih$ is $\bM$-harmonic, $0 = \int_\Omega \nabla\psih\cdot\bM\nabla(\psi_0^* v)\,dV$; taking imaginary parts and using $\operatorname{Im}(-v\nabla\psi_0^*) = +\operatorname{Im}(v^*\nabla\psi_0)$ yields
+  \begin{multline*}
+    \left|\int_\Omega \nabla\psih\cdot\operatorname{Im}(\psi_0^*\bM\nabla v + v^*\bM\nabla\psi_0)\,dV\right| \\
+    = \left|2\int_\Omega \operatorname{Im}\!\big(v^*(\rho_1 e^{i\varphi_1}-\rho_0 e^{i\varphi_0})\big)|\nabla\psih|_{\bM}^2\,dV\right| \le 4 M_\infty F_{\max}\|\tau\|_{L^\infty}G_{\bM}.
+  \end{multline*}
+  \item By Cauchy--Schwarz and Step~3,
+  \begin{equation*}
+    \left|\int_\Omega \nabla\psih\cdot\operatorname{Im}(v^*\bM\nabla v)\,dV\right| \le \|v\|_{L^\infty}\sqrt{G_{\bM}}\sqrt{\int_\Omega|\nabla v|_{\bM}^2\,dV} \le F_{\max}^2\|\tau\|_{L^\infty}^{3/2}\sqrt{|\Omega|G_{\bM}}.
+  \end{equation*}
+\end{itemize}
+Summing these three bounds proves \eqref{eq:T1c}.
+
+\emph{Part (d)} follows from Theorem~\ref{thm:magnetic}(a)--(b) below: on the gauge-periodic wire ($\Gamma_R=\emptyset$, $\bA=\mathbf{0}$), $\lambloch(\Omega;\mathbf{0})=0$ in \eqref{eq:T2a}; on the finite-length wire with superconducting banks, $\lammix = \pi^2/L^2 > 0$, and since $1-\lammix \le 1$, \eqref{eq:T2bprime} gives $|I|\le \frac{2}{3\sqrt{3}}A(1+O(L^{-1}))$.
+\end{proof}
+
+\section{Theorem 2: 3D Magnetic-Field Suppression (\texorpdfstring{$H_{c2}$ and $H_{c3}$}{Hc2 and Hc3}) and Self-Field Stability}\label{sec:thm2}
+
+\begin{theorem}[Exact 3D Magnetic-Field Suppression Ceiling]\label{thm:magnetic}
+Assume homogeneous isotropic GL ($\alpha\equiv 1$, $\beta\equiv 1$, $\bM\equiv\mathbf{I}$, $|\psi|_{\Gamma_0\cup\Gamma_1}\le 1$, hence $M_\infty=1$) on a cylindrical 3D conductor $\Omega = [0,L]\times\Sigma$ (cross-section $\Sigma\subset\R^2$, area $A = |\Sigma|$) with total magnetic vector potential $\bA = \bA_{\mathrm{ext}} + \bA_{\mathrm{self}} \in L^\infty(\Omega;\R^3)$ and arbitrary 3D Abrikosov vortices.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Exact Periodic / Long-Wire Law)} Suppose $(\psi,\bA)$ is a weak $L$-periodic or magnetic-gauge-periodic solution along $x_1$ with boundary transition function $\chi_0 \in W^{1,\infty}(\Sigma;\R)$, meaning $\psi \in H^1_{\mathrm{per},\chi_0}(\Omega) := \{\phi\in H^1(\Omega;\C) : \phi(L,\cdot) = e^{i\chi_0}\phi(0,\cdot)\}$, $\bA(L,\cdot) = \bA(0,\cdot) + \nabla\chi_0$ on $\Sigma$ (understood in the $L$-periodic extension sense or with $\bA\in H^1(\Omega;\R^3)$ per (H3); $\chi_0 \equiv 0$ recovers strict $L$-periodicity), and \eqref{eq:GLw} holds for all test functions $\varphi \in H^1_{\mathrm{per},\chi_0}(\Omega)$ (weakly enforcing matching covariant normal derivatives $D_1\psi(L,\cdot) = e^{i\chi_0}D_1\psi(0,\cdot)$ so end-face boundary terms cancel and $\chi\equiv 1$ is admissible). Here the periodic transport supercurrent is defined as $I := \frac{1}{L}\int_\Omega J_1\,dV$ (which equals the cross-sectional flux $\int_\Sigma J_1(x_1,\cdot)\,dS$ for a.e.\ $x_1\in(0,L)$, since testing \eqref{eq:GLw} against $i\zeta(x_1)\psi$ for any $\zeta\in H^1_0(0,L;\R)$ shows $\int_\Sigma J_1(x_1,\cdot)\,dS$ is independent of $x_1$). Define the Floquet-minimized magnetic ground eigenvalue
+  \begin{equation}
+    \lambloch(\Omega;\bA) := \inf_{k\in\R}\;\inf_{\phi\in H^1_{\mathrm{per},\chi_0}(\Omega)\setminus\{0\}} \frac{\int_\Omega |(\bD - ik\be_1)\phi|^2\,dV + \int_{\Gamma_R}b^{-1}|\phi|^2\,dS}{\int_\Omega |\phi|^2\,dV}.
+  \end{equation}
+  Then
+  \begin{equation}
+    |I| \le \frac{2}{3\sqrt{3}}\,A\,\big(1 - \lambloch(\Omega;\bA)\big)_+^{3/2}.
+    \tag{T2a}\label{eq:T2a}
+  \end{equation}
+  In particular, whenever $\lambloch(\Omega;\bA) \ge 1$ (above the 3D nucleation field $H_{c3}(\Omega)$), $I = 0$ identically.
+
+  \item \emph{(Finite-Length Conductor with Superconducting Banks)} For any collar width $\delta \in (0, L/2)$ and $\lambda_1 := \lammix(\Omega;\bA)$,
+  \begin{multline}
+    |I| \le \inf_{q>0}\frac{A}{2q}\!\left\{(L-2\delta)\,\Phi_1\!\left(1-\lambda_1+\frac{q^2}{(L-2\delta)^2},\,1\right)\right.\\
+    \left.+ 2\int_0^\delta \Phi_1\!\left(\sin^2\frac{\pi s}{2\delta}(1-\lambda_1) + \frac{\pi^2}{4\delta^2}\cos^2\frac{\pi s}{2\delta},\;\sin^2\frac{\pi s}{2\delta}\right)ds\right\}.
+    \tag{T2b}\label{eq:T2b}
+  \end{multline}
+  Whenever $\lambda_1 < 1$ and $L \ge 2\pi/\sqrt{1-\lambda_1}$, choosing $\delta = \frac{\pi}{2\sqrt{1-\lambda_1}}$ and $q = (L-2\delta)\sqrt{(1-\lambda_1)/3}$ yields the explicit closed-form ceiling
+  \begin{equation}
+    |I| \le \frac{2}{3\sqrt{3}}\,A\,(1-\lambda_1)^{3/2} + \frac{\sqrt{3}\pi\,A}{2\big(L - \pi/\sqrt{1-\lambda_1}\big)}.
+    \tag{T2b'}\label{eq:T2bprime}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Uniform External Field --- Bulk $H_{c2}$ and Surface $H_{c3}$]\label{cor:hc2hc3}
+In the fixed-field / high-$\kappa$ limit ($\bA = \bA_{\mathrm{ext}}$ with uniform field $\bB$ of magnitude $B$):
+\begin{enumerate}[label=(\roman*),nosep]
+  \item On a transversely magnetic-Bloch quasi-periodic bulk cell $\Omega = [0,L]\times\Sigma_{\mathrm{cell}}$, Theorem~\ref{thm:magnetic}(a)'s proof applies verbatim over the matching magnetic-translation space (since magnetic-Bloch quasi-periodicity cancels all opposite-face boundary integrals in \eqref{eq:GLw}, keeping $\chi\equiv 1$ admissible in Lemma~\ref{lem:masterA} with zero lateral boundary terms), and $\lambloch = B/B_{c2}$, yielding $|I| \le I_{\mathrm{dep}}(0)(1-B/B_{c2})_+^{3/2}$ with exact zero-field prefactor $1.000000$. In the lowest-Landau-level Abrikosov regime $B\to B_{c2}^-$, vortex zeros force $\int|\psi|^4/(\int|\psi|^2)^2\ge\beta_A/|\Omega|$ with $\beta_A > 1$ (e.g.\ $\beta_A\approx 1.1596$ for the triangular Abrikosov lattice \cite{sandier2007,fournais2010}); moreover, in an unpinned translation-invariant transversely periodic cell, Lorentz force balance $\int_\Omega \bJ\times\bB\,dV = \mathbf{0}$ forces $I=0$ whenever $\bB\perp\be_1$, whereas for longitudinal fields $\bB\parallel\be_1$ force-free states $\psi(\bx)=e^{ikx_1}u(\bx_\perp)$ carry $I\neq 0$ whenever $0 < k^2 < 1-B$.
+  \item On a smooth bounded cross-section $\Sigma$ with insulating boundary $\Gamma_N$ and uniform field $\bB$ either parallel to the cylinder axis ($\bB\parallel\be_1$) or transverse ($\bB\perp\be_1$) in an $x_1$-independent Landau gauge, letting $\lambda_1^{\mathrm{Neu}}(\Sigma;\bA_{\mathrm{ext}}+k\be_1)$ denote the lowest cross-sectional magnetic Neumann eigenvalue at Bloch shift $k$, Fournais--Helffer asymptotics \cite{fournais2006,fournais2010} give $\lambloch(\Omega;\bA_{\mathrm{ext}}) = \inf_{k\in\R}\lambda_1^{\mathrm{Neu}}(\Sigma;\bA_{\mathrm{ext}}+k\be_1)$ satisfying $\lambloch(\Omega;\bA_{\mathrm{ext}})/(B/B_{c2}) \to \Theta_0$ as $B\,\mathrm{diam}(\Sigma)^2\gg 1$ ($\Theta_0\approx 0.59010$), automatically capturing Saint-James--de Gennes surface superconductivity \cite{saintjames1963} with the smooth-surface large-domain limit $B_{c3}(\Omega)/B_{c2} \to \Theta_0^{-1} \approx 1.695$ as $\mathrm{diam}(\Sigma)/\xi\to\infty$. At finite curvature $k_{\max}>0$ on smooth curved cross-sections (such as finite discs), the subleading correction depends on field orientation: for axial fields $\bB\parallel\be_1$, the 2D Neumann expansion \cite[Thm.~1.1]{fournais2006}, \cite{fournais2010} yields a positive curvature shift $+C_1 k_{\max}\Theta_0^{-3/2} + \cdots$, whereas for transverse fields $\bB\perp\be_1$ (tangent to the lateral boundary only along two lines), 3D field-tangency localization \cite{fournais2010} produces a negative subleading shift $-O(k_{\max}^{2/3})$ while still converging to $\Theta_0^{-1}\approx 1.695$ as $\mathrm{diam}(\Sigma)/\xi\to\infty$. On flat insulating faces ($k_{\max}=0$), the continuum threshold is $\Theta_0^{-1}B_{c2}\approx 1.695\,B_{c2}$ (for example, transverse $\bB$ aligned with a rectangular cross-section face as in Suite~2), whereas on Lipschitz cross-sections with $90^\circ$ corners and $\bB$ parallel to the corner edge (e.g.\ $\bB\parallel\be_1$), Theorem~\ref{thm:magnetic}(a) automatically captures corner sheaths up to $\approx 1.96\,B_{c2}$ \cite{schweigert1999,fournais2010} via $\lambloch(\Omega;\bA)=1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Finite-$\kappa$ Self-Field Stability]\label{cor:selffield}
+For any finite $\kappa \in (0,\infty)$ under the homogeneous isotropic setting ($\bM\equiv\mathbf{I}$) of Theorem~\ref{thm:magnetic} with total potential $\bA = \bA_{\mathrm{ext}} + \bA_{\mathrm{self}}$ and $\bA_{\mathrm{self}} \in L^\infty(\Omega;\R^3)$ (requiring $\bA_{\mathrm{self}}$ to be $L$-periodic along $x_1$ in the periodic-extension or $H^1(\Omega;\R^3)$ sense in the gauge-periodic Bloch case so that $\bA$ and $\bA_{\mathrm{ext}}$ share the same transition function $\chi_0$ and space $H^1_{\mathrm{per},\chi_0}(\Omega)$), both $\lambloch$ and $\lammix$ satisfy
+\begin{equation}
+  \sqrt{\lambda_1(\Omega;\bA)} \ge \Big(\sqrt{\lambda_1(\Omega;\bA_{\mathrm{ext}})} - \|\bA_{\mathrm{self}}\|_{L^\infty(\Omega)}\Big)_+.
+  \tag{T2d}\label{eq:T2d}
+\end{equation}
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:magnetic} and Corollary~\ref{cor:selffield}]
+\emph{Part (a).}
+\emph{Step 1.} Under $L$-periodicity or gauge-periodicity ($\psi\in H^1_{\mathrm{per},\chi_0}(\Omega)$, $\bA(L,\cdot)=\bA(0,\cdot)+\nabla\chi_0$, with \eqref{eq:GLw} holding on $H^1_{\mathrm{per},\chi_0}(\Omega)$ so end-face boundary integrals on $\{0,L\}\times\Sigma$ cancel), $\chi\equiv 1$ is admissible in Lemma~\ref{lem:masterA} with $\nabla\chi\equiv 0$ and $\bomega = \pm\frac{q}{L}\be_1$ ($q>0$). Since $\nabla\cdot\bJ = 0$ weakly, $\int_\Omega \bomega\cdot\bJ\,dV = \pm\frac{q}{L}\int_\Omega J_1\,dV = \pm qI$.\\
+\emph{Step 2.} Because $\psi\in H^1_{\mathrm{per},\chi_0}(\Omega)$ by hypothesis, applying the definition of $\lambloch(\Omega;\bA)$ to $\psi$ with shift $k=\pm q/L$ yields
+\begin{equation*}
+  2q|I| \le \int_\Omega \!\left[\left(1 - \lambda_1 + \frac{q^2}{L^2}\right)|\psi|^2 - |\psi|^4\right]\!dV \le \frac{AL}{4}\left(1 - \lambda_1 + \frac{q^2}{L^2}\right)_+^2,
+\end{equation*}
+where $\lambda_1 := \lambloch(\Omega;\bA)$ and we used $aX - X^2 \le a_+^2/4$ for all $X\ge 0$.\\
+\emph{Step 3.} If $\lambda_1 \ge 1$, letting $q\to 0^+$ yields $|I|=0$. If $\lambda_1 < 1$, set $a := 1-\lambda_1 > 0$ and $\tilde{q} := q/L = \sqrt{a/3}$ to obtain $|I| \le \frac{A}{8\tilde{q}}(a+\tilde{q}^2)^2 = \frac{2}{3\sqrt{3}}A a^{3/2}$.
+
+\emph{Part (b).}
+\emph{Step 1.} Fix $\delta\in(0,L/2)$ and define the collar-separated pair
+\begin{equation*}
+  \chi(x_1) := \begin{cases} \sin\frac{\pi x_1}{2\delta}, & 0\le x_1<\delta,\\ 1, & \delta\le x_1\le L-\delta,\\ \sin\frac{\pi(L-x_1)}{2\delta}, & L-\delta<x_1\le L, \end{cases}
+  \qquad
+  w(x_1) := \begin{cases} 0, & 0\le x_1<\delta,\\ \frac{x_1-\delta}{L-2\delta}, & \delta\le x_1\le L-\delta,\\ 1, & L-\delta<x_1\le L. \end{cases}
+\end{equation*}
+Setting $\theta = qw$ ($q>0$) yields $\chi^2\nabla\theta = q\nabla w$, and Theorem~\ref{thm:master}(a) immediately gives \eqref{eq:T2b}.\\
+\emph{Step 2.} On each collar $[0,\delta]$, bounding $\Phi_1(a,b)\le a_+$ integrates to $\frac{\delta}{2}(1-\lambda_1) + \frac{\pi^2}{8\delta}$. Substituting $q=(L-2\delta)\sqrt{(1-\lambda_1)/3}$ and $\delta = \frac{\pi}{2\sqrt{1-\lambda_1}}$ (for $L\ge 2\pi/\sqrt{1-\lambda_1}$) yields \eqref{eq:T2bprime}.
+
+\emph{Corollary~\ref{cor:selffield}.}
+For any unit-$L^2$-norm $\phi$ in $V_0$ or $H^1_{\mathrm{per},\chi_0}(\Omega)$ (and any longitudinal shift $k$), writing $\bD_{\bA}\phi = \bD_{\bA_{\mathrm{ext}}}\phi - i\bA_{\mathrm{self}}\phi$ and applying the reverse triangle inequality in $L^2(\Omega;\C^3)$ gives $\|\bD_{\bA}\phi\|_{L^2} \ge (\|\bD_{\bA_{\mathrm{ext}}}\phi\|_{L^2} - \|\bA_{\mathrm{self}}\|_{L^\infty})_+$. For any nonnegative boundary term $r := \int_{\Gamma_R}b^{-1}|\phi|^2\,dS \ge 0$, the elementary inequality $\sqrt{(v-c)_+^2 + r} \ge (\sqrt{v^2+r} - c)_+$ (verified by squaring when $v\ge c$ since $v \le \sqrt{v^2+r}$, and by $\sqrt{v^2+r} \le v + \sqrt{r} < c + \sqrt{r}$ when $0\le v < c$) gives
+\begin{equation*}
+  \sqrt{\|\bD_{\bA}\phi\|_{L^2}^2 + r} \ge \Big(\sqrt{\|\bD_{\bA_{\mathrm{ext}}}\phi\|_{L^2}^2 + r} - \|\bA_{\mathrm{self}}\|_{L^\infty}\Big)_+ \ge \Big(\sqrt{\lambda_1(\Omega;\bA_{\mathrm{ext}})} - \|\bA_{\mathrm{self}}\|_{L^\infty}\Big)_+.
+\end{equation*}
+Taking the infimum over unit-norm $\phi$ (and $k\in\R$ in the Bloch case) yields \eqref{eq:T2d}.
+\end{proof}
+
+\section{Theorem 3: Sharp Bends, Current Crowding, and Bottleneck Subdomains}\label{sec:thm3}
+
+\begin{theorem}[Sharp Corners and Bottleneck Subdomain Ceiling]\label{thm:bends}
+Let $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ satisfy \eqref{eq:GLw} on an arbitrary bounded 3D Lipschitz conductor $\Omega$ (including sharp $90^\circ$/$180^\circ$ bends, finite-width slits, notches, meanders, and 3D hourglass constrictions) with arbitrary $\bA$, arbitrary vortices, and $M_\infty^2$ from \eqref{eq:Minf}.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Global Harmonic-Conductance Ceiling at Sharp Corners)} Both \eqref{eq:T1b} and the parameter-free bound \eqref{eq:T1bprime} hold verbatim, bounding $|I|$ directly from $G_{\bM}$ even when $|\nabla\psih|=\infty$ at sharp re-entrant corners.
+  \item \emph{(Local Separating Bottleneck Law)} Let $U \subset \Omega$ be \emph{any} Lipschitz subdomain cleanly separating $\Gamma_0$ from $\Gamma_1$ in $\Omega$, meaning $\Omega\setminus\overline{U} = \Omega_0 \sqcup \Omega_1$ with $\overline{\Omega_0}\cap\overline{\Omega_1}=\emptyset$, $\Gamma_0\subset\partial\Omega_0$, $\Gamma_1\subset\partial\Omega_1$, and separated entrance/exit cuts $\Sigma_0 := \partial U\cap\partial\Omega_0$, $\Sigma_1 := \partial U\cap\partial\Omega_1$ satisfying $\overline{\Sigma_0}\cap\overline{\Sigma_1}=\emptyset$ ($\operatorname{dist}(\Sigma_0,\Sigma_1)>0$, $\partial U = \Sigma_0\cup\Sigma_1\cup(\partial U\cap\Gamma_N)\cup(\partial U\cap\Gamma_R)$, so no bypass component of $\Omega\setminus\overline{U}$ connects $\Gamma_0$ to $\Gamma_1$ or bridges $\Sigma_0$ and $\Sigma_1$ outside $U$). Then $\psi|_U$ solves \eqref{eq:GLw} on $U$ with $|\psi|_{\Sigma_0\cup\Sigma_1}\le M_\infty$, so the trace-modulus ceilings of Theorem~\ref{thm:master}(a), Theorem~\ref{thm:master}(b)--\eqref{eq:T1bprime}, and Theorem~\ref{thm:magnetic}(b)--\eqref{eq:T2bprime} apply directly to $U$ alone, independent of arbitrarily large banks or wide arms. In particular, if $U$ is a straight arm or constriction neck of cross-section $A_{\min}$ and length $\ell$ ($\alpha=\beta=M_\infty=1$, $\bM=\mathbf{I}$) with $\lammix(U;\bA) < 1$ and $\ell \ge 2\pi/\sqrt{1-\lammix(U;\bA)}$ (for $\lammix(U;\bA)\ge 1$, the general collar ceiling \eqref{eq:T2b} applies directly on $U$):
+  \begin{equation}
+    |I| \le \frac{2}{3\sqrt{3}}\,A_{\min}\,\big(1 - \lammix(U;\bA)\big)^{3/2} + \frac{\sqrt{3}\pi\,A_{\min}}{2\big(\ell - \pi/\sqrt{1-\lammix(U;\bA)}\big)}.
+    \tag{T3b}\label{eq:T3b}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Part (a) is immediate from Theorem~\ref{thm:master}(b), whose proof via Lemma~\ref{lem:masterB} requires only $\psih\in H^1(\Omega)$ and never assumes $|\nabla\psih|\in L^\infty(\Omega)$.\\
+\emph{Step 2.} For Part (b), any $\varphi \in H^1(U;\C)$ vanishing on $\Sigma_0\cup\Sigma_1$ extends by zero to $\tilde{\varphi}\in V_0(\Omega)$; testing \eqref{eq:GLw} on $\Omega$ with $\tilde{\varphi}$ shows that $\psi|_U$ solves \eqref{eq:GLw} on $U$.\\
+\emph{Step 3.} Because $\Omega\setminus\overline{U} = \Omega_0 \sqcup \Omega_1$ with $\overline{\Omega_0}\cap\overline{\Omega_1}=\emptyset$ (no bypass component connects $\Gamma_0$ to $\Gamma_1$ or touches both $\Sigma_0$ and $\Sigma_1$ outside $U$), any $w_U \in H^1(U;\R)\cap L^\infty(U)$ with $w_U|_{\Sigma_0}=0$, $w_U|_{\Sigma_1}=1$ extends cleanly by $0$ on $\Omega_0$ and by $1$ on $\Omega_1$ to an admissible $w \in H^1(\Omega;\R)\cap L^\infty(\Omega)$ with $\nabla w = 0$ a.e.\ in $\Omega\setminus U$. Lemma~\ref{lem:cons} gives $\int_U \nabla w_U\cdot\bJ\,dV = \int_\Omega \nabla w\cdot\bJ\,dV = I$.\\
+\emph{Step 4.} By Lemma~\ref{lem:maxp} on $\Omega$, $|\psi|\le M_\infty$ a.e.\ in $U$ and in trace on $\Sigma_0\cup\Sigma_1$. Applying the trace-modulus ceilings of Theorem~\ref{thm:master}(a)--(b) and Theorem~\ref{thm:magnetic}(b) on $U$ proves \eqref{eq:T3b}.
+\end{proof}
+
+\begin{remark}[Finite-arm bank proximity vs.\ long-arm current crowding]
+In finite-arm bends, hairpins, and notches, the positive $O(A_{\min}/\ell)$ collar term in \eqref{eq:T3b} captures bank-proximity enhancement above naive $J_{\mathrm{dep}}A_{\min}$---indeed, in Suite~3 all four finite-arm 3D geometries remain slightly above $J_{\mathrm{dep}}A_{\min}$ once tightly converged ($1.003$--$1.160\,J_{\mathrm{dep}}A_{\min}$), while staying strictly below Theorem~\ref{thm:bends}(a) at $70.6\%$--$93.7\%$ saturation. In the truly long-arm limit ($\ell\gg\xi$), the collar term vanishes as $O(\xi/\ell)$, and inner-corner current crowding and vortex nucleation \cite{clem2011,jonsson2022} are expected physically to reduce $I_c$ below $\frac{2}{3\sqrt{3}}A_{\min}$ (a physical expectation studied numerically in \cite{jonsson2022}, not proved as a strict inequality by \eqref{eq:T3b} nor realized at the moderate arm lengths of Suite~3).
+\end{remark}
+
+\section{Theorem 4: Inhomogeneous Pinning, Anisotropy, and 3D SNS Decay}\label{sec:thm4}
+
+\begin{theorem}[Inhomogeneous Materials, Pinning Monotonicity, Anisotropy, and SNS Decay]\label{thm:inhom}
+Let $\psi \in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ satisfy \eqref{eq:GLw} with general $\bM(\bx),\alpha(\bx),\beta(\bx)$ and total field $\bA(\bx)$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Inhomogeneous Pinning-Monotonicity Ceiling)} Define the shifted magnetic Schr{\"o}dinger eigenvalue
+  \begin{equation}
+    \mumix(\Omega;\bA,\bM,\alpha,b) := \inf_{\phi\in V_0\setminus\{0\}} \frac{\int_\Omega\big(|\bD\phi|_{\bM}^2 - \alpha|\phi|^2\big)\,dV + \int_{\Gamma_R}b^{-1}|\phi|^2\,dS}{\int_\Omega |\phi|^2\,dV}.
+  \end{equation}
+  For any admissible $(\chi,\theta,w)$ as in Theorem~\ref{thm:master}(a) (or $\chi\equiv 1$ in the gauge-periodic setting with Floquet-minimized $\mubloch$ over $H^1_{\mathrm{per},\chi_0}(\Omega)$),
+  \begin{align}
+    |I| &\le \frac{1}{2q}\int_\Omega \Phi_{M_\infty^2}\!\left(\chi^2\big(-\mumix + |\nabla\theta|_{\bM}^2\big) + |\nabla\chi|_{\bM}^2,\;\; \chi^2\beta(\bx)\right)\!dV, \tag{T4a-1}\label{eq:T4a1}\\
+    |I| &\le \frac{1}{2q}\int_\Omega \Phi_{M_\infty^2}\!\left(\chi^2\big(\alpha(\bx) - \lammix + |\nabla\theta|_{\bM}^2\big) + |\nabla\chi|_{\bM}^2,\;\; \chi^2\beta(\bx)\right)\!dV. \tag{T4a-2}\label{eq:T4a2}
+  \end{align}
+  \emph{Pinning Corollary:} Modifying a clean host superconductor $(\alpha_0,\beta_0,\bM_0)$ by introducing arbitrary normal or depressed-$T_c$ pinning defects with fixed stiffness tensor $\bM\equiv\bM_0$, $\alpha(\bx)\le\alpha_0$, $\beta(\bx)\ge\beta_0$ a.e., and $|\psi|_{\Gamma_0\cup\Gamma_1}\le M_{\infty,0}$ satisfies $M_\infty^2 \le M_{\infty,0}^2$, leaves $\lambda_1(\Omega;\bA,\bM_0,b)$ unchanged, increases or preserves $\mumix(\Omega;\bA,\bM_0,\alpha,b)$, and therefore can only \emph{decrease or preserve} both ceilings \eqref{eq:T4a1} and \eqref{eq:T4a2}: no normal or depressed-$T_c$ pinning microstructure can ever raise $I_c$ above the clean depairing ceiling at any fixed total vector potential $\bA$ (or fixed external field in the high-$\kappa$ limit). (For periodic channels with $\Gamma_R=\emptyset$ and constant $\alpha_0$ where $\lambloch(\Omega;\mathbf{0},\bM_0,b)=0$ independently of $\bM$, monotonicity of \eqref{eq:T4a2} also holds for reduced stiffness $\bM\preceq\bM_0$ at $\bA=\mathbf{0}$; whenever $\lambda_1(\Omega;\bA,\bM_0,b)>0$---whether from $\bA\neq\mathbf{0}$, lateral Robin cladding $\Gamma_R\neq\emptyset$, or finite-length Dirichlet contacts---reducing $\bM$ lowers $\lambda_1$ and can raise the ceiling, a physical effect such as impurity-enhanced $H_{c2}$ captured automatically by \eqref{eq:T4a1}--\eqref{eq:T4a2}.)
+
+  \item \emph{(Exact Directional Anisotropy Laws: Transversely Periodic vs.\ Insulated Wire)} For a homogeneous anisotropic superconductor ($\alpha=\beta=M_\infty=1$, $\bM = \operatorname{diag}(1,1,\gamma_{\mathrm{anis}}^{-2})$ with $\gamma_{\mathrm{anis}} = \sqrt{m_c/m_{ab}} \ge 1$) and an $L$-periodic or gauge-periodic channel of cross-section $A$ oriented along unit vector $\be$ at angle $\vartheta$ to the $ab$-plane (with $\lambloch(\Omega;\bA,\bM)$ defined over the matching gauge-periodic space $H^1_{\mathrm{per},\chi_0}(\Omega)$ along $\be$):
+  \begin{enumerate}[label=(\roman*),nosep]
+    \item \emph{General / transversely periodic conductor:}
+    \begin{equation}
+      \begin{aligned}
+        |I| &\le \frac{2}{3\sqrt{3}}\,A\,\sqrt{\be\cdot\bM\be}\,\big(1 - \lambloch(\Omega;\bA,\bM)\big)_+^{3/2} \\
+            &= \frac{2}{3\sqrt{3}}\,A\,\sqrt{\cos^2\vartheta + \gamma_{\mathrm{anis}}^{-2}\sin^2\vartheta}\,\big(1 - \lambloch(\Omega;\bA,\bM)\big)_+^{3/2}.
+      \end{aligned}
+      \tag{T4b}\label{eq:T4b}
+    \end{equation}
+    \item \emph{Finite-width insulated or Robin-clad wire ($\partial\Omega\setminus(\{0,L\}\times\Sigma) = \Gamma_N\cup\Gamma_R$, so $\bn\cdot\bJ=0$ laterally):}
+    \begin{equation}
+      \begin{aligned}
+        |I| &\le \frac{2}{3\sqrt{3}}\,\frac{A}{\sqrt{\be\cdot\bM^{-1}\be}}\,\big(1 - \lambloch(\Omega;\bA,\bM)\big)_+^{3/2} \\
+            &= \frac{2}{3\sqrt{3}}\,\frac{A}{\sqrt{\cos^2\vartheta + \gamma_{\mathrm{anis}}^{2}\sin^2\vartheta}}\,\big(1 - \lambloch(\Omega;\bA,\bM)\big)_+^{3/2}.
+      \end{aligned}
+      \tag{T4b'}\label{eq:T4bwire}
+    \end{equation}
+  \end{enumerate}
+  At $\bA=\mathbf{0}$ and $\Gamma_R=\emptyset$, \eqref{eq:T4b} attains exact $1.000000$ sharpness in the transversely periodic sheet limit while \eqref{eq:T4bwire} attains exact $1.000000$ sharpness on finite-width insulated wires of arbitrary cross-section $\Sigma$. By Cauchy--Schwarz, $(\be\cdot\bM^{-1}\be)^{-1/2} < (\be\cdot\bM\be)^{1/2}$ whenever $\gamma_{\mathrm{anis}}>1$ and $\vartheta\notin\{0^\circ,90^\circ\}$, rigorously proving that lateral insulation of any finite width suppresses tilted anisotropic conductors strictly below the transversely periodic ceiling \eqref{eq:T4b} whenever $\lambloch < 1$ (matching Suite~4B to $1.000000$).
+
+  \item \emph{(Exact 3D Exponential SNS Weak-Link Decay Law)} Suppose $\Omega$ contains a cleanly separating normal-metal barrier subdomain $\Omega_N \subset \Omega$ in the sense of Theorem~\ref{thm:bends}(b) (interfaces $\Sigma_0,\Sigma_1$, lateral sides in $\Gamma_N\cup\Gamma_R$) where $\alpha(\bx) \le -\kappa_N^2 < 0$ a.e. Let $h \in H^1(\Omega_N;\R)$ be the unique nonnegative weak solution ($h>0$ whenever $M_\infty>0$) of
+  \begin{multline*}
+    -\nabla\cdot(\bM\nabla h) + \kappa_N^2 h = 0 \text{ in }\Omega_N, \qquad h|_{\Sigma_0\cup\Sigma_1} = M_\infty,\\
+    \bn\cdot(\bM\nabla h)|_{\Gamma_N} = 0, \qquad (\bn\cdot\bM\nabla h + b^{-1}h)|_{\Gamma_R} = 0.
+  \end{multline*}
+  Then: (1) $|\psi(\bx)| \le h(\bx)$ for a.e.\ $\bx\in\Omega_N$, independent of $\bA$ and vortices; and (2) on a cylindrical barrier $\Omega_N = [0,L_N]\times\Sigma$ ($|\Sigma|=A$) with constant isotropic or block-diagonal $\bM$ ($M_{11}=m_1>0$, $\tilde\kappa_N := \kappa_N/\sqrt{m_1}$), for every half-window $a \in (0,L_N/2]$,
+  \begin{equation}
+    |I| \le M_\infty^2 m_1 A\,\frac{\pi}{4a\sqrt{2 + 16 a^2\tilde\kappa_N^2/\pi^2}}\,\frac{\cosh^2(\tilde\kappa_N a)}{\cosh^2(\tilde\kappa_N L_N/2)}.
+    \tag{T4c}\label{eq:T4c}
+  \end{equation}
+  In particular, setting $a = \min(L_N/2, \tilde\kappa_N^{-1})$ gives $|I| \le 3.932\,M_\infty^2\sqrt{m_1}\kappa_N A\,e^{-\tilde\kappa_N L_N}$ for all $\tilde\kappa_N L_N \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Moving $-\int_\Omega \alpha\chi^2|\psi|^2\,dV$ to the left-hand side of \eqref{eq:IDA} and applying the definition of $\mumix$ gives \eqref{eq:T4a1}; keeping $\alpha(\bx)$ on the right gives \eqref{eq:T4a2}. The Pinning Corollary follows immediately from $M_\infty^2 \le M_{\infty,0}^2$ and the monotonicity of $\Phi_M(a,b)$ in $(M,a,b)$ (non-decreasing in $M$ and $a$, non-increasing in $b$).
+
+\emph{Part (b).} Along a gauge-periodic channel in direction $\be$ (coordinates $(x_1,\bx_\perp)$ with $x_1=\be\cdot\bx$), setting $\bomega = \pm\frac{q}{L}\be$ gives $|\bomega|_{\bM}^2 = \frac{q^2}{L^2}m_{\be}$ where $m_{\be} = \be\cdot\bM\be = \cos^2\vartheta + \gamma_{\mathrm{anis}}^{-2}\sin^2\vartheta$. Repeating Theorem~\ref{thm:magnetic}(a) with $\tilde{q} = \frac{q}{L}\sqrt{m_{\be}}$ yields $|I| \le \frac{\sqrt{m_{\be}}A}{8\tilde{q}}(1-\lambloch + \tilde{q}^2)_+^2$, minimized at $\tilde{q} = \sqrt{(1-\lambloch)_+/3}$ to prove \eqref{eq:T4b} (attained at $\bA=\mathbf{0}$, $\Gamma_R=\emptyset$ in a transversely periodic cell by $\psi = \sqrt{2/3}\,e^{i(\be\cdot\bx)/\sqrt{3m_{\be}}}$). On a finite-width insulated or Robin-clad wire ($\partial\Omega\setminus(\{0,L\}\times\Sigma)=\Gamma_N\cup\Gamma_R$), for every constant vector $\bv\perp\be$ the $x_1$-independent coordinate $\zeta(\bx)=\bv\cdot\bx_\perp$ is bounded on $\Sigma$, so $\varphi = i\zeta\psi \in H^1_{\mathrm{per},\chi_0}(\Omega)$ is admissible in \eqref{eq:GLw}; taking real parts gives $\bv\cdot\int_\Omega\bJ\,dV=0$, hence $\int_\Omega\bJ\,dV = (IL)\be$. Setting $\bomega = \pm c\,\bM^{-1}\be$ ($c>0$) and decomposing $\bM^{-1}\be = \kappa_{\mathrm{wire}}\be + \mathbf{u}_\perp$ with $\kappa_{\mathrm{wire}} := \be\cdot\bM^{-1}\be = \cos^2\vartheta + \gamma_{\mathrm{anis}}^2\sin^2\vartheta$ and $\mathbf{u}_\perp\perp\be$ therefore gives $\int_\Omega\bomega\cdot\bJ\,dV = \pm c\kappa_{\mathrm{wire}}IL$ and $|\bomega|_{\bM}^2 = c^2\kappa_{\mathrm{wire}}$. Because $\eta(\bx_\perp) := \pm c(\mathbf{u}_\perp\cdot\bx_\perp)$ is smooth, bounded, and independent of $x_1$, the transversely gauge-shifted function $\phi := e^{-i\eta(\bx_\perp)}\psi$ remains in the exact same space $H^1_{\mathrm{per},\chi_0}(\Omega)$ with $|\phi|=|\psi|$ in $\Omega$ and on $\Gamma_R$, and satisfies $|\bD_{\pm c\bM^{-1}\be}\psi|_{\bM}^2 = |(\bD - ik\be)\phi|_{\bM}^2$ a.e.\ for $k := \pm c\kappa_{\mathrm{wire}}$. Applying the Rayleigh--Ritz bound for $\lambloch(\Omega;\bA,\bM)$ to $\phi$ in \eqref{eq:IDA} and optimizing over $\tilde{q} := c\sqrt{\kappa_{\mathrm{wire}}} > 0$ yields \eqref{eq:T4bwire}, which at $\bA=\mathbf{0}$, $\Gamma_R=\emptyset$ is attained with equality by $\psi(\bx)=\sqrt{2/3}\,e^{i(\bM^{-1}\be\cdot\bx)/\sqrt{3\kappa_{\mathrm{wire}}}}$ (since $\bn\cdot(\bM\nabla\psi)\propto \bn\cdot\be = 0$ on the lateral boundary).
+
+\emph{Part (c).}
+\emph{Step 1.} Fix $\varepsilon>0$ and set $\rho_\varepsilon := \sqrt{|\psi|^2+\varepsilon^2}$, $h_\varepsilon := \sqrt{h^2+\varepsilon^2}$, and $w_\varepsilon := (\rho_\varepsilon - h_\varepsilon)_+$. Since $|\psi|\le M_\infty = h$ on $\Sigma_0\cup\Sigma_1$, $w_\varepsilon|_{\Sigma_0\cup\Sigma_1}=0$, so $\varphi := \frac{w_\varepsilon}{\rho_\varepsilon}\psi$ extends by zero to $V_0(\Omega)$.\\
+\emph{Step 2 (Anisotropic regularized diamagnetic inequality, cf.\ \cite{kato1972}).} Pointwise a.e., $\rho_\varepsilon\nabla\rho_\varepsilon = \operatorname{Re}(\psi^*\bD\psi)$, so Cauchy--Schwarz for $\bM$ gives $\rho_\varepsilon|\nabla\rho_\varepsilon|_{\bM}^2 \le |\psi|\,|\nabla\rho_\varepsilon|_{\bM}|\bD\psi|_{\bM} \le \rho_\varepsilon|\nabla\rho_\varepsilon|_{\bM}|\bD\psi|_{\bM}$, whence $|\nabla\rho_\varepsilon|_{\bM} \le |\bD\psi|_{\bM}$ a.e.\\
+\emph{Step 3.} Testing \eqref{eq:GLw} with $\varphi = \frac{w_\varepsilon}{\rho_\varepsilon}\psi$ and taking real parts yields
+\begin{equation*}
+  \int_{\Omega_N}\!\left[\frac{w_\varepsilon}{\rho_\varepsilon}|\bD\psi|_{\bM}^2 + \nabla\!\left(\frac{w_\varepsilon}{\rho_\varepsilon}\right)\cdot\bM(\rho_\varepsilon\nabla\rho_\varepsilon)\right]\!dV + \int_{\partial\Omega_N\cap\Gamma_R}\frac{w_\varepsilon}{b}\frac{|\psi|^2}{\rho_\varepsilon}\,dS = \int_{\Omega_N}\frac{w_\varepsilon}{\rho_\varepsilon}(\alpha-\beta|\psi|^2)|\psi|^2\,dV.
+\end{equation*}
+By Step~2, the first bracket is $\ge \nabla w_\varepsilon\cdot\bM\nabla\rho_\varepsilon$ (the $\frac{w_\varepsilon}{\rho_\varepsilon}|\nabla\rho_\varepsilon|_{\bM}^2$ terms cancel identically), while the right-hand side is $\le -\kappa_N^2\int_{\Omega_N} w_\varepsilon\frac{|\psi|^2}{\rho_\varepsilon}\,dV$.\\
+\emph{Step 4.} Letting $\varepsilon\to 0^+$ by dominated convergence gives $\int_{\Omega_N}\nabla w\cdot\bM\nabla|\psi|\,dV + \kappa_N^2\int_{\Omega_N}w|\psi|\,dV + \int_{\partial\Omega_N\cap\Gamma_R}\frac{w}{b}|\psi|\,dS \le 0$ for $w := (|\psi|-h)_+$. Subtracting the weak equation for $h$ tested against $w$ gives $\int_{\Omega_N}(|\nabla w|_{\bM}^2 + \kappa_N^2 w^2)\,dV + \int_{\partial\Omega_N\cap\Gamma_R}\frac{w^2}{b}\,dS \le 0$, forcing $w=0$ and $|\psi|\le h$ a.e.\ in $\Omega_N$.\\
+\emph{Step 5.} On the cylindrical barrier $\Omega_N=[0,L_N]\times\Sigma$, weak comparison with $h_1(x_1) := M_\infty\frac{\cosh(\tilde\kappa_N(x_1-L_N/2))}{\cosh(\tilde\kappa_N L_N/2)}$ gives $|\psi|\le M_a := M_\infty\frac{\cosh(\tilde\kappa_N a)}{\cosh(\tilde\kappa_N L_N/2)}$ on the central sub-slab $U_a = [L_N/2-a, L_N/2+a]\times\Sigma$.\\
+\emph{Step 6.} Applying Theorem~\ref{thm:master}(b) on $U_a$ (where $\psih(x_1) = \frac{x_1-(L_N/2-a)}{2a}$, $|\nabla\psih|_{\bM}^2 = \frac{m_1}{4a^2}$, $G_{\bM}(U_a)=\frac{m_1 A}{2a}$, and $\alpha\le -\kappa_N^2$) with $\lambda := \sqrt{2 + 16 a^2\tilde\kappa_N^2/\pi^2}$ makes the linear coefficient inside $\Phi_{M_a^2}$ nonpositive, killing the interior integral identically and leaving only $\frac{\pi M_a^2 G_{\bM}(U_a)}{2\lambda}$, which is \eqref{eq:T4c}. Setting $a=\tilde\kappa_N^{-1}$ for $\tilde\kappa_N L_N \ge 2$ gives prefactor $\frac{\pi\cosh^2(1)}{\sqrt{2+16/\pi^2}} \approx 3.9310 \le 3.932$ times $e^{-\tilde\kappa_N L_N}$ (using $\cosh^2(x)\ge \frac{1}{4}e^{2x}$).
+\end{proof}
+
+\section{Theorem 5: Multiply Connected 3D Rings and Little--Parks Destruction}\label{sec:thm5}
+
+\begin{theorem}[Exact 3D Little--Parks Flux-Modulated Supercurrent Ceiling]\label{thm:ring}
+Let $\Omega\subset\R^3$ be a bounded multiply connected Lipschitz 3D superconducting ring with single-hole topology ($b_1(\Omega)=1$), $\Gamma_0=\Gamma_1=\emptyset$, and $\partial\Omega=\Gamma_N\cup\Gamma_R$. Given a regular cross-sectional cut $\Sigma_{\mathrm{cut}}\subset\Omega$ admitting a two-sided collar and rendering $\Omega\setminus\Sigma_{\mathrm{cut}}$ simply connected, construct a smooth closed jump-$2\pi$ ramp $\bomega_0\in L^\infty(\Omega;\R^3)$ supported in a collar of $\Sigma_{\mathrm{cut}}$ and solve by Lax--Milgram \cite{evans2010,gilbarg2001} for $u\in H^1(\Omega;\R)/\R$ satisfying $\int_\Omega \nabla\zeta\cdot\bM(\bomega_0+\nabla u)\,dV = 0$ for all $\zeta\in H^1(\Omega;\R)$. Then $\bomega := \bomega_0 + \nabla u \in L^2(\Omega;\R^3)$ is the unique weak closed $\bM$-harmonic circulation 1-form (valid on arbitrary Lipschitz rings without smooth-domain Hodge theory; $\nabla\times\bomega=\mathbf{0}$ weakly, $\int_\Omega \nabla\zeta\cdot\bM\bomega\,dV=0$ for all $\zeta\in H^1(\Omega;\R)$, and $\oint_\gamma \bomega\cdot d\mathbf{l}=2\pi$ in the cohomology / weak closed-form sense for every loop $\gamma$ winding once positively around the hole), and the circulating supercurrent is $I = \frac{1}{2\pi}\int_\Omega \bomega\cdot\bJ\,dV$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(General 3D Flux-Shifted Eigenvalue Ceiling)} For every $q>0$, set $\bD_{\pm q\bomega} := \nabla - i(\bA\pm q\bomega)$, define the magnetic form domain $\mathcal{D}_q := \{\phi\in H^1(\Omega;\C)\setminus\{0\} : \bomega\phi \in L^2(\Omega;\C^3)\}$ (which automatically contains every weak solution $\psi\in H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$, even at 3D re-entrant polyhedral vertices where $\bomega\in L^2\setminus L^3$), and let
+  \begin{equation*}
+    \lamneu(\Omega;\bA\pm q\bomega,\bM,b) := \inf_{\phi\in\mathcal{D}_q} \frac{\int_\Omega |\bD_{\pm q\bomega}\phi|_{\bM}^2\,dV + \int_{\Gamma_R}b^{-1}|\phi|^2\,dS}{\int_\Omega |\phi|^2\,dV}.
+  \end{equation*}
+  Then (noting $|\bomega|_{\bM}^2\in L^1(\Omega)$ ensures the integral is finite even at sharp re-entrant corners because $\Phi_{M_\infty^2}(a,\beta)\le a_+ M_\infty^2$)
+  \begin{equation}
+    \pm I \le \inf_{q>0}\,\frac{1}{4\pi q}\int_\Omega \Phi_{M_\infty^2}\!\left(\alpha(\bx) - \lamneu(\Omega;\bA\pm q\bomega,\bM,b) + q^2|\bomega(\bx)|_{\bM}^2,\;\; \beta(\bx)\right)\!dV.
+    \tag{T5a}\label{eq:T5a}
+  \end{equation}
+  \item \emph{(1D Thin-Ring Little--Parks Limit and Complete Destruction)} In the 1D thin-ring limit ($\operatorname{diam}(\Sigma)/R\to 0$, $\Gamma_R=\emptyset$, $\alpha=\beta=M_\infty=1$, $\bM=\mathbf{I}$, Aharonov--Bohm flux $f = \Phi/\Phi_0\in\R$ confined to the hole so $\bB=\mathbf{0}$ inside the wire), $\bomega = \frac{1}{R}\hat{\boldsymbol{\varphi}}$ and $\lamneu(\bA+q\bomega) = \frac{1}{R^2}\operatorname{dist}(f+q,\Z)^2$, giving
+  \begin{equation}
+    I \le \inf_{q>0}\,\frac{RA}{8q}\left(1 - \frac{\operatorname{dist}(f+q,\Z)^2 - q^2}{R^2}\right)_+^2 \qquad \text{(and }-I\text{ with }f\mapsto -f\text{)}.
+    \tag{T5b}\label{eq:T5b}
+  \end{equation}
+  In particular, at half-integer flux $f\in\Z+\frac{1}{2}$ and $R \le \frac{1}{2}\xi$, $I = 0$ identically; and whenever the maximizing winding sector $n\in\Z$ (with $d := n-f \in (0,R)$) satisfies $|R^2 - 3(n-f)^2| \le n-f$, \eqref{eq:T5b} matches the exact Little--Parks current $I_+(R,f) = \max_{n:v_n>0} A(1-v_n^2)_+ v_n$ ($v_n = (n-f)/R$) to $1.000000$ while capturing the non-reciprocal flux-biased asymmetry $I_+(R,f)\neq I_-(R,f)$ for generic $f\notin\frac{1}{2}\Z$ outside the destructive window $\operatorname{dist}(f,\Z)\ge R$ and the discrete multi-winding level-crossing curves $R^2 = \frac{3}{4}m^2 + (\frac{k}{2}-f)^2$ ($m\in\Z_{\ge 1}$, $k\in\Z$, $k\equiv m\pmod 2$; in particular, $I_+(R,f)\neq I_-(R,f)$ holds for every $f\notin\frac{1}{2}\Z$ whenever $\frac{1}{2} < R/\xi \le \frac{\sqrt{3}}{2}$). (For 3D rings of finite wall thickness, \eqref{eq:T5a} applies directly with the 3D discrete or continuum operator $\lamneu$, as verified in Suite~5.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Cutting $\Omega$ along $\Sigma_{\mathrm{cut}}$ yields a simply connected domain where $\bomega_0 = \nabla\varphi_0$ with jump $2\pi$ across $\Sigma_{\mathrm{cut}}$, so Lemma~\ref{lem:cons} gives $I = \frac{1}{2\pi}\int_\Omega \bomega_0\cdot\bJ\,dV$; truncating $u_k = \max(-k,\min(k,u))\in H^1\cap L^\infty$ in Lemma~\ref{lem:cons}(1) and letting $k\to\infty$ gives $\int_\Omega\nabla u\cdot\bJ\,dV = 0$, confirming $I = \frac{1}{2\pi}\int_\Omega \bomega\cdot\bJ\,dV$.\\
+\emph{Step 2.} Since $\Gamma_0=\Gamma_1=\emptyset$, $\chi\equiv 1$ is admissible in Lemma~\ref{lem:masterA} with $\nabla\chi\equiv 0$ and single-valued shift $\pm q\bomega$. Applying the Rayleigh--Ritz lower bound for $\lamneu(\Omega;\bA\pm q\bomega,\bM,b)$ yields
+\begin{equation*}
+  \pm 4\pi q I \le \int_\Omega \!\left[\big(\alpha - \lamneu(\Omega;\bA\pm q\bomega,\bM,b) + q^2|\bomega|_{\bM}^2\big)|\psi|^2 - \beta|\psi|^4\right]\!dV.
+\end{equation*}
+\emph{Step 3.} Maximizing pointwise over $|\psi|^2\in[0,M_\infty^2]$ and taking $\inf_{q>0}$ gives \eqref{eq:T5a}, which specializes on a thin ring ($\mathrm{Vol}=2\pi RA$, $|\bomega|^2=R^{-2}$) to \eqref{eq:T5b}.\\
+\emph{Step 4.} At $f=\frac{1}{2}$ and $R\le\frac{1}{2}$, for $0<q<\frac{1}{2}$ we have $\operatorname{dist}(\frac{1}{2}+q,\Z) = \frac{1}{2}-q$, so $1 - \frac{(\frac{1}{2}-q)^2-q^2}{R^2} = 1 - \frac{1}{4R^2} + \frac{q}{R^2} \le \frac{q}{R^2}$; thus $\frac{RA}{8q}(q/R^2)^2 = \frac{Aq}{8R^3} \to 0$ as $q\to 0^+$, proving $I=0$.\\
+\emph{Step 5.} For any branch $n\in\Z$ with $d:=n-f\in(0,R)$ satisfying $|R^2-3d^2|\le d$, set $q_* := \frac{R^2-d^2}{2d}>0$. Then $|f+q_*-n| = |q_*-d| = \frac{|R^2-3d^2|}{2d} \le \frac{1}{2}$, so $\operatorname{dist}(f+q_*,\Z) = |d-q_*|$ and $1 - \frac{(d-q_*)^2-q_*^2}{R^2} = 2(1-v_n^2)$. Substituting $q_*$ into \eqref{eq:T5b} yields $\frac{RA}{8q_*}\cdot 4(1-v_n^2)^2 = A(1-v_n^2)v_n = I_n$ identically. Finally, for $f\notin\frac{1}{2}\Z$ and $\operatorname{dist}(f,\Z) < R$, equal positive currents $g(v_+)=g(v_-)$ for $g(v):=v(1-v^2)$ on $v_+ = (n_+-f)/R > 0$ and $v_- = (f-n_-)/R > 0$ require either $v_+=v_-$ (impossible since $f\notin\frac{1}{2}\Z$) or $v_+^2 + v_+v_- + v_-^2 = 1$; writing $m:=n_+-n_-\in\Z_{\ge 1}$ and $k:=n_++n_-\in\Z$ ($k\equiv m\pmod 2$) gives $\frac{3}{4}m^2 + (\frac{k}{2}-f)^2 = R^2$, which has no solution for $f\notin\frac{1}{2}\Z$ whenever $\frac{1}{2} < R \le \frac{\sqrt{3}}{2}$ (since $\frac{3}{4}m^2 + (\frac{k}{2}-f)^2 > \frac{3}{4} \ge R^2$).
+\end{proof}
+
+\section{Theorem 6: Dynamic 3D TDGL Exact Voltage and Dissipation Floors}\label{sec:thm6}
+
+Consider a time-dependent solution $(\psi,\Phi_{\mathrm{el}},\bA)$ of the 3D gauge-invariant TDGL equations \cite{schmid1966,gorkov1968,gropp1996} on $\Omega\times[0,T]$ with order-parameter relaxation $\gamma>0$, symmetric uniformly elliptic normal conductivity tensor $\bsigma \in L^\infty(\Omega;\R^{d\times d}_{\mathrm{sym}})$ (satisfying $\sigma_-|\bxi|^2 \le \bxi^\top\bsigma(\bx)\bxi \le \sigma_+|\bxi|^2$ a.e.\ with $0<\sigma_-\le\sigma_+<\infty$), electric field $\bE := -\nabla\Phi_{\mathrm{el}} - \partial_t\bA$, and total current $\bJ_{\mathrm{tot}} = \bJ_s + \bJ_n$:
+\begin{align}
+  \gamma D_t\psi &= \bD\cdot(\bM\bD\psi) + (\alpha - \beta|\psi|^2)\psi, \qquad D_t\psi := (\partial_t + i\Phi_{\mathrm{el}})\psi, \tag{TDGL-1}\label{eq:tdgl1}\\
+  \bJ_s &= \operatorname{Im}(\psi^*\bM\bD\psi), \qquad \bJ_n = \bsigma\bE = -\bsigma(\nabla\Phi_{\mathrm{el}} + \partial_t\bA), \qquad \nabla\cdot(\bJ_s+\bJ_n) = 0, \tag{TDGL-2}\label{eq:tdgl2}
+\end{align}
+with $\bn\cdot(\bM\bD\psi)=0$ and $\bn\cdot\bJ_n=0$ on $\Gamma_N$ ($\bn\cdot\bM\bD\psi + b^{-1}\psi=0$, $\bn\cdot\bJ_n=0$ on $\Gamma_R$) and equipotential contacts $\Phi_{\mathrm{el}}|_{\Gamma_0}=V(t)$, $\Phi_{\mathrm{el}}|_{\Gamma_1}=0$ driving net current $I(t) := \int_\Omega \nabla w\cdot\bJ_{\mathrm{tot}}\,dV$. Write $\overline{g} := \frac{1}{T}\int_0^T g(t)\,dt$, and assume $T$-periodicity of $(\Phi_{\mathrm{el}},\bA)$ and periodicity of $\psi$ up to a constant global phase factor, $\psi(\cdot,T) = e^{i\alpha_T}\psi(\cdot,0)$ for some $\alpha_T\in\R$ (so $|\psi|^2$ and $\mathcal{F}_{\mathrm{GL}}$ are strictly $T$-periodic even under nonzero DC voltage $\overline{V}\neq 0$; or statistically steady bounded evolution as $T\to\infty$ with $|\psi(\cdot,0)|^2\le M_\infty^2$ and uniformly bounded $\|\bA(\cdot,t)\|_{L^2(\Omega)}$ in Part~(a) and $\mathcal{F}_{\mathrm{GL}}(t)$ in Part~(b), so all boundary-in-time terms vanish as $O(1/T)$). By the parabolic Stampacchia maximum principle \cite{evans2010}, $|\psi(\bx,t)|^2 \le M_\infty^2$ a.e. In Part~(a) (homogeneous Dirichlet $\psi|_{\Gamma_0\cup\Gamma_1}=0$ or Robin $(\bn\cdot\bM\bD\psi+b_c^{-1}\psi)|_{\Gamma_0\cup\Gamma_1}=0$ with $b_c\in L^\infty(\Gamma_0\cup\Gamma_1)$, $b_c(\bx)\ge b_{c,-}>0$ a.e.), the contact boundary term has nonnegative sign in the weak Stampacchia identity (just as on $\Gamma_R$), so $M_\infty^2 := \max\big(0,\operatorname{ess\,sup}_\Omega \alpha(\bx)/\beta(\bx)\big)$ omits the contact trace term. Let $\psih^{(\bsigma)} \in H^1(\Omega;\R)$ be the $\bsigma$-harmonic potential ($\nabla\cdot(\bsigma\nabla\psih^{(\bsigma)})=0$, $0$ on $\Gamma_0$, $1$ on $\Gamma_1$, zero normal flux on $\Gamma_N\cup\Gamma_R$), defining the exact normal-state resistance
+\begin{equation}
+  R_n := \left(\int_\Omega \nabla\psih^{(\bsigma)}\cdot\bsigma\nabla\psih^{(\bsigma)}\,dV\right)^{-1} > 0.
+\end{equation}
+
+\begin{theorem}[Exact 3D TDGL Voltage and Joule-Dissipation Floors]\label{thm:tdgl}
+Let $(\psi,\Phi_{\mathrm{el}},\bA)$ be a weak solution of \eqref{eq:tdgl1}--\eqref{eq:tdgl2} with $T$-periodic $(\Phi_{\mathrm{el}},\bA)$, $\psi(\cdot,T)=e^{i\alpha_T}\psi(\cdot,0)$ ($\alpha_T\in\R$), $\psi \in L^\infty(\Omega\times[0,T];\C)\cap L^2(0,T;H^1(\Omega;\C))$, $\partial_t\psi \in L^2(\Omega\times(0,T);\C)$, $\Phi_{\mathrm{el}} \in L^2(0,T;H^1(\Omega;\R))$, and $\bA \in H^1(0,T;L^2(\Omega;\R^d))\cap L^\infty(\Omega\times(0,T);\R^d)$ (which automatically implies $\mathcal{F}_{\mathrm{GL}}\in W^{1,1}(0,T)$ in Part~(b) and $\mathcal{F}_{\mathrm{GL}}^{\mathrm{NSN}}\in W^{1,1}(0,T)$ in the static-$\bA$ remark of Part~(a), as proved in Steps~5--6).
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(NSN Normal-Metal or Robin Contacts: Exact Linear Ohmic Voltage Floor)} Suppose $\psi|_{\Gamma_0\cup\Gamma_1}=0$ or $(\bn\cdot\bM\bD\psi + b_c^{-1}\psi)|_{\Gamma_0\cup\Gamma_1}=0$ with $b_c\in L^\infty(\Gamma_0\cup\Gamma_1)$ satisfying $b_c(\bx)\ge b_{c,-}>0$ a.e.\ (matching $b$ on $\Gamma_R$). Let $\lamnsn := \inf_{t\in[0,T]}\lamnsn(\Omega;\bA(t),\bM,b,b_c)$ (or $\inf_{t\ge 0}$ in the $T\to\infty$ statistically steady variant) be the corresponding magnetic Dirichlet/Robin ground eigenvalue, and set
+  \begin{equation}
+    I_{\mathrm{bound}}^{\mathrm{NSN}} := \inf_{q>0}\,\frac{1}{2q}\int_\Omega \Phi_{M_\infty^2}\!\left(\alpha(\bx) - \lamnsn + q^2|\nabla\psih^{(\bsigma)}|_{\bM}^2,\;\; \beta(\bx)\right)\!dV.
+  \end{equation}
+  Then, even with arbitrary moving 3D vortices, phase-slip centers, and time-varying $\bA(\bx,t)$,
+  \begin{equation}
+    \begin{aligned}
+      \overline{V} &\ge R_n\,\big(\overline{I} - I_{\mathrm{bound}}^{\mathrm{NSN}}\big), \qquad |\overline{V}| \ge R_n\,\big(|\overline{I}| - I_{\mathrm{bound}}^{\mathrm{NSN}}\big)_+,\\
+      \overline{P_{\mathrm{Joule}}} &:= \overline{\int_\Omega \bE\cdot\bsigma\bE\,dV} \ge \frac{\overline{V}^2}{R_n} \ge R_n\,\big(|\overline{I}| - I_{\mathrm{bound}}^{\mathrm{NSN}}\big)_+^2.
+    \end{aligned}
+    \tag{T6a}\label{eq:T6a}
+  \end{equation}
+  (On a straight cylinder $[0,L]\times\Sigma$ with constant isotropic $\sigma_n$ and uniform normal-flux injection $\bn\cdot\bJ_{\mathrm{tot}}|_{\Gamma_0}=-I(t)/A$, $\bn\cdot\bJ_{\mathrm{tot}}|_{\Gamma_1}=+I(t)/A$ instead of equipotential contacts, $w=x_1/L$ yields $-\int_\Omega\nabla w\cdot\sigma_n\nabla\Phi_{\mathrm{el}}\,dV = V_{\mathrm{avg}}(t)/R_n$ identically, so \eqref{eq:T6a} holds verbatim for the cross-section-averaged terminal voltage $V_{\mathrm{avg}}(t) := \frac{1}{A}\int_{\Gamma_0}\Phi_{\mathrm{el}}\,dS - \frac{1}{A}\int_{\Gamma_1}\Phi_{\mathrm{el}}\,dS$; moreover, when $\bA(\bx)$ is \emph{static} with time-independent $b,b_c>0$ and $D_t\psi\in L^2(0,T;H^1(\Omega;\C))$, total input power obeys $\overline{I\cdot V_{\mathrm{avg}}} = \overline{\gamma\int_\Omega|D_t\psi|^2\,dV} + \overline{P_{\mathrm{Joule}}} \ge \overline{P_{\mathrm{Joule}}} \ge \overline{V_{\mathrm{avg}}^2}/R_n \ge \overline{V_{\mathrm{avg}}}^2/R_n$.)
+
+  \item \emph{(Superconducting Banks: Power-Dissipation and Galvanostatic Voltage Floor)} Suppose $|\psi|_{\Gamma_0\cup\Gamma_1}\le M_\infty$, $D_t\psi \in L^2(0,T;H^1(\Omega;\C))$ with $D_t\psi|_{\Gamma_0\cup\Gamma_1}=0$, and $\bA(\bx)$ is static. (When $\psi$ has nonzero traces on both banks with $\Phi_{\mathrm{el}}|_{\Gamma_0}=V(t)$ and $\Phi_{\mathrm{el}}|_{\Gamma_1}=0$, strict $T$-periodicity $\psi(\cdot,T)=e^{i\alpha_T}\psi(\cdot,0)$ imposes $\alpha_T\in 2\pi\Z$ and AC Josephson quantization $T\overline{V}\in 2\pi\Z$, whereas the $T\to\infty$ statistically steady formulation requires no quantization.) For any admissible $(\chi,\theta,w)$ from Theorem~\ref{thm:master}(a) with static ceiling $I_{\mathrm{bound}}(\chi,\theta)$ and test-weighted normal resistance $R_w := (\int_\Omega \nabla w\cdot\bsigma\nabla w\,dV)^{-1} \le R_n$:
+  \begin{equation}
+    \overline{I\cdot V} = \overline{\gamma\int_\Omega |D_t\psi|^2\,dV} + \overline{\int_\Omega \bE\cdot\bsigma\bE\,dV} \ge R_w\,\big(|\overline{I}| - I_{\mathrm{bound}}(\chi,\theta)\big)_+^2.
+    \tag{T6b}\label{eq:T6b}
+  \end{equation}
+  In particular, under constant galvanostatic current drive $I(t)\equiv I > 0$,
+  \begin{equation}
+    \overline{V} \ge R_w\,\frac{\big(I - I_{\mathrm{bound}}(\chi,\theta)\big)_+^2}{I}.
+    \tag{T6b'}\label{eq:T6bprime}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Multiply \eqref{eq:tdgl1} by $\chi^2\psi^*$ ($\chi\equiv 1$ in Part~(a); $\chi|_{\Gamma_0\cup\Gamma_1}=0$ in Part~(b)) and take real parts. Crucially, the scalar-potential term $i\gamma\chi^2\Phi_{\mathrm{el}}|\psi|^2$ is purely imaginary and cancels identically: $\operatorname{Re}(\gamma\chi^2\psi^* D_t\psi) = \frac{\gamma}{2}\partial_t(\chi^2|\psi|^2)$.\\
+\emph{Step 2.} Repeating Lemma~\ref{lem:masterA} with $\bomega = \pm\nabla\theta$ ($\theta = q\psih^{(\bsigma)}\in H^1\cap L^\infty$ in Part~(a), valid even at sharp corners; general admissible $(\chi,\theta,w)$ in Part~(b)) gives at each $t$:
+\begin{multline*}
+  \frac{\gamma}{2}\frac{d}{dt}\!\int_\Omega \chi^2|\psi|^2\,dV \pm 2q I_s^{(w)}(t) + \int_\Omega |\bD_{\pm\nabla\theta}(\chi\psi)|_{\bM}^2\,dV + \text{(nonnegative Robin terms)} \\
+  = \int_\Omega \!\left[\chi^2(\alpha-\beta|\psi|^2) + |\nabla\chi|_{\bM}^2 + \chi^2|\nabla\theta|_{\bM}^2\right]|\psi|^2\,dV,
+\end{multline*}
+where $I_s^{(w)}(t) := \int_\Omega \nabla w\cdot\bJ_s\,dV$.\\
+\emph{Step 3.} Time-averaging over $[0,T]$ kills $\frac{d}{dt}\int_\Omega\chi^2|\psi|^2\,dV$ since $|\psi(\cdot,T)|^2=|\psi(\cdot,0)|^2$. Applying the Rayleigh--Ritz lower bound and $\Phi_{M_\infty^2}$ pointwise proves $|\overline{I_s^{(w)}}| \le I_{\mathrm{bound}}$.\\
+\emph{Step 4.} Since $\nabla\cdot(\bJ_s+\bJ_n)=0$ weakly and $\bn\cdot\bJ_{\mathrm{tot}}=0$ on $\Gamma_N\cup\Gamma_R$, $I(t) = I_s^{(w)}(t) + I_n^{(w)}(t)$ at every $t$. Combining this with Step~3 ($|\overline{I_s^{(w)}}| \le I_{\mathrm{bound}}$) gives both the signed bound and the two-sided magnitude bound
+\begin{equation}
+  \overline{I_n^{(w)}} = \overline{I} - \overline{I_s^{(w)}} \ge \overline{I} - I_{\mathrm{bound}}, \qquad
+  |\overline{I_n^{(w)}}| \ge \big(|\overline{I}| - I_{\mathrm{bound}}\big)_+, \qquad
+  \big(\overline{I_n^{(w)}}\big)^2 \ge \big(|\overline{I}| - I_{\mathrm{bound}}\big)_+^2.
+  \label{eq:thm6_In}
+\end{equation}
+\emph{Step 5 (Part (a)).} With $w = \psih^{(\bsigma)}$, set $\tilde{\Phi} := \Phi_{\mathrm{el}} - V(t)(1-w) \in H^1(\Omega;\R)$, which vanishes on $\Gamma_0\cup\Gamma_1$. Testing the weak $\bsigma$-harmonic equation for $w$ against $\tilde{\Phi}$ and using symmetry $\bsigma = \bsigma^\top$ (no boundary normal-derivative regularity required, valid verbatim at sharp corners!) yields $0 = \int_\Omega \nabla\tilde{\Phi}\cdot\bsigma\nabla w\,dV = \int_\Omega \nabla w\cdot\bsigma\nabla\Phi_{\mathrm{el}}\,dV + V(t)R_n^{-1}$, hence $-\int_\Omega \nabla w\cdot\bsigma\nabla\Phi_{\mathrm{el}}\,dV = V(t)/R_n$ and
+\begin{equation*}
+  I_n^{(w)}(t) = \frac{V(t)}{R_n} - \frac{d}{dt}\int_\Omega \nabla w\cdot\bsigma\bA(\bx,t)\,dV.
+\end{equation*}
+Time-averaging kills the exact time derivative, leaving $\overline{I_n^{(w)}} = \overline{V}/R_n$, which with \eqref{eq:thm6_In} proves $\overline{V} \ge R_n(\overline{I}-I_{\mathrm{bound}}^{\mathrm{NSN}})$ and $|\overline{V}| \ge R_n(|\overline{I}|-I_{\mathrm{bound}}^{\mathrm{NSN}})_+$. Because $\bsigma$ is symmetric positive definite, space-time Cauchy--Schwarz on $\overline{I_n^{(w)}} = \overline{\int_\Omega \nabla w\cdot\bsigma\bE\,dV}$ gives $(\overline{I_n^{(w)}})^2 \le R_n^{-1}\overline{P_{\mathrm{Joule}}}$, completing \eqref{eq:T6a}. (For the uniform normal-flux cylinder with static $\bA(\bx)$ and time-independent $b,b_c>0$, define $\mathcal{F}_{\mathrm{GL}}^{\mathrm{NSN}}(t) := \mathcal{F}_{\mathrm{GL}}(t) + \int_{\Gamma_0\cup\Gamma_1} b_c^{-1}|\psi|^2\,dS$ [omitting the last integral when $\psi|_{\Gamma_0\cup\Gamma_1}=0$]. Repeating Step~6's temporal-gauge differentiation proves $\mathcal{F}_{\mathrm{GL}}^{\mathrm{NSN}}\in W^{1,1}(0,T)$---including the contact Robin integral via the Sobolev trace $W^{1,3/2}(\Omega)\hookrightarrow L^2(\partial\Omega)$ on $\partial_t(e^{i\Lambda}\psi)=e^{i\Lambda}D_t\psi$---and matches the weak form of \eqref{eq:tdgl1} tested against $D_t\psi$ [zero on $\Gamma_0\cup\Gamma_1$ in the Dirichlet case; including $\int_{\Gamma_0\cup\Gamma_1}b_c^{-1}(D_t\psi)^*\psi\,dS$ in the Robin case], giving $\frac{1}{2}\frac{d}{dt}\mathcal{F}_{\mathrm{GL}}^{\mathrm{NSN}} = -\gamma\int_\Omega|D_t\psi|^2\,dV + \int_\Omega\bJ_s\cdot\bE\,dV$ in $L^1(0,T)$. Adding $\int_\Omega\bJ_n\cdot\bE\,dV = P_{\mathrm{Joule}}(t)$ and testing weak charge conservation $\nabla\cdot\bJ_{\mathrm{tot}}=0$ against $\Phi_{\mathrm{el}}$ yields $\int_\Omega(-\nabla\Phi_{\mathrm{el}})\cdot\bJ_{\mathrm{tot}}\,dV = -\int_{\partial\Omega}\Phi_{\mathrm{el}}(\bn\cdot\bJ_{\mathrm{tot}})\,dS = I(t)V_{\mathrm{avg}}(t)$; time-averaging over $[0,T]$ kills $\frac{d}{dt}\mathcal{F}_{\mathrm{GL}}^{\mathrm{NSN}}$ since $\mathcal{F}_{\mathrm{GL}}^{\mathrm{NSN}}$ is invariant under $\psi\mapsto e^{i\alpha_T}\psi$, proving $\overline{I\cdot V_{\mathrm{avg}}} = \overline{\gamma\int_\Omega|D_t\psi|^2\,dV} + \overline{P_{\mathrm{Joule}}} \ge \overline{P_{\mathrm{Joule}}}$. Moreover, because $\bA$ is static ($\bE=-\nabla\Phi_{\mathrm{el}}$), applying spatial Cauchy--Schwarz pointwise at a.e.\ $t\in[0,T]$ to $V_{\mathrm{avg}}(t)/R_n = \int_\Omega \nabla w\cdot\sigma_n\bE(\cdot,t)\,dV$ gives $P_{\mathrm{Joule}}(t) \ge V_{\mathrm{avg}}(t)^2/R_n$, and time-averaging with Jensen's inequality yields $\overline{P_{\mathrm{Joule}}} \ge \overline{V_{\mathrm{avg}}^2}/R_n \ge \overline{V_{\mathrm{avg}}}^2/R_n$.)\\
+\emph{Step 6 (Part (b)).} For the GL free energy $\mathcal{F}_{\mathrm{GL}}(t) = \int_\Omega (|\bD\psi|_{\bM}^2 - \alpha|\psi|^2 + \frac{\beta}{2}|\psi|^4)\,dV + \int_{\Gamma_R}\frac{1}{b}|\psi|^2\,dS$ with static $\bA$ ($\bE=-\nabla\Phi_{\mathrm{el}}$), pass to the temporal gauge $\Lambda(\bx,t) := \int_0^t \Phi_{\mathrm{el}}(\bx,s)\,ds \in H^1(0,T;H^1(\Omega;\R))$ ($\partial_t\Lambda = \Phi_{\mathrm{el}}$, $\nabla\Lambda \in C^0([0,T];L^2(\Omega;\R^d))$) and set $\tilde{\psi} := e^{i\Lambda}\psi \in L^\infty\cap L^2(0,T;H^1(\Omega;\C))$ and $\mathbf{u} := e^{i\Lambda}\bD\psi = \nabla\tilde{\psi} - i(\bA+\nabla\Lambda)\tilde{\psi} \in L^2(\Omega\times(0,T);\C^d)$. Since $\psi, e^{i\Lambda} \in H^1(0,T;L^2)\cap L^\infty$, the product rule gives $\partial_t\tilde{\psi} = e^{i\Lambda}D_t\psi$; for a.e.\ $t$, $e^{i\Lambda}\in H^1\cap L^\infty$ and $D_t\psi\in H^1(\Omega)\hookrightarrow L^6(\Omega)$ ($d\le 3$) yield $\partial_t\tilde{\psi} \in L^2(0,T;W^{1,3/2}(\Omega;\C))$ with weak spatial gradient $\nabla(e^{i\Lambda}D_t\psi) = e^{i\Lambda}\nabla(D_t\psi) + i(\nabla\Lambda)e^{i\Lambda}D_t\psi \in L^2(0,T;L^{3/2}(\Omega))$. Differentiating $\mathbf{u} = \nabla\tilde{\psi} - i\bA\tilde{\psi} - i(\nabla\Lambda)\tilde{\psi}$ in $\mathcal{D}'(\Omega\times(0,T);\C^d)$ (by time-mollification on $(\nabla\Lambda)\tilde{\psi}$ using $\nabla\Lambda\in H^1(0,T;L^2)$ and $\tilde{\psi}\in L^\infty$ with $\partial_t\tilde{\psi}\in L^2(0,T;L^6)$) cancels the $\pm i(\nabla\Lambda)e^{i\Lambda}D_t\psi \in L^2(0,T;L^{3/2})$ terms identically without ever forming $\Phi_{\mathrm{el}}\bD\psi$:
+\begin{equation*}
+  \partial_t\mathbf{u} = e^{i\Lambda}\big[\bD(D_t\psi) - i(\nabla\Phi_{\mathrm{el}})\psi\big] \in L^2(\Omega\times(0,T);\C^d).
+\end{equation*}
+Hence $\mathbf{u}\in H^1(0,T;L^2(\Omega;\C^d))$, so $t\mapsto \frac{1}{2}\int_\Omega |\bD\psi|_{\bM}^2\,dV = \frac{1}{2}\int_\Omega |\mathbf{u}|_{\bM}^2\,dV$ lies in $W^{1,1}(0,T)$ with weak derivative $\operatorname{Re}\int_\Omega \mathbf{u}^*\cdot\bM\partial_t\mathbf{u}\,dV = \operatorname{Re}\int_\Omega (\bD(D_t\psi))^*\cdot\bM\bD\psi\,dV + \operatorname{Re}\int_\Omega i\psi^*(\nabla\Phi_{\mathrm{el}})\cdot\bM\bD\psi\,dV = \operatorname{Re}\int_\Omega (\bD(D_t\psi))^*\cdot\bM\bD\psi\,dV + \int_\Omega \bJ_s\cdot\bE\,dV$ (equivalently, $\frac{d}{dt}\int_\Omega |\bD\psi|_{\bM}^2\,dV = 2\operatorname{Re}\int_\Omega \mathbf{u}^*\cdot\bM\partial_t\mathbf{u}\,dV$). Likewise, $\psi\in H^1(0,T;L^2)\cap L^\infty$ puts the potential integral in $W^{1,1}(0,T)$ with $\frac{1}{2}\partial_t(|\psi|^2) = \operatorname{Re}(\psi^*\partial_t\psi) = \operatorname{Re}(\psi^* D_t\psi)$, and the bounded Lipschitz Sobolev trace $W^{1,3/2}(\Omega)\hookrightarrow L^2(\partial\Omega)$ ($d\le 3$) gives $\tilde{\psi}|_{\Gamma_R}\in H^1(0,T;L^2(\Gamma_R))$ with $\partial_t(\tilde{\psi}|_{\Gamma_R}) = e^{i\Lambda}D_t\psi|_{\Gamma_R}$, putting $\frac{1}{2}\int_{\Gamma_R}b^{-1}|\psi|^2\,dS \in W^{1,1}(0,T)$ with derivative $\operatorname{Re}\int_{\Gamma_R}b^{-1}(D_t\psi)^*\psi\,dS$. Thus $\mathcal{F}_{\mathrm{GL}}\in W^{1,1}(0,T)$, and testing the weak form of \eqref{eq:tdgl1} against $D_t\psi\in L^2(0,T;V_0)$ yields
+\begin{equation*}
+  \frac{1}{2}\frac{d}{dt}\mathcal{F}_{\mathrm{GL}}(t) = -\gamma\int_\Omega |D_t\psi|^2\,dV + \int_\Omega \bJ_s\cdot\bE\,dV \qquad \text{in }L^1(0,T).
+\end{equation*}
+Adding $\int_\Omega \bJ_n\cdot\bE\,dV = \int_\Omega \bE\cdot\bsigma\bE\,dV$ and testing weak charge conservation $\nabla\cdot\bJ_{\mathrm{tot}}=0$ against $\tilde{\Phi} = \Phi_{\mathrm{el}} - V(t)(1-w)$ gives $\int_\Omega \bJ_{\mathrm{tot}}\cdot(-\nabla\Phi_{\mathrm{el}})\,dV = V(t)\int_\Omega \nabla w\cdot\bJ_{\mathrm{tot}}\,dV = I(t)V(t)$, hence $\frac{1}{2}\frac{d}{dt}\mathcal{F}_{\mathrm{GL}} + \gamma\int_\Omega |D_t\psi|^2\,dV + \int_\Omega \bE\cdot\bsigma\bE\,dV = I(t)V(t)$. Time-averaging kills $\frac{d}{dt}\mathcal{F}_{\mathrm{GL}}$, and space-time Cauchy--Schwarz gives $(\overline{I_n^{(w)}})^2 \le R_w^{-1}\overline{\int_\Omega \bE\cdot\bsigma\bE\,dV}$; combining with \eqref{eq:thm6_In} yields \eqref{eq:T6b} and \eqref{eq:T6bprime}.
+\end{proof}
+
+\section{Numerical Verification and Experimental Benchmarks}\label{sec:numerics}
+
+\subsection{Six Numerical Verification Suites}
+To test sharpness, vortex resilience, corner singularities, and dynamic dissipation across all six theorems, we ran six verification suites in double precision (\texttt{float64}), using gauge-invariant Peierls link variables $U_\mu(\mathbf{r}) = \exp(-i A_\mu(\mathbf{r}+\frac{h}{2}\be_\mu)h)$ \cite{gropp1996} with exact zero-flux boundary reflections on $\Gamma_N$, computing every ground eigenvalue $\lambda_1$ (or $\mu_1$) by exact Hermitian diagonalization of the identical discrete covariant operator used in the 3D simulations. All six numerical suites operate in the fixed-$\bA$ (high-$\kappa$) regime; Theorem~\ref{thm:magnetic}(b), Corollary~\ref{cor:selffield}, Theorem~\ref{thm:bends}(b), and Theorem~\ref{thm:tdgl}(b) are established analytically rather than separately simulated. Every single run achieved \textbf{zero violations}. Figure~\ref{fig:law} displays all six theorem regimes; key numerical results are summarized in Tables~\ref{tab:simparams}--\ref{tab:suites456}.
+
+\begin{enumerate}[label=\textbf{Suite~\arabic*:},leftmargin=*,nosep]
+  \item \emph{1D Exact First-Integral Crossover ($L/\xi\in[0.05,200]$) and 3D Dayem Bridges (Theorem~\ref{thm:master}).} Across 15 exact 1D quadrature lengths (requested quadrature tolerance $10^{-12}$, achieved error $\le 2.3\times 10^{-12}$), the harmonic ceiling \eqref{eq:T1b} stays within $1.000092\times$ ($L/\xi=200$) to $1.11075\times$ ($L/\xi=0.05$) of the exact nonlinear GL current, while \eqref{eq:T1c} converges to exact $1.000000\times$ as $L/\xi\to 0$. Across five 3D Dayem bridges ($W_{\mathrm{bridge}}=\xi$, $W_{\mathrm{bank}}=3\xi$, $L_{\mathrm{bank}}=1.6\xi$, $h=0.20$, $L/\xi\in[0.6,8.0]$, $3{,}675$--$4{,}600$ active voxels), exact 3D sparse Newton--Raphson steady-state continuation converges every bridge to residual $\le 6.37\times 10^{-14}$, with Theorem~\ref{thm:master}(b) bounding 3D GL within $1.081\times$--$1.397\times$ (Table~\ref{tab:suites123}).
+  \item \emph{3D Magnetic Slab ($B/H_{c2}\in[0,1.75]$), Grid Convergence, and de Gennes Robin Cladding (Theorem~\ref{thm:magnetic}).} On a $12\xi\times 8\xi\times 2\xi$ slab ($60\times 40\times 10$, $h=0.20$, uniform perpendicular field $\bB\parallel\hat{\mathbf{z}}$, 13 magnetic fields hosting $0$ to $21$ midplane vortices), exact 3D spectral Eyre convex-splitting IMEX relaxation converges every maximizing twist to steady-state relative residual $\le 8.84\times 10^{-7}$ ($<10^{-8}$ on $11/13$ fields; worst non-maximizing-twist residual $\le 2.13\times 10^{-5}$ across all twists), confirming Theorem~\ref{thm:magnetic}(a) with $0/13$ violations: $99.59\%$ saturation at $B=0$, edge-to-bulk order-parameter ratio rising to $39.9\times$ in the converged superconducting surface sheath at $B=1.60 H_{c2}$ ($\max|\psi|=0.2786$), and exact normal-state collapse at $B=1.75 H_{c2}$ ($\lambda_1=1.021>1$, discrete $h=0.20$ Peierls-operator threshold $B_{c3}^{(h=0.20)}\approx 1.714 H_{c2}$, converging to the continuum flat-face limit $\Theta_0^{-1}B_{c2}\approx 1.695 B_{c2}$ as $h\to 0$: $1.725$ at $h=0.25$, $1.714$ at $h=0.20$, $1.707$ at $h=0.16$, and $1.696$ at $h=0.05$; $0$ vortices, $\max|\psi|<10^{-12}$, $J_{\max}=1.2\times 10^{-26}$). A converged three-grid sweep ($h=0.25$ on $48\times 32\times 8$, $h=0.20$ on $60\times 40\times 10$, and $h=0.16$ on $75\times 50\times 12$ with effective integer-grid thickness $L_z = 12 h = 1.92\xi$; $12{,}288$ to $45{,}000$ voxels; maximizing-twist relative residual $\le 5.05\times 10^{-6}$ on all $9$ runs, worst non-maximizing-twist $\le 1.53\times 10^{-5}$ at $B=0.60, h=0.20$, $0/9$ violations) gives exact $(\max-\min)/\max$ spreads: at $B=0$, $0.00\%$ ($\lambda_1$, ceiling) and $0.16\%$ ($J_{\max}$, $0$ vortices); at $B=0.6 H_{c2}$, $0.36\%$ ($\lambda_1$), $0.30\%$ (ceiling), $3.88\%$ ($J_{\max}$ across metastable $7$-vortex packings; identical $[7,7,7]$ vortices across all three grids), and $1.44\%$ ($\max|\psi|$); at $B=1.3 H_{c2}$, $0.78\%$ ($\lambda_1$), $3.66\%$ (ceiling, $1.46\%$ on $h=0.20$ vs.\ $0.16$, amplified by $(1-\lambda_1)^{3/2}$ near $H_{c3}$), $0.47\%$ ($\max|\psi|$), and $1.00\%$ in $J_{\max}$ on the two finer $16$-vortex grids ($19.6\%$ across all three grids due to $17$ vs.\ $16$ vortices at $h=0.25$). Five 1D transverse Robin cladding relaxations ($W_y=4.0\xi, h=0.20$, $b/\xi\in\{0.5, 1.0, 2.0, 5.0, \infty\}$) match Theorem~\ref{thm:magnetic}(a) at $83.6\%$--$100.0\%$ saturation.
+  \item \emph{3D Sharp Bends, $180^\circ$ SNSPD Hairpin, and Notched Constriction (Theorem~\ref{thm:bends}).} Across four 3D sharp-corner geometries---short $90^\circ$ L-bend (arms $6\xi$, width $w=2\xi$, thickness $h_z=1.6\xi$; $30\times 30\times 8$, $h=0.20$, $4{,}000$ active voxels), long $90^\circ$ L-bend (arms $12\xi$, $w=3\xi$, $h_z=1\xi$; $48\times 48\times 4$, $h=0.25$, $4{,}032$ voxels), $180^\circ$ SNSPD hairpin ($10\times 6\times 1\xi$, arms $2.5\xi$, slit $1.0\xi$; $40\times 24\times 4$, $h=0.25$, $3{,}360$ voxels), and 3D notched constriction ($10\times 4\times 1\xi$, notch $x\in[4,6], y\ge 1.5\xi$, neck $1.5\xi$; $40\times 16\times 4$, $h=0.25$, $2{,}240$ voxels), with exact sparse Laplace $\psih$ and exact 3D sparse Newton--Raphson steady-state continuation (residual $\le 4.41\times 10^{-14}$, Table~\ref{tab:suites123})---the global harmonic ceiling \eqref{eq:T1b} holds with $0/4$ violations at $70.6\%$--$93.7\%$ tightness, while bank proximity at these finite arm lengths keeps all four converged maxima slightly above naive bulk $J_{\mathrm{dep}}A_{\min}$ ($1.003$--$1.160\,J_{\mathrm{dep}}A_{\min}$) yet strictly below Theorem~\ref{thm:bends}(a).
+  \item \emph{3D Pinning ($8$ 3D IMEX runs), Directional Anisotropy ($10$ closed-form analytical consistency checks), and 3D SNS Bridges ($7$ 3D TDGL runs) (Theorem~\ref{thm:inhom}).} Adding five cylindrical zero-condensation normal inclusions ($\alpha=0$, centers $(2.5,1.5)$, $(7.5,1.5)$, $(2.5,4.5)$, $(7.5,4.5)$, $(5.0,3.0)\xi$, radii $r_{\mathrm{pin}}\in\{0,0.65,1.05,1.38\}\xi$, area fraction $f_{\mathrm{pin}}\in[0,0.458]$, $40\times 24\times 8$ slab of size $10\times 6\times 2\xi$, $h=0.25$) at $B/H_{c2}=0$ and $0.5$ converged via 3D spectral Eyre IMEX (maximizing-twist relative residual $\le 9.78\times 10^{-11}$, absolute $\le 7.96\times 10^{-11}$; worst-all-twist relative $\le 1.73\times 10^{-7}$) monotonically lowers both the spectral ceiling \eqref{eq:T4a1} and 3D $J_{\max}$ ($0/8$ violations). A closed-form analytical consistency check of Theorem~\ref{thm:inhom}(b) across $\gamma_{\mathrm{anis}}\in\{2,5\}$ and $\vartheta\in[0^\circ,90^\circ]$ verifies that each of \eqref{eq:T4b} and \eqref{eq:T4bwire} is attained at ratio $1.000000$ by its own Bloch state across all $10$ orientations, with the insulated-wire ceiling equal to $0.385$--$1.000$ of the transversely periodic ceiling ($0/10$ violations). Across seven 3D TDGL SNS bridges on $[0,L_N]\times[0,1.2\xi]^2$ ($L_N/\xi_N\in\{0.5,1.0,2.0\}$ at $h=0.10$ and $\{3.0,4.05,4.95,6.0\}$ at $h=0.15$, decaying $464\times$ [$2.67$ decades] from $1.882$ to $0.004055$), optimizing the exact closed-form bound \eqref{eq:T4c} over $400$ half-windows $a\in[0.05 L_N, 0.5 L_N]$ holds with $0/7$ violations at $1.152\times$--$2.388\times$ of 3D TDGL ($1.129\times$--$1.953\times$ of exact linear SNS; Table~\ref{tab:suites456}).
+  \item \emph{3D Multiply Connected Little--Parks Rings (Theorem~\ref{thm:ring}).} Two 3D cylindrical rings ($32\times 7\times 5$; oscillating $R=0.75\xi, w=0.30\xi, h_z=0.60\xi$ and destructive $R=0.48\xi, w=0.20\xi, h_z=0.40\xi$; 5 winding sectors $\times$ 21 flux points $\Phi/\Phi_0\in[0,2.0]$, 42 runs, semi-implicit update residual $\|(\psi^{n+1}-\psi^n)/\Delta t\|_\infty \le 5.3\times 10^{-12}$ on all superconducting states and $<2\times 10^{-10}$ overall) verify the unsigned 3D ceiling $\max(I_{\mathrm{bound},+}(f),I_{\mathrm{bound},-}(f))$ of Theorem~\ref{thm:ring}(a) with $0/42$ violations: reaching up to $99.75\%$ saturation ($99.40\%$--$99.75\%$ near half-integer flux) for $R=0.75\xi$, up to $99.95\%$ ($98.24\%$--$99.95\%$ for $0.2\le|f-\mathrm{round}(f)|\le 0.4$) for $R=0.48\xi$, and exact destruction ($\lambda_1=1.100>1$, bound $=0$, $I_{\mathrm{TDGL}}<3\times 10^{-19}$) at $\Phi/\Phi_0=0.5, 1.5$.
+  \item \emph{Dynamic 3D TDGL NSN Wire with Phase-Slip Oscillations (Theorem~\ref{thm:tdgl}).} On a $12\xi\times 2\xi\times 2\xi$ wire ($49\times 8\times 8$, $h=0.25$, $\sigma=\gamma=1$, homogeneous Dirichlet contacts $\psi|_{\Gamma_0\cup\Gamma_1}=0$, $R_n=3.0$, $\lamnsn=0.06851$, $I_{\mathrm{bound}}^{\mathrm{NSN}}\le 1.3842$, uniform normal-flux injection with cross-section-averaged terminal voltage $V_{\mathrm{avg}}(t)$), solving the coupled 3D TDGL+Poisson system over 9 current drives $I/I_{\mathrm{bound}}^{\mathrm{NSN}}\in[0.60,2.00]$ ($6{,}000$ warmup + $10{,}000$ measurement steps, $|\overline{I_s}+\overline{I_n}-I_{\mathrm{drive}}|<6\times 10^{-14}$) directly computes volume-integrated Joule dissipation $\overline{P_{\mathrm{Joule}}} = \overline{\int_\Omega \sigma|\nabla\Phi_{\mathrm{el}}|^2\,dV}$ and relaxation dissipation $\overline{P_{\mathrm{relax}}} = \overline{\gamma\int_\Omega |D_t\psi|^2\,dV}$ (satisfying exact energy balance $|\overline{I\cdot V_{\mathrm{avg}}} - (\overline{P_{\mathrm{Joule}}}+\overline{P_{\mathrm{relax}}}+\Delta\mathcal{F}_{\mathrm{GL}}/(2T_{\mathrm{meas}}))| \le 5.85\times 10^{-5}$, matching the factor $\frac{1}{2}$ in Theorem~\ref{thm:tdgl} Step~6). All $9/9$ drives achieve $0$ violations across every link of Theorem~\ref{thm:tdgl}(a): $|\overline{I_s}|\le I_{\mathrm{bound}}^{\mathrm{NSN}}$, $\overline{V_{\mathrm{avg}}}\ge R_n(I-I_{\mathrm{bound}}^{\mathrm{NSN}})$, $|\overline{V_{\mathrm{avg}}}|\ge R_n(|I|-I_{\mathrm{bound}}^{\mathrm{NSN}})_+$, and $\overline{I\cdot V_{\mathrm{avg}}}\ge \overline{P_{\mathrm{Joule}}}\ge \overline{V_{\mathrm{avg}}^2}/R_n \ge \overline{V_{\mathrm{avg}}}^2/R_n \ge R_n(|I|-I_{\mathrm{bound}}^{\mathrm{NSN}})_+^2$, including full oscillatory phase-slip regimes ($I/I_{\mathrm{bound}}\in[1.30,2.00]$, voltage oscillation $\sigma_V$ up to $0.490$; Table~\ref{tab:suites456}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Simulation parameters and discretization summary across Verification Suites~1--6 (all runs in \texttt{float64}, fixed-$\bA$ high-$\kappa$ regime; gauge-invariant Peierls links with exact discrete covariant eigenoperators).}
+\label{tab:simparams}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+Suite & Geometry / Grid & Discretization & Solver / Sampling & Convergence / Check \\
+\midrule
+1A (1D exact) & $[0,L]$, $L/\xi\in[0.05,200]$ & $15$ lengths & Exact first-integral \texttt{quad} & Err $\le 2.3\times 10^{-12}$, $0/15$ viol \\
+1B (3D Dayem) & Bridge $1\times 1\times L_b$, banks $3\times 3\times 1.6\xi$ & $h=0.20$, $3.7$--$4.6$k vox & \texttt{spsolve} $\psih$; 3D sparse Newton & $\mathrm{res}\le 6.37\times 10^{-14}$, $0/5$ viol \\
+2 (3D slab) & $12\times 8\times 2\xi$ ($\bB\parallel\hat{\mathbf{z}}$; $L_z=1.92\xi$ at $h=0.16$) & $h\in\{0.25,0.20,0.16\}$, $\le 45$k vox & Eyre 3D spectral IMEX $\Delta t=2.0$, $\le 12$k steps & Max-twist $\le 5.05\times 10^{-6}$, all-$q$ $\le 2.13\times 10^{-5}$, $0/22$ viol \\
+2 (Robin) & 1D strip $W_y=4\xi$, $b/\xi\in[0.5,\infty)$ & $h=0.20$, $20$ nodes & Exact \texttt{eigvalsh}, $40$ $q$-twists & $\mathrm{res}<10^{-12}$, $0/5$ viol \\
+3 (3D bends) & Short/long L, $180^\circ$ U, notch & $h\in\{0.20,0.25\}$, $2.2$--$4.0$k vox & \texttt{spsolve} $\psih$; 3D sparse Newton & $\mathrm{res}\le 4.41\times 10^{-14}$, $0/4$ viol \\
+4A (Pinning) & $10\times 6\times 2\xi$, $5$ $\alpha=0$ pins & $h=0.25$, $40\times 24\times 8$ & \texttt{eigsh} $\mu_1$; Eyre 3D IMEX, $18$ $q$ & Rel.\ $\le 9.78\times 10^{-11}$ (abs.\ $\le 7.96\times 10^{-11}$), all-$q$ $\le 1.73\times 10^{-7}$, $0/8$ viol \\
+4B (Aniso.) & Sheet \& wire, $\gamma\in\{2,5\}$ & $5$ angles $\vartheta\in[0^\circ,90^\circ]$ & Analytical consistency check & $1.000000$ on \eqref{eq:T4b} \& \eqref{eq:T4bwire} \\
+4C (3D SNS) & $[0,L_N]\times[0,1.2\xi]^2$, $\alpha=-1$ & $h=0.10$ ($L_N\le 2$), $0.15$ ($L_N>2$) & TDGL $\Delta t=0.11h^2$, $8$k steps, $9$ $\Delta\varphi$ & $\mathrm{res}<10^{-11}$, $0/7$ viol \\
+5 (3D rings) & $R=0.75\xi, 0.48\xi$ ($w=0.3,0.2\xi$) & $32\times 7\times 5$ cyl., $21$ fluxes & Semi-impl.\ spectral $\Delta t=0.05$, $5$ sectors & Upd.\ $\mathrm{res}\le 2\times 10^{-10}$, $0/42$ viol \\
+6 (Dynamic) & NSN wire $12\times 2\times 2\xi$, $\psi|_{\Gamma_{0,1}}=0$ & $h=0.25$, $49\times 8\times 8$, $9$ drives & 2D DCT-II Poisson, $\Delta t=0.006$, $6$k$+10$k steps & Cons.\ $<6\times 10^{-14}$, bal.\ $\le 5.9\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Selected numerical results from Suites~1--3 (all ceilings rounded outward; $0$ violations across all runs). Suites~1A and~2 report dimensionless current density $J/J_0 = I/(A J_0)$; Suite~1B (bridge cross-section $A_{\mathrm{bridge}}=1\xi^2$) and Suite~3 report total dimensionless current $I/I_0$.}
+\label{tab:suites123}
+\begin{tabular}{@{}llrrrc@{}}
+\toprule
+Suite / Regime & Case & Exact / GL & Ceiling & Ratio & Status \\
+\midrule
+Suite 1 (1D exact) & $L/\xi = 0.05$ & $20.0033$ & $\le 22.2186$ & $1.111\times$ & PASS \\
+Suite 1 (1D exact) & $L/\xi = 1.00$ & $1.0652$ & $\le 1.1669$ & $1.096\times$ & PASS \\
+Suite 1 (1D exact) & $L/\xi = 200.0$ & $0.38490$ & $\le 0.38494$ & $1.0001\times$ & PASS \\
+Suite 1 (3D Dayem) & $L/\xi = 0.6$ ($3{,}675$ vox) & $0.8227$ & $\le 1.1496$ & $1.397\times$ & PASS \\
+Suite 1 (3D Dayem) & $L/\xi = 8.0$ ($4{,}600$ vox) & $0.3953$ & $\le 0.4275$ & $1.081\times$ & PASS \\
+\midrule
+Suite 2 (3D slab $h=0.20$) & $B/H_{c2} = 0.00$ ($0$ vort) & $0.3833$ & $\le 0.3850$ & $0.996$ sat & PASS \\
+Suite 2 (3D slab $h=0.20$) & $B/H_{c2} = 0.60$ ($7$ vort) & $0.0436$ & $\le 0.2005$ & $0.217$ sat & PASS \\
+Suite 2 (3D slab $h=0.20$) & $B/H_{c2} = 1.30$ ($16$ vort) & $0.00769$ & $\le 0.0451$ & $0.171$ sat & PASS \\
+Suite 2 (3D slab $h=0.20$) & $B/H_{c2} = 1.60$ ($21$ vort, sheath) & $0.00123$ & $\le 0.00648$ & $0.190$ sat & PASS \\
+Suite 2 (3D slab $h=0.20$) & $B/H_{c2} = 1.75$ ($\lambda_1=1.021$, $0$ vort) & $1.2\times 10^{-26}$ & $0$ & exact $0$ & PASS \\
+Suite 2 (Robin $b$) & $b/\xi = 0.50$ ($\lambda_1=0.399$) & $0.1498$ & $\le 0.1794$ & $0.836$ sat & PASS \\
+\midrule
+Suite 3 (3D bends) & Short $90^\circ$ L-bend ($4{,}000$ vox) & $1.3004$ & $\le 1.3891$ & $0.936$ sat & PASS \\
+Suite 3 (3D bends) & Long $90^\circ$ L-bend ($4{,}032$ vox) & $1.1578$ & $\le 1.2362$ & $0.937$ sat & PASS \\
+Suite 3 (3D bends) & $180^\circ$ SNSPD hairpin ($3{,}360$ vox) & $0.9718$ & $\le 1.0776$ & $0.902$ sat & PASS \\
+Suite 3 (3D bends) & Notched constriction ($2{,}240$ vox) & $0.6699$ & $\le 0.9491$ & $0.706$ sat & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Selected numerical results from Suites~4--6 (all ceilings rounded outward; floors rounded downward; $0$ violations). Suites~4A, 4B (analytical consistency check), and~4C report dimensionless current density $J/J_0$; Suite~5 reports total circulating current $I/I_0$; Suite~6 reports $(\overline{V_{\mathrm{avg}}}, \overline{P_{\mathrm{Joule}}}, \overline{I\cdot V_{\mathrm{avg}}})$ in dimensionless TDGL units. For Suite~6, the second printed lower bound is the \eqref{eq:T6a} Joule floor $R_n(I-I_{\mathrm{bound}}^{\mathrm{NSN}})_+^2 \le \overline{V_{\mathrm{avg}}}^2/R_n \le \overline{P_{\mathrm{Joule}}} \le \overline{I\cdot V_{\mathrm{avg}}}$ (with constant-$I$ direct input-power floor $I\cdot R_n(I-I_{\mathrm{bound}}^{\mathrm{NSN}})_+ \ge 2.2414$ and $11.4945$ at $I/I_{\mathrm{bound}}=1.30$ and $2.00$, respectively).}
+\label{tab:suites456}
+\begin{tabular}{@{}llrrrc@{}}
+\toprule
+Suite / Regime & Case & TDGL / Exact & Bound (Thm) & Ratio / Osc. & Status \\
+\midrule
+Suite 4A (3D pinning) & $f_{\mathrm{pin}}=0.000,\; B=0$ & $0.3836$ & $\le 0.3850$ & $0.997$ sat & PASS \\
+Suite 4A (3D pinning) & $f_{\mathrm{pin}}=0.458,\; B=0$ & $0.1444$ & $\le 0.2083$ & $0.693$ sat & PASS \\
+Suite 4A (3D pinning) & $f_{\mathrm{pin}}=0.458,\; B=0.5$ & $0.0286$ & $\le 0.1228$ & $0.233$ sat & PASS \\
+Suite 4B (Aniso.\ check) & $\gamma=5,\; \vartheta=45^\circ$ (sheet / wire) & $0.2776 / 0.1068$ & $\le 0.2776 / 0.1068$ & $1.000 / 1.000$ & PASS \\
+Suite 4C (3D SNS) & $L_N/\xi_N = 0.50$ & $1.8818$ & $\le 2.1673$ & $1.152\times$ & PASS \\
+Suite 4C (3D SNS) & $L_N/\xi_N = 3.00$ & $0.08269$ & $\le 0.1774$ & $2.145\times$ & PASS \\
+Suite 4C (3D SNS) & $L_N/\xi_N = 6.00$ & $0.004055$ & $\le 0.00969$ & $2.388\times$ & PASS \\
+\midrule
+Suite 5 (3D ring) & $R=0.75\xi,\; \Phi/\Phi_0=0.5$ & $0.06675$ & $\le 0.06693$ & $0.998$ sat & PASS \\
+Suite 5 (3D ring) & $R=0.48\xi,\; \Phi/\Phi_0=0.4$ & $0.01999$ & $\le 0.02000$ & $0.9995$ sat & PASS \\
+Suite 5 (3D ring) & $R=0.48\xi,\; \Phi/\Phi_0=0.5$ & $2.1\times 10^{-19}$ & $0$ & exact $0$ & PASS \\
+\midrule
+Suite 6 (3D dynamic) & $I/I_b=1.30$ ($\overline{V},\overline{P_J},\overline{IV}$) & $2.4638,\, 2.9154,\, 4.4332$ & $\ge 1.2457,\, \ge 0.5172$ & $\sigma_V=0.490$ & PASS \\
+Suite 6 (3D dynamic) & $I/I_b=2.00$ ($\overline{V},\overline{P_J},\overline{IV}$) & $7.6704,\, 19.6912,\, 21.2335$ & $\ge 4.1523,\, \ge 5.7473$ & $\sigma_V=0.021$ & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with 18 Published Experimental Benchmarks}
+Because GL theory is microscopically exact near $T_c$ whereas cryogenic experiments commonly operate at $T \ll T_c$ (where dirty-limit Usadel/Kupriyanov--Lukichev or Kulik--Omelyanchuk corrections modify the pair-breaking scale by an $O(1)$ factor), every empirical comparison in Figure~\ref{fig:data} and Table~\ref{tab:exp} is mapped to its covering theorem and explicitly labeled as \emph{scale} (low-$T$ comparison against each study's independently determined KL/microscopic or GL-extrapolated pair-breaking scale outside the strict $T\to T_c$ window) or \emph{estimate} (geometric bend reduction factor or crowding-reconstructed local peak density compared against Theorem~\ref{thm:bends} trends). None of these cryogenic $T/T_c \le 0.442$ datasets is claimed as a direct near-$T_c$ GL proof-limit test.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figure_data.pdf}
+\caption{Scale comparison against 18 published cryogenic experimental benchmarks from six open-access studies ($T/T_c \le 0.442$; not direct near-$T_c$ GL proof-limit tests). \textbf{(a)} Switching current $I_{\mathrm{sw}}$ vs.\ independently determined low-$T$ KL/fast-relaxation depairing scale $I_{\mathrm{dep}}$ for all 11 WSi and NbN SNSPD nanowires from Frasca et al.\ \cite{frasca2019} ($T=1.05\,\mathrm{K}$, $T/T_c=0.300, 0.121$, $B=0$; label: \emph{scale}): $11/11$ lie strictly below the reference scale $I_{\mathrm{sw}} = I_{\mathrm{dep}}$, with $I_{\mathrm{sw}}/I_{\mathrm{dep}} \in [0.392, 0.731]$. \textbf{(b)} Normalized critical-current ratios across seven additional published wire, bend, nanobridge, and thin-film benchmarks \cite{henrich2012,hortensius2012,nawaz2013,vijay2010,talantsev2015}, explicitly distinguished by comparison class (\emph{estimate}, \emph{scale}); for Vijay et al.\ \cite{vijay2010}, the $1.00$ bar compares the short 3D-bank plateau ($380\,\mu\mathrm{V}$) against the authors' plotted Fig.~2 zero-$T$ KO-1 line ($\approx 380\,\mu\mathrm{V}$; 2D-bank bridges cluster at $\approx 250\,\mu\mathrm{V}$, $0.66\times$).}
+\label{fig:data}
+\end{figure}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Summary of 18 published experimental benchmarks compared against Theorems~\ref{thm:master}, \ref{thm:bends}, and~\ref{thm:inhom} (Talantsev--Tallon reference scale $382.7\,\mathrm{MA/cm^2}$ computed from Table~\ref{tab:si} with $\lambda_0=128.3\,\mathrm{nm}, \xi=1.6\,\mathrm{nm}$).}
+\label{tab:exp}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Source & Material & Geometry & $T/T_c$ & Meas.\ / Scale & Thm & Label \\
+\midrule
+Frasca et al.\ \cite{frasca2019} ($9$) & WSi ($7\,\mathrm{nm}$) & Nanowires ($w=55$--$200\,\mathrm{nm}$) & $0.300$ & $0.392$--$0.731$ ($I_{\mathrm{sw}}/I_{\mathrm{dep}}$) & 1, 3 & scale \\
+Frasca et al.\ \cite{frasca2019} ($2$) & NbN ($6\,\mathrm{nm}$) & Nanowires ($w=120,140\,\mathrm{nm}$) & $0.121$ & $0.682$--$0.683$ ($I_{\mathrm{sw}}/I_{\mathrm{dep}}$) & 1, 3 & scale \\
+Henrich et al.\ \cite{henrich2012} & NbN ($10.4\,\mathrm{nm}$) & Straight wire ($0^\circ$) & $0.315$ & $13.3 / 24.2\,\mathrm{MA/cm^2}$ ($0.55$) & 1 & scale \\
+Henrich et al.\ \cite{henrich2012} & NbN ($10.4\,\mathrm{nm}$) & Sharp / rounded $90^\circ$ bend & $0.315$ & $0.609$ / $0.80$ (vs.\ straight) & 3 & estimate \\
+Hortensius et al.\ \cite{hortensius2012} & NbTiN ($8\,\mathrm{nm}$) & Sharp $90^\circ$ bend ($r\approx 60\,\mathrm{nm}$) & $0.442$ & $0.51$ (vs.\ str.; London $0.33$) & 3 & estimate \\
+Nawaz et al.\ \cite{nawaz2013} & YBCO ($50\,\mathrm{nm}$) & $50\times 50\,\mathrm{nm}^2$ nanobridge & $0.049$ & $130 / 130\,\mathrm{MA/cm^2}$ (peak) & 1, 3 & estimate \\
+Vijay et al.\ \cite{vijay2010} & Al ($8\,\mathrm{nm}$) & 3D-bank bridge ($L\le 150\,\mathrm{nm}$) & $0.221$ & $380/380\,\mu\mathrm{V}$ (KO-1; 2D $0.66$) & 1 & scale \\
+Talantsev--Tallon \cite{talantsev2015} & YBCO ($b<\lambda$) & Self-field thin film ($B_{\mathrm{ext}}=0$) & $\to 0$ & $37 / 382.7\,\mathrm{MA/cm^2}$ ($0.097$) & 1, 4 & scale \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 11 WSi and NbN nanowires of Frasca et al.\ \cite{frasca2019} satisfy $I_{\mathrm{sw}} < I_{\mathrm{dep}}$ strictly ($0.392$--$0.731$ of their KL/fast-relaxation depairing scale). In the $50\times 50\,\mathrm{nm}^2$ YBCO nanobridges of Nawaz et al.\ \cite{nawaz2013} ($T/T_c=0.049$), accounting for inner-corner current crowding yields a reconstructed local peak current density of $1.3\times 10^8\,\mathrm{A/cm}^2$ matching the extrapolated GL depairing scale, while the cross-sectional average $I_c/A$ bounded by Theorems~\ref{thm:master} and~\ref{thm:bends} lies strictly below it. Sharp $90^\circ$ NbN and NbTiN bends \cite{henrich2012,hortensius2012} exhibit $39\%$--$49\%$ reduction relative to straight wires while rounded bends recover $80\%$--$100\%$, consistent with Theorem~\ref{thm:bends} and nonlinear GL relaxation beyond conformal London mapping \cite{clem2011,jonsson2022}. Three-dimensional thick-bank Al nanobridges \cite{vijay2010} exhibit a short-bridge $I_c R_n$ plateau followed by a linear-in-$L$ depairing crossover whose envelope mirrors the short-bridge-to-depairing structure bounded by Theorem~\ref{thm:master} (with zero-$T$ KO-1 plateau scale), and self-field YBCO thin films \cite{talantsev2015} stay near $10\%$ of $J_{\mathrm{dep}}^{\mathrm{GL}}$ ($37/382.7\,\mathrm{MA/cm^2}$ from Table~\ref{tab:si} with $\lambda_0=128.3\,\mathrm{nm}, \xi=1.6\,\mathrm{nm}$), with ion-irradiated pinning enhancing in-field $J_c$ while leaving zero-field $J_c$ unchanged or slightly lowered, consistent with Theorem~\ref{thm:inhom}(a).
+
+\section{Scope, Physical Validity, and Open Questions}\label{sec:scope}
+
+\subsection{Scope and Physical Guardrails}
+Theorems~\ref{thm:master}--\ref{thm:tdgl} are exact mathematical theorems for weak $H^1(\Omega;\C)\cap L^\infty(\Omega;\C)$ solutions of the 3D GL equation \eqref{eq:GLw} and 3D gauge-invariant TDGL system \eqref{eq:tdgl1}--\eqref{eq:tdgl2}. Four physical boundaries must be respected when applying them to experiments:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \emph{Near-$T_c$ GL regime vs.\ low-$T$ microscopic theory:} GL theory is derived from microscopic BCS theory near $T_c$ \cite{tinkham2004,bardeen1962}. At $T\ll T_c$, microscopic Usadel/Eilenberger equations modify both the bulk depairing factor (e.g.\ dirty-limit Kupriyanov--Lukichev corrections measured in aluminum strips far below $T_c$ \cite{romijn1982}) and the short-bridge $I_c R_n$ prefactor (zero-$T$ Kulik--Omelyanchuk $1.32\pi\Delta/(2e)$ vs.\ Aslamazov--Larkin $\pi\Delta^2/(4ek_B T_c)$). In clean Type-I thin films at $T\to 0$, self-field $J_c \approx H_c/\lambda$ can differ from a naive $T\to 0$ GL extrapolation \cite{talantsev2015}.
+  \item \emph{Fixed stiffness tensor in the Pinning Corollary:} Theorem~\ref{thm:inhom}(a) proves that normal or depressed-$T_c$ inclusions ($\alpha\le\alpha_0$, $\beta\ge\beta_0$) at fixed $\bM\equiv\bM_0$ cannot exceed the clean depairing ceiling at any fixed total vector potential $\bA$ (or fixed external field in the high-$\kappa$ limit). In real alloys, impurity scattering also reduces the mean free path and stiffness tensor $\bM$, shortening $\xi$ and raising $H_{c2}$ at fixed $T$; Theorem~\ref{thm:inhom}(a) captures this automatically via $\lammix(\Omega;\bA,\bM,b)$.
+  \item \emph{Gapped vs.\ gapless TDGL and conductivity symmetry:} Theorem~\ref{thm:tdgl} applies to the standard gapless gauge-invariant TDGL model \eqref{eq:tdgl1}--\eqref{eq:tdgl2} (with real relaxation $\gamma>0$). Extending the voltage floor to generalized Kramer--Watts-Tobin TDGL with finite inelastic scattering time $\tau_E$ (or nonequilibrium quasiparticle heating) remains open. Similarly, Theorem~\ref{thm:tdgl} assumes a symmetric conductivity tensor $\bsigma = \bsigma^\top$; extending the voltage floor to non-symmetric Hall conductivity tensors lies outside the present scope.
+  \item \emph{Self-field coupling:} All static theorems hold for the exact total potential $\bA=\bA_{\mathrm{ext}}+\bA_{\mathrm{self}}$ at arbitrary $\kappa\in(0,\infty)$, while Corollary~\ref{cor:selffield} bounds the self-field shift explicitly via $\|\bA_{\mathrm{self}}\|_{L^\infty}$. Evaluating $\lambloch$ purely from $\bA_{\mathrm{ext}}$ is exact in the high-$\kappa$ / thin-film limit where self-fields are negligible. In Theorem~\ref{thm:tdgl}(b), extending the power-dissipation identity from static $\bA$ to time-varying $\bA(\bx,t)$ adds the inductive work $-\int_\Omega \bJ_{\mathrm{tot}}\cdot\partial_t\bA\,dV$, governed by Maxwell--Poynting boundary balance.
+\end{enumerate}
+
+\subsection{Open Questions}
+\begin{enumerate}[label=\textbf{Open Question~\arabic*:},leftmargin=*,nosep]
+  \item \emph{Sharp constant for 3D sharp-corner current crowding.} In Theorem~\ref{thm:master}(b), setting $\lambda=\sqrt{2}$ yields the corner-safe factor $\frac{\pi}{2\sqrt{2}} \le 1.111$ multiplying $G_{\bM}$, whereas Theorem~\ref{thm:master}(c) already attains factor $1$ in the zero-field ($\bA=\mathbf{0}$) Aslamazov--Larkin limit on Lipschitz domains without $C^2$ corner regularity (for constant contact traces). Can the $\frac{\pi}{2\sqrt{2}}$ prefactor in \eqref{eq:T1bprime} be lowered to $1$ at arbitrary $\bA\neq\mathbf{0}$ and non-constant contact traces without requiring $C^2$ corner regularity?
+  \item \emph{Exact vortex-flow resistance floor below $I_{\mathrm{bound}}$.} Theorem~\ref{thm:tdgl}(a) proves a positive Ohmic voltage floor $|\overline{V}|\ge R_n(|\overline{I}|-I_{\mathrm{bound}}^{\mathrm{NSN}})_+$ for all drives $|\overline{I}| > I_{\mathrm{bound}}^{\mathrm{NSN}}$. In Type-II slabs at $0 < B < H_{c2}$ with unpinned vortices, Bardeen--Stephen flux flow produces nonzero resistance at currents far below the depairing ceiling. Can a refined spectral-dissipation identity incorporating vortex-core vorticity yield a sharp flux-flow voltage floor for $I_{\mathrm{pin}} < |\overline{I}| < I_{\mathrm{bound}}$?
+  \item \emph{Microscopic Usadel / Eilenberger extension at arbitrary $T/T_c$.} Does an analogous weak gauge-shift identity hold for the nonlinear matrix Usadel equation in dirty superconductors across the full temperature range $0 < T < T_c$, unifying Kupriyanov--Lukichev depairing and Kulik--Omelyanchuk short-bridge bounds into a single microscopic 3D ceiling?
+  \item \emph{Tight coupled GL--Maxwell self-field ceiling at finite $\kappa$.} Corollary~\ref{cor:selffield} bounds the self-field shift via $\|\bA_{\mathrm{self}}\|_{L^\infty}$. Coupling Lemma~\ref{lem:masterA} directly to Amp{\`e}re's law $\nabla\times(\nabla\times\bA_{\mathrm{self}}) = \kappa^{-2}\bJ$ may yield an explicit self-consistent Type-I/intermediate-$\kappa$ Silsbee critical-current ceiling without requiring an a priori $L^\infty$ bound on $\bA_{\mathrm{self}}$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{tinkham2004}
+M.~Tinkham.
+\newblock {\em Introduction to Superconductivity}.
+\newblock Dover Publications, Mineola, NY, 2nd edition, 2004.
+
+\bibitem{likharev1979}
+K.~K. Likharev.
+\newblock Superconducting weak links.
+\newblock {\em Rev. Mod. Phys.}, 51:101--159, 1979.
+
+\bibitem{frasca2019}
+S.~Frasca, B.~Korzh, M.~Colangelo, D.~Zhu, A.~E. Lita, J.~P. Allmaras, E.~E.
+  Wollman, V.~B. Verma, A.~E. Dane, E.~Ramirez, A.~D. Beyer, S.~W. Nam, A.~G.
+  Kozorezov, M.~D. Shaw, and K.~K. Berggren.
+\newblock Determining the depairing current in superconducting nanowire
+  single-photon detectors.
+\newblock {\em Phys. Rev. B}, 100:054520, 2019.
+
+\bibitem{ginzburg1950}
+V.~L. Ginzburg and L.~D. Landau.
+\newblock On the theory of superconductivity.
+\newblock {\em Zh. Eksp. Teor. Fiz.}, 20:1064--1082, 1950.
+
+\bibitem{degennes1966}
+P.~G. de~Gennes.
+\newblock {\em Superconductivity of Metals and Alloys}.
+\newblock W. A. Benjamin, New York, 1966.
+
+\bibitem{du1992}
+Q.~Du, M.~D. Gunzburger, and J.~S. Peterson.
+\newblock Analysis and approximation of the {Ginzburg--Landau} model of
+  superconductivity.
+\newblock {\em SIAM Rev.}, 34:54--81, 1992.
+
+\bibitem{ginzburg1958}
+V.~L. Ginzburg.
+\newblock On the destruction and the onset of superconductivity in a magnetic
+  field.
+\newblock {\em Sov. Phys. JETP}, 7:78--87, 1958.
+\newblock Zh. Eksp. Teor. Fiz. 34, 113 (1958).
+
+\bibitem{bardeen1962}
+J.~Bardeen.
+\newblock Critical fields and currents in superconductors.
+\newblock {\em Rev. Mod. Phys.}, 34:667--681, 1962.
+
+\bibitem{aslamazov1969}
+L.~G. Aslamazov and A.~I. Larkin.
+\newblock Josephson effect in superconducting point contacts.
+\newblock {\em JETP Lett.}, 9:87--91, 1969.
+\newblock Pis'ma Zh. Eksp. Teor. Fiz. 9, 150 (1969).
+
+\bibitem{little1962}
+W.~A. Little and R.~D. Parks.
+\newblock Observation of quantum periodicity in the transition temperature of a
+  superconducting cylinder.
+\newblock {\em Phys. Rev. Lett.}, 9:9--12, 1962.
+
+\bibitem{vijay2010}
+R.~Vijay, E.~M. Levenson-Falk, D.~H. Slichter, and I.~Siddiqi.
+\newblock Approaching ideal weak link behavior with three dimensional aluminum
+  nanobridges.
+\newblock {\em Appl. Phys. Lett.}, 96:223112, 2010.
+
+\bibitem{clem2011}
+J.~R. Clem and K.~K. Berggren.
+\newblock Geometry-dependent critical currents in superconducting nanocircuits.
+\newblock {\em Phys. Rev. B}, 84:174510, 2011.
+
+\bibitem{jonsson2022}
+M.~J{\"o}nsson, R.~Vedin, S.~Gyger, J.~A. Sutton, S.~Steinhauer, V.~Zwiller,
+  M.~Wallin, and J.~Lidmar.
+\newblock Current crowding in nanoscale superconductors within the
+  {Ginzburg--Landau} model.
+\newblock {\em Phys. Rev. Applied}, 17:064046, 2022.
+
+\bibitem{henrich2012}
+D.~Henrich, P.~Reichensperger, M.~Hofherr, J.~M. Meckbach, K.~Il'in, M.~Siegel,
+  A.~Semenov, A.~Zotova, and D.~Yu. Vodolazov.
+\newblock Geometry-induced reduction of the critical current in superconducting
+  nanowires.
+\newblock {\em Phys. Rev. B}, 86:144504, 2012.
+
+\bibitem{hortensius2012}
+H.~L. Hortensius, E.~F.~C. Driessen, T.~M. Klapwijk, K.~K. Berggren, and J.~R.
+  Clem.
+\newblock Critical-current reduction in thin superconducting wires due to
+  current crowding.
+\newblock {\em Appl. Phys. Lett.}, 100:182602, 2012.
+
+\bibitem{saintjames1963}
+D.~Saint-James and P.~G. de~Gennes.
+\newblock Onset of superconductivity in decreasing fields.
+\newblock {\em Phys. Lett.}, 7:306--308, 1963.
+
+\bibitem{fournais2006}
+S.~Fournais and B.~Helffer.
+\newblock On the third critical field in {Ginzburg--Landau} theory.
+\newblock {\em Commun. Math. Phys.}, 266:153--196, 2006.
+
+\bibitem{fournais2010}
+S.~Fournais and B.~Helffer.
+\newblock {\em Spectral Methods in Surface Superconductivity}, volume~77 of
+  {\em Progress in Nonlinear Differential Equations and Their Applications}.
+\newblock Birkh{\"a}user, Boston, 2010.
+
+\bibitem{sandier2007}
+E.~Sandier and S.~Serfaty.
+\newblock {\em Vortices in the Magnetic Ginzburg--Landau Model}, volume~70 of
+  {\em Progress in Nonlinear Differential Equations and Their Applications}.
+\newblock Birkh{\"a}user, Boston, 2007.
+
+\bibitem{sadovskyy2015}
+I.~A. Sadovskyy, A.~E. Koshelev, C.~L. Phillips, D.~A. Karpeyev, and A.~Glatz.
+\newblock Stable large-scale solver for {Ginzburg--Landau} equations for
+  superconductors.
+\newblock {\em J. Comput. Phys.}, 294:639--654, 2015.
+
+\bibitem{talantsev2015}
+E.~F. Talantsev and J.~L. Tallon.
+\newblock Universal self-field critical current for thin-film superconductors.
+\newblock {\em Nat. Commun.}, 6:7820, 2015.
+
+\bibitem{nawaz2013}
+S.~Nawaz, R.~Arpaia, F.~Lombardi, and T.~Bauch.
+\newblock Microwave response of superconducting
+  {$\mathrm{YBa}_2\mathrm{Cu}_3\mathrm{O}_{7-\delta}$} nanowire bridges
+  sustaining the critical depairing current: Evidence of {Josephson}-like
+  behavior.
+\newblock {\em Phys. Rev. Lett.}, 110:167004, 2013.
+
+\bibitem{kramer1977}
+L.~Kramer and A.~Baratoff.
+\newblock Lossless and dissipative current-carrying states in
+  quasi-one-dimensional superconductors.
+\newblock {\em Phys. Rev. Lett.}, 38:518--521, 1977.
+
+\bibitem{rubinstein2010}
+J.~Rubinstein, P.~Sternberg, and K.~Zumbrun.
+\newblock The resistive state in a superconducting wire: Bifurcation from the
+  normal state.
+\newblock {\em Arch. Ration. Mech. Anal.}, 195:117--158, 2010.
+
+\bibitem{giorgi1999}
+T.~Giorgi and D.~Phillips.
+\newblock The breakdown of superconductivity due to strong fields for the
+  {Ginzburg--Landau} model.
+\newblock {\em SIAM J. Math. Anal.}, 30:341--359, 1999.
+
+\bibitem{almog2008}
+Y.~Almog.
+\newblock The stability of the normal state of superconductors in the presence
+  of electric currents.
+\newblock {\em SIAM J. Math. Anal.}, 40:824--850, 2008.
+
+\bibitem{almog2014}
+Y.~Almog and B.~Helffer.
+\newblock Global stability of the normal state of superconductors in the
+  presence of a strong electric current.
+\newblock {\em Commun. Math. Phys.}, 330:1021--1094, 2014.
+
+\bibitem{evans2010}
+L.~C. Evans.
+\newblock {\em Partial Differential Equations}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
+
+\bibitem{gilbarg2001}
+D.~Gilbarg and N.~S. Trudinger.
+\newblock {\em Elliptic Partial Differential Equations of Second Order}.
+\newblock Springer, Berlin, rev. 3rd printing edition, 2001.
+
+\bibitem{kinderlehrer2000}
+D.~Kinderlehrer and G.~Stampacchia.
+\newblock {\em An Introduction to Variational Inequalities and Their
+  Applications}.
+\newblock SIAM, Philadelphia, 2000.
+
+\bibitem{lieb2001}
+E.~H. Lieb and M.~Loss.
+\newblock {\em Analysis}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2001.
+
+\bibitem{reed1978}
+M.~Reed and B.~Simon.
+\newblock {\em Methods of Modern Mathematical Physics, Vol. IV: Analysis of
+  Operators}.
+\newblock Academic Press, New York, 1978.
+
+\bibitem{schweigert1999}
+V.~A. Schweigert and F.~M. Peeters.
+\newblock Influence of the confinement geometry on surface superconductivity.
+\newblock {\em Phys. Rev. B}, 60:3084--3087, 1999.
+
+\bibitem{kato1972}
+T.~Kato.
+\newblock Schr{\"o}dinger operators with singular potentials.
+\newblock {\em Isr. J. Math.}, 13:135--148, 1972.
+
+\bibitem{schmid1966}
+A.~Schmid.
+\newblock A time dependent {Ginzburg--Landau} equation and its application to
+  the problem of resistivity in the mixed state.
+\newblock {\em Phys. Kondens. Mater.}, 5:302--317, 1966.
+
+\bibitem{gorkov1968}
+L.~P. Gor'kov and G.~M. {\'E}liashberg.
+\newblock Generalization of the {Ginzburg--Landau} equations for non-stationary
+  problems in the case of alloys with paramagnetic impurities.
+\newblock {\em Sov. Phys. JETP}, 27:328--334, 1968.
+
+\bibitem{gropp1996}
+W.~D. Gropp, H.~G. Kaper, G.~K. Leaf, D.~M. Levine, M.~Palumbo, and V.~M.
+  Vinokur.
+\newblock Numerical simulation of vortex dynamics in {Type-II} superconductors.
+\newblock {\em J. Comput. Phys.}, 123:254--266, 1996.
+
+\bibitem{romijn1982}
+J.~Romijn, T.~M. Klapwijk, M.~J. Renne, and J.~E. Mooij.
+\newblock Critical pair-breaking current in superconducting aluminum strips far
+  below {$T_c$}.
+\newblock {\em Phys. Rev. B}, 26:3648--3655, 1982.
+
+\end{thebibliography}
+
+\end{document}
