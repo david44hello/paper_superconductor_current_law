@@ -76,7 +76,6 @@ theorem lambdaMix_mul_le {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : 
 `|ψ|² ≤ M_∞²` a.e. and every admissible `(χ, θ, w)` with `χ² ∇θ = q ∇w` a.e. (`q > 0`),
 `|I| ≤ (1 / (2 q)) ∫_Ω Φ_{M_∞²}(χ² (α - λ₁^mix + |∇θ|_M²) + |∇χ|_M², χ² β) dV`. -/
 theorem thm_master_a {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
     (hψ_le : ∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf_sq)
@@ -90,6 +89,7 @@ theorem thm_master_a {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Trac
         (χ.val x ^ 2 * (C.α x - lambdaMix D C.M C.A tr + matNormSqR (C.M x) (θ.grad x)) +
           matNormSqR (C.M x) (χ.grad x))
         (χ.val x ^ 2 * C.β x) := by
+  have hSob := provedSobolevCalculus D tr
   let lam := lambdaMix D C.M C.A tr
   -- Prove both signed bounds `± 2 q I ≤ ∫ Φ_{M_∞²}(...)` uniformly via `s : ℝ` with `s = ±1`.
   have hbound_sign : ∀ s : ℝ, s ^ 2 = 1 →
@@ -410,7 +410,6 @@ theorem thm_master_a {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Trac
 /-- **Theorem 1(b) (`thm:master`, eq. (T1b))**: For every `λ > 0`,
 `|I| ≤ (π M_∞² G_M) / (2 λ) + ∫_Ω sin(π ψh) Φ_{M_∞²}(α/(2λ) + (λ/8 - 1/(4λ)) π² |∇ψh|_M², β/(2λ)) dV`. -/
 theorem thm_master_b {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     {ψh : WeakH1LinfR D.Ω} (hψh : IsHarmonicPotential D C.M tr ψh)
     {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
@@ -422,6 +421,7 @@ theorem thm_master_b {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Trac
       phiM M_inf_sq
         (C.α x / (2 * lam) + (lam / 8 - 1 / (4 * lam)) * Real.pi ^ 2 * matNormSqR (C.M x) (ψh.grad x))
         (C.β x / (2 * lam)) := by
+  have hSob := provedSobolevCalculus D tr
   -- Step 1: Apply Lemma 4 with `f(s) = sin(π s)`.
   let f : ℝ → ℝ := fun s => Real.sin (Real.pi * s)
   let f' : ℝ → ℝ := fun s => Real.pi * Real.cos (Real.pi * s)
@@ -727,7 +727,6 @@ theorem thm_master_b {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Trac
 identically and yields the parameter-free corner-safe closed-form 3D bound (both exact and
 with explicit numerical constants `1.111` and `0.0884`). -/
 theorem thm_master_b_paramfree {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     {ψh : WeakH1LinfR D.Ω} (hψh : IsHarmonicPotential D C.M tr ψh)
     {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
@@ -745,7 +744,7 @@ theorem thm_master_b_paramfree {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} 
   have hcancel : Real.sqrt 2 / 8 - 1 / (4 * Real.sqrt 2) = 0 := by
     field_simp [hs2.ne']
     nlinarith [hsq2]
-  have h1b := thm_master_b hSob hψ hψh hM0 hψ_le hs2
+  have h1b := thm_master_b hψ hψh hM0 hψ_le hs2
   simp only [hcancel, zero_mul, add_zero] at h1b
   -- Integrability of `sin(π ψh) * (α_+² / β)`
   have hI_rhs : Integrable (fun x => Real.sin (Real.pi * ψh.val x) * ((max (C.α x) 0) ^ 2 / C.β x))
@@ -859,5 +858,61 @@ theorem thm_master_b_paramfree {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} 
   have hnum1 := mul_le_mul_of_nonneg_right pi_div_two_sqrt_two_le (mul_nonneg hM0 hG_nn)
   have hnum2 := mul_le_mul_of_nonneg_right one_div_eight_sqrt_two_le hInt_nn
   linarith
+
+/-- **End-to-End Lemma 2 + Theorem 1(b)/(b') + Theorem 3(a) (`thm_master_b_full`)**:
+Given ONLY a weak GL solution `ψ`, a weak `M`-harmonic normal-state potential `ψh`, and
+`M_inf_sq ≥ 0` bounding `α / β` in bulk (`hBulk`) and `|ψ|²` on contacts `Γ₀ ∪ Γ₁` (`hBdry`),
+with ZERO bulk Sobolev axioms (`ClassicalSobolevCalculus` proved via `SobolevBridge`) and
+ZERO `C²` regularity or assumed bulk `L^∞` bound `hψ_le`:
+1. Proves the weak Stampacchia maximum principle `‖ψ(x)‖² ≤ M_inf_sq` a.e. (Lemma 2);
+2. Proves the corner-safe 1-parameter harmonic-foliation ceiling `(T1b)` for all `λ > 0`;
+3. Proves the parameter-free corner-safe ceiling `(T1b')` with exact constants `π/(2√2)`,
+   `1/(8√2)` and explicit upper bounds `1.111`, `0.0884` (Theorem 1(b') & Theorem 3(a)). -/
+theorem thm_master_b_full {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
+    {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
+    {ψh : WeakH1LinfR D.Ω} (hψh : IsHarmonicPotential D C.M tr ψh)
+    {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
+    (hBulk : ∀ᵐ x ∂volume.restrict D.Ω, C.α x / C.β x ≤ M_inf_sq)
+    (hBdry : ∀ᵐ x ∂D.surf.restrict (D.Γ₀ ∪ D.Γ₁), ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ≤ M_inf_sq) :
+    (∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf_sq) ∧
+    (∀ lam : ℝ, 0 < lam →
+      |transportCurrent D.Ω C.M C.A ψ.toWeakH1C ψh.toWeakH1R| ≤
+        (Real.pi * M_inf_sq * conductance D.Ω C.M ψh.toWeakH1R) / (2 * lam) +
+        ∫ x in D.Ω, Real.sin (Real.pi * ψh.val x) *
+          phiM M_inf_sq
+            (C.α x / (2 * lam) + (lam / 8 - 1 / (4 * lam)) * Real.pi ^ 2 * matNormSqR (C.M x) (ψh.grad x))
+            (C.β x / (2 * lam))) ∧
+    |transportCurrent D.Ω C.M C.A ψ.toWeakH1C ψh.toWeakH1R| ≤
+      (Real.pi / (2 * Real.sqrt 2)) * M_inf_sq * conductance D.Ω C.M ψh.toWeakH1R +
+      (1 / (8 * Real.sqrt 2)) *
+        ∫ x in D.Ω, Real.sin (Real.pi * ψh.val x) * ((max (C.α x) 0) ^ 2 / C.β x) ∧
+    |transportCurrent D.Ω C.M C.A ψ.toWeakH1C ψh.toWeakH1R| ≤
+      ((1111 : ℝ) / 1000) * M_inf_sq * conductance D.Ω C.M ψh.toWeakH1R +
+      ((884 : ℝ) / 10000) *
+        ∫ x in D.Ω, Real.sin (Real.pi * ψh.val x) * ((max (C.α x) 0) ^ 2 / C.β x) := by
+  have hψ_le := lem_maxp hψ hM0 hBulk hBdry
+  have hpf := thm_master_b_paramfree hψ hψh hM0 hψ_le
+  exact ⟨hψ_le, fun lam hlam => thm_master_b hψ hψh hM0 hψ_le hlam, hpf.1, hpf.2⟩
+
+/-- **End-to-End Lemma 2 + Theorem 1(a) (`thm_master_a_full`, eq. (T1a))**:
+Inlines `lem_maxp` so `‖ψ‖² ≤ M_inf_sq` is proved rather than assumed. -/
+theorem thm_master_a_full {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
+    {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
+    {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
+    (hBulk : ∀ᵐ x ∂volume.restrict D.Ω, C.α x / C.β x ≤ M_inf_sq)
+    (hBdry : ∀ᵐ x ∂D.surf.restrict (D.Γ₀ ∪ D.Γ₁), ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ≤ M_inf_sq)
+    (χ θ w : WeakH1LinfR D.Ω)
+    (hχ : VanishesOnR tr (D.Γ₀ ∪ D.Γ₁) χ.toWeakH1R)
+    {q : ℝ} (hq : 0 < q)
+    (hrel : ∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, χ.val x ^ 2 * θ.grad x i = q * w.grad x i) :
+    (∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf_sq) ∧
+    |transportCurrent D.Ω C.M C.A ψ.toWeakH1C w.toWeakH1R| ≤
+    (1 / (2 * q)) * ∫ x in D.Ω,
+      phiM M_inf_sq
+        (χ.val x ^ 2 * (C.α x - lambdaMix D C.M C.A tr + matNormSqR (C.M x) (θ.grad x)) +
+          matNormSqR (C.M x) (χ.grad x))
+        (χ.val x ^ 2 * C.β x) := by
+  have hψ_le := lem_maxp hψ hM0 hBulk hBdry
+  exact ⟨hψ_le, thm_master_a hψ hM0 hψ_le χ θ w hχ hq hrel⟩
 
 end SuperconductorCurrentLaw

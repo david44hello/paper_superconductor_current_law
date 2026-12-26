@@ -5,6 +5,6 @@ module
 public import SuperconductorCurrentLaw
 
 /-!
-The library proves all compared theorems under the exact names used in `RegistryChallenge.lean`.
+The library proves all 12 compared main theorems under the exact names used in `RegistryChallenge.lean`.
 The import is public so every compared declaration is visible through this module.
 -/

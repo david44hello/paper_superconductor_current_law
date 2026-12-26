@@ -1,42 +1,54 @@
 version: v0.4
 project:
   name: >-
-    Core 3D Ginzburg-Landau supercurrent ceilings, self-field stability, and screened barrier
-    comparison, given classical Sobolev and elliptic PDE inputs
+    End-to-end 3D Ginzburg-Landau supercurrent ceilings, anisotropy laws, screened barrier
+    comparison, and weak 3D TDGL voltage floors
   description: >-
-    Thirteen compared theorems formalizing Lemma 2, core inequalities of Theorems 1 to 5, and
-    Corollary 2.2 of the source paper on weak steady Ginzburg-Landau (GL) superconductors (bounded
-    vector potential A in L^inf). (lem_maxp) Weak Stampacchia maximum principle |psi|^2 <= M_inf^2 a.e.
-    (thm_master_a, thm_master_b, thm_master_b_paramfree, thm_master_c) Theorem 1: 3D gauge-shift
-    ceiling (T1a) for chi = 0 on Gamma_0 union Gamma_1 and any theta, w in H^1 intersect L^inf with
-    chi^2 grad theta = q grad w (bounding int grad w . J, which equals I when w is admissible; also
-    covers (T4a-2)), harmonic eta-modulus ceiling (T1b) and parameter-free corner-safe bound (T1b')
-    with exact constants pi/(2 sqrt 2), 1/(8 sqrt 2) and explicit bounds 1.111, 0.0884, and
-    short-bridge Aslamazov-Larkin torsion ceiling (T1c) for A = 0, zero Robin measure, constant contact
-    traces rho_j e^{i phi_j} (0 <= rho_j <= M_inf), bulk forcing bound |alpha - beta|psi|^2||psi| <= F_max
-    a.e., weak harmonic potential, weak torsion function, and mixed-boundary Poincare positivity
-    lambda_1^mix > 0. (thm_magnetic_a, cor_selffield_mix, cor_selffield_bloch) Theorem 2(a) and
-    Corollary 2.2: 3D magnetic-field suppression ceiling (T2a) and I = 0 when lambda_1^Bloch >= 1
-    (for M = I, alpha = beta = 1 a.e., Vol = A L, unit e, and any predicate IsPer), and self-field
-    eigenvalue stability (T2d) for M = I, bounded measurable A_ext, and measurable A_self with
-    |A_self| <= c_self a.e. in mixed and Bloch settings (assuming a nonzero L^2 test function; kappa
-    does not appear in Lean). (thm_bends_a) Theorem 3(a): global harmonic-conductance ceilings (T1b)
-    and the first line of (T1b') without C^2 regularity. (thm_inhom_a_mu, thm_inhom_b_sheet,
-    thm_inhom_c_barrier) Theorem 4: shifted-eigenvalue ceiling (T4a-1) for int grad w . J (contact
-    case), 3D uniaxial anisotropy ceiling (T4b) along the single direction (cos theta, 0, sin theta)
-    for gamma >= 1, alpha = beta = 1 a.e., Vol = A L, and any IsPer (other azimuths and sqrt(e . M e)
-    not stated), and weak screened normal-metal barrier comparison |psi(x)| <= h(x) a.e. for psi
-    solving (GL-w) directly on the barrier domain D_N with alpha <= -kappa_N^2 a.e. and |psi| <= h in
-    trace on contacts of D_N, proved via a self-contained anisotropic Kato diamagnetic inequality and
-    dominated convergence. (thm_ring_a) Theorem 5(a): 3D multiply connected ring flux-shifted ceiling
-    (T5a) for Gamma_0 = Gamma_1 = empty, |psi|^2 <= M_inf^2, and any L^2 field omega. Six statements
-    take |psi|^2 <= M_inf_sq as a hypothesis (supplied by lem_maxp); thm_master_c takes the forcing
-    bound F_max (derived from Lemma 2 in the paper); thm_inhom_c_barrier assumes psi solves (GL-w)
-    directly on D_N (restriction from Omega is not part of its statement); and cor_selffield_mix /
-    cor_selffield_bloch assume a nonzero L^2 test function. All other hypotheses are classical textbook
-    Sobolev, trace, Poincare, and elliptic PDE inputs or data of the problem (zero custom axioms).
-    Additional conditional reductions for Theorems 1(d), 2(b)/(b'), 3(b), 4(a) pinning, 4(b)(ii),
-    4(c)(2), 5(b), 6(a)-(b), and Corollary 2.1 remain proved in the library and are not compared here.
+    Twelve compared end-to-end main theorems covering Lemma 2 (steady), Theorems 1(a)-(c), 2(a),
+    3(a), 4(a), 4(b)(i)-(ii), 4(c)(1), 5(a), 6(a) (together with the parabolic maximum principle
+    cited before Theorem 6), and Corollary 2.2 of the source paper on weak 3D Ginzburg-Landau (GL)
+    superconductors (bounded vector potential A in L^inf). All bulk Sobolev calculus rules
+    (H^1 intersect L^inf product rule, C^1 chain rule, positive-part truncation, and
+    zero-gradient-on-level-set) are proved internally from distributional weak gradients
+    (HasWeakGradR / HasWeakGradC) via SobolevBridge and 45 extracted Apache-2.0 modules adapted from
+    Tau Ceti. Weak GL solutions carry an abstract finite essential bound (WeakH1LinfC), and both
+    Lemma 2 (lem_maxp) and the parabolic Stampacchia maximum principle (lem_parabolic_maxp) prove
+    the specific coefficient-dependent bound |psi|^2 <= M_inf^2 inside the compared theorems rather
+    than assuming it. Periodic
+    theorems use concrete magnetic-Floquet periodicity (IsFloquetPeriodic) along L e.
+    (thm_master_a_full) Lemma 2 + Theorem 1(a): proves |psi|^2 <= M_inf^2 a.e. and 3D gauge-shift
+    ceiling (T1a) for chi^2 grad theta = q grad w with q > 0 (also covering T4a-2).
+    (thm_master_b_full) Lemma 2 + Theorem 1(b)/(b') + Theorem 3(a): proves |psi|^2 <= M_inf^2 a.e.,
+    harmonic eta-modulus ceiling (T1b) for all lambda > 0, and parameter-free corner-safe ceiling
+    (T1b') with exact constants pi/(2 sqrt 2), 1/(8 sqrt 2) and explicit bounds 1.111, 0.0884
+    without C^2 regularity. (thm_master_c_full) Lemma 2 + Theorem 1(c): proves |psi|^2 <= M_inf^2
+    a.e. and short-bridge Aslamazov-Larkin torsion ceiling (T1c) from alpha/beta <= M_inf^2 and
+    pure coefficient bound hF_coeff, given weak harmonic potential, weak torsion function, and
+    mixed-boundary Poincare positivity lambda_1^mix > 0. (thm_magnetic_a, cor_selffield_mix,
+    cor_selffield_bloch) Theorem 2(a) and Corollary 2.2: 3D magnetic-field suppression ceiling
+    (T2a) and I = 0 when lambda_1^Bloch >= 1, and self-field eigenvalue stability (T2d) in mixed
+    and Floquet-periodic settings. (thm_inhom_a_mu_full, thm_inhom_b_sheet, thm_inhom_b_wire,
+    thm_inhom_c_barrier) Theorem 4: Lemma 2 + shifted-eigenvalue ceiling (T4a-1), 3D uniaxial
+    anisotropy ceiling (T4b) for a channel with one Floquet condition along e(theta) (transversely
+    periodic cell not covered), insulated/Robin finite-width wire anisotropy ceiling (T4b') with
+    opposite-face compatibility hFace and both transverse-multiplier invariances proved internally,
+    and weak screened normal-metal barrier comparison |psi| <= h a.e. on D_N via a self-contained
+    anisotropic Kato diamagnetic inequality and dominated convergence. (thm_ring_a_full) Lemma 2 +
+    Theorem 5(a): proves |psi|^2 <= M_inf^2 a.e. and 3D multiply connected ring flux-shifted
+    ceiling (T5a) for Gamma_0 = Gamma_1 = empty. (thm_tdgl_a_genuine) Parabolic maximum principle +
+    Theorem 6(a): from genuine weak 3D (TDGL-1) and (TDGL-2) a.e. t, Bochner H^1(0,T;L^2) weak time
+    derivatives for psi and A, psi(t) in H^1 intersect L^inf at every t with uniform L^inf bound,
+    T-periodicity up to global phase, weak sigma-harmonic potential w with positive conductance
+    int grad w . sigma grad w > 0, equipotential contacts, and observable time-integrability,
+    proves |psi(t)|^2 <= M_inf^2 for all t in [0,T] and all four voltage and Joule-dissipation
+    floors of (T6a) with I_tot computed from any admissible ramp w_any (ramp-invariance of I_tot is
+    used in the proof rather than stated as a separate conjunct). Classical textbook boundary-trace,
+    elliptic-existence, mixed-Poincare, and nonzero-test-function inputs enter as explicit typed
+    hypotheses, together with opposite-face compatibility in 4(b)(ii) and positive conductance of w,
+    every-t H^1 intersect L^inf membership of psi(t), and observable time-integrability in 6(a)
+    (no custom axioms). Thirty additional proved library declarations (including
+    thinRing_spectrum_eq, thm_tdgl_b_genuine, conditional reductions, and non-vacuous witnesses)
+    remain proved in the library and are not compared here.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -51,11 +63,30 @@ sources:
   location: https://doi.org/10.5281/zenodo.25640501
   relationship: formalizes
   note: >-
-    Preprint. 10.5281/zenodo.25640501 is the concept DOI for all versions. The theorem numbers are those
-    of version 1 (10.5281/zenodo.25640502). This entry compares 13 core steady-state theorems (Lemma 2,
-    Theorems 1(a)-(c), 2(a), 3(a), 4(a), 4(b)(i), 4(c)(1), 5(a), and Corollary 2.2); six take
-    |psi|^2 <= M_inf_sq supplied by lem_maxp, thm_master_c takes F_max, and thm_inhom_c_barrier takes
-    psi solving (GL-w) directly on D_N.
+    Preprint. 10.5281/zenodo.25640501 is the concept DOI for all versions. The theorem numbers are
+    those of version 1 (10.5281/zenodo.25640502). This entry compares 12 end-to-end main theorems
+    covering Lemma 2 (steady), Theorems 1(a)-(c), 2(a), 3(a), 4(a), 4(b)(i)-(ii), 4(c)(1), 5(a),
+    6(a) (with the parabolic maximum principle cited before Theorem 6), and Corollary 2.2.
+- title: "Tau Ceti (extracted W^{1,p} Sobolev calculus modules)"
+  authors: [The Tau Ceti contributors]
+  id: da9b15ab8c97
+  type: code
+  location: https://github.com/google-deepmind/formal-papers
+  relationship: other
+  note: >-
+    Apache-2.0. Forty-five extracted modules adapted from google-deepmind/formal-papers at commit
+    da9b15ab8c97 (upstream https://github.com/TauCetiProject/TauCeti), re-rooted under
+    SuperconductorCurrentLaw/SobolevSupport/TauCeti/ and adapted to Lean 4.37.1 / Mathlib v4.37.1,
+    used by SobolevBridge.lean to prove all bulk Sobolev calculus rules from HasWeakGradR.
+- title: "Weak-time Bochner FTC and Hilbert-space W^{1,1}(0,T) energy-identity pattern"
+  authors: [Yu Wang]
+  id: arXiv:2610.02983v2
+  type: paper
+  location: https://arxiv.org/abs/2610.02983
+  relationship: other
+  note: >-
+    Apache-2.0. Weak-time Bochner FTC and Hilbert-space energy-identity proof pattern adapted and
+    extended in SuperconductorCurrentLaw/WeakTime.lean for genuine 3D TDGL weak time derivatives.
 - title: "Partial Differential Equations"
   authors: [L. C. Evans]
   id: 10.1090/gsm/019
@@ -63,10 +94,10 @@ sources:
   location: https://doi.org/10.1090/gsm/019
   relationship: other
   note: >-
-    2nd ed., AMS, 2010. Sobolev product rule (§5.2.3), C^1-boundary trace theorem (§5.5 Theorem 1),
+    2nd ed., AMS, 2010. C^1-boundary trace and approximation rules (§§5.3, 5.5 Theorem 1),
     Poincare-type inequalities (§5.8.1), and Lax-Milgram theorem (§6.2.1 Theorem 1), entering via
-    ClassicalSobolevCalculus, TraceOp (intended Lipschitz case cited to Evans-Gariepy / Ziemer),
-    IsHarmonicPotential, IsWeakTorsion, IsScreenedBarrier, and hPoincare in thm_master_c.
+    TraceOp (intended Lipschitz case cited to Evans-Gariepy / Ziemer), IsHarmonicPotential,
+    IsWeakTorsion, IsScreenedBarrier, and hPoincare in thm_master_c_full.
 - title: "Measure Theory and Fine Properties of Functions"
   authors: [L. C. Evans, R. F. Gariepy]
   id: 10.1201/b18333
@@ -83,18 +114,9 @@ sources:
   location: https://doi.org/10.1007/978-3-642-61798-0
   relationship: other
   note: >-
-    Springer, 2001. Sobolev C^1 chain rule and Stampacchia truncation lemmas (Lemmas 7.5-7.7) and weak
-    maximum principle / L^inf bounds (Theorems 5.8, 8.1, 8.15), entering via ClassicalSobolevCalculus
-    and the weak elliptic potential, torsion, and barrier hypotheses.
-- title: "An Introduction to Variational Inequalities and Their Applications"
-  authors: [D. Kinderlehrer, G. Stampacchia]
-  id: 10.1137/1.9780898719451
-  type: book
-  location: https://doi.org/10.1137/1.9780898719451
-  relationship: other
-  note: >-
-    SIAM, 2000. Chapter II, Lemma A.4 (Stampacchia positive-part truncation in H^1), entering via
-    ClassicalSobolevCalculus.posPart.
+    Springer, 2001. Weak maximum principle and L^inf bounds (Theorems 5.8, 8.1, 8.15), entering via
+    the weak elliptic potential, torsion, and barrier hypotheses (IsHarmonicPotential,
+    IsWeakTorsion, IsScreenedBarrier).
 - title: "Weakly Differentiable Functions: Sobolev Spaces and Functions of Bounded Variation"
   authors: [W. P. Ziemer]
   id: 10.1007/978-1-4612-1015-3
@@ -102,9 +124,15 @@ sources:
   location: https://doi.org/10.1007/978-1-4612-1015-3
   relationship: other
   note: >-
-    Springer, 1989. Section 4.4 (Lipschitz boundary trace) and Corollary 4.5.2 (mixed-boundary Poincare
-    inequality for Sobolev functions vanishing on a boundary set of positive capacity/surface measure),
-    entering via TraceOp and hPoincare in thm_master_c.
+    Springer, 1989. Section 4.4 (Lipschitz boundary trace) and Corollary 4.5.2 (mixed-boundary
+    Poincare inequality for Sobolev functions vanishing on a boundary set of positive capacity /
+    surface measure), entering via TraceOp and hPoincare in thm_master_c_full.
+related_formalizations:
+- id: "https://github.com/TauCetiProject/TauCeti"
+  relationship: builds-on
+  note: >-
+    Reuses 45 extracted Apache-2.0 W^{1,p} Sobolev calculus modules from
+    google-deepmind/formal-papers at commit da9b15ab8c97.
 prover:
   name: Lean
   version: v4.37.1
@@ -127,44 +155,51 @@ artifacts:
   frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
 summary:
   title: >-
-    Core 3D Ginzburg-Landau supercurrent ceilings, self-field stability, and screened barrier
-    comparison, given classical Sobolev and elliptic PDE inputs
+    End-to-end 3D Ginzburg-Landau supercurrent ceilings, anisotropy laws, screened barrier
+    comparison, and weak 3D TDGL voltage floors
   abstract: >-
-    Machine-checked proofs of 13 core steady-state theorems from the source paper on weak
-    three-dimensional Ginzburg-Landau superconductors: Lemma 2 (weak Stampacchia maximum principle),
-    Theorems 1(a)-(c) (universal gauge-shift ceiling, harmonic eta-modulus ceiling, parameter-free
-    corner-safe ceiling with explicit constants 1.111 and 0.0884, and short-bridge torsion ceiling
-    upper bound), Theorem 2(a) (3D magnetic-field suppression ceiling, and I = 0 when
-    lambda_1^Bloch >= 1), Corollary 2.2 (self-field eigenvalue stability in mixed and Bloch settings),
-    Theorem 3(a) (corner-safe global ceilings without C^2 regularity), Theorems 4(a), 4(b)(i), and
-    4(c)(1) (inhomogeneous shifted-eigenvalue ceiling, uniaxial anisotropy ceiling along
-    (cos theta, 0, sin theta), and weak screened barrier comparison on D_N via a self-contained
-    anisotropic Kato diamagnetic inequality and dominated convergence), and Theorem 5(a) (3D multiply
-    connected ring flux-shifted ceiling). Six statements take |psi|^2 <= M_inf_sq (supplied by
-    lem_maxp), thm_master_c takes F_max, thm_inhom_c_barrier assumes psi solves (GL-w) directly on D_N,
-    and cor_selffield_* assume a nonzero L^2 test function; all other hypotheses are classical textbook
-    Sobolev and elliptic PDE inputs or problem data (zero custom axioms).
+    Machine-checked end-to-end proofs of 12 main theorems from the source paper on weak 3D
+    Ginzburg-Landau superconductors, with zero bulk Sobolev axioms and no assumed bulk M_inf
+    bounds: Lemma 2 (steady), Theorems 1(a)-(c) (universal gauge-shift ceiling, corner-safe
+    harmonic and parameter-free ceilings with exact constants and explicit 1.111 / 0.0884 bounds,
+    and short-bridge torsion ceiling upper bound), Theorem 2(a) (3D magnetic-field suppression
+    ceiling with concrete Floquet periodicity), Corollary 2.2 (self-field eigenvalue stability in
+    mixed and Floquet-periodic settings), Theorem 3(a) (corner-safe global ceilings without C^2
+    regularity), Theorems 4(a), 4(b)(i)-(ii), and 4(c)(1) (inhomogeneous shifted-eigenvalue
+    ceiling, 3D uniaxial channel and insulated/Robin wire anisotropy ceilings, and weak screened
+    barrier comparison on D_N via a self-contained anisotropic Kato diamagnetic inequality and
+    DCT), Theorem 5(a) (3D multiply connected ring flux-shifted ceiling), and Theorem 6(a) together
+    with the parabolic maximum principle cited before Theorem 6 (genuine weak 3D TDGL NSN voltage
+    and Joule-dissipation floors from weak (TDGL-1)/(TDGL-2) and Bochner H^1(0,T;L^2) weak time
+    derivatives). Classical textbook boundary-trace, elliptic-existence, mixed-Poincare, and
+    nonzero-test-function inputs enter as explicit typed hypotheses, together with opposite-face
+    compatibility in 4(b)(ii) and positive conductance of w, every-t H^1 intersect L^inf membership
+    of psi(t), and observable time-integrability in 6(a) (no custom axioms).
 status:
   scope: >-
-    Partial paper formalization: 13 core steady-state theorems (Lemma 2, Theorems 1(a)-(c), 2(a), 3(a),
-    4(a), 4(b)(i), 4(c)(1), 5(a), and Corollary 2.2) are compared in RegistryChallenge.lean. Not
-    compared (proved in the library as companion lemmas or conditional reductions carrying additional
-    geometry/extension/TDGL hypotheses) are: Lemmas 1, 3, and 4, Theorems 1(d) (untwisted periodic),
-    2(b) and 2(b'), 3(b), 4(a) pinning, 4(b)(ii), 4(c)(2), 5(b), 6(a)-(b), Corollary 2.1(i)-(ii),
-    algebraic reductions, and the 3D Bloch-wave current calculation. Not stated in Lean are: vector
+    Partial paper formalization: 12 end-to-end main theorems (Lemma 2 steady, Theorems 1(a)-(c),
+    2(a), 3(a), 4(a), 4(b)(i)-(ii), 4(c)(1), 5(a), 6(a) with the parabolic maximum principle cited
+    before Theorem 6, and Corollary 2.2) are compared in RegistryChallenge.lean. Not compared
+    (proved in the library as foundations, companion lemmas, witnesses, or conditional reductions)
+    are: provedSobolevCalculus, lem_maxp, lem_parabolic_maxp, Lemma 1 (without existence of w),
+    Lemmas 3 and 4, kato_diamagnetic_aniso, thinRing_spectrum_eq, Theorems 1(d) (untwisted
+    periodic), 2(b) and 2(b'), 3(b), 4(a) pinning, 4(c)(2), 5(b), 6(b) (thm_tdgl_b_full,
+    thm_tdgl_b_genuine, tdgl_temporal_gauge_weak_deriv), Corollary 2.1(i)-(ii), algebraic
+    reductions, and concrete non-vacuous witnesses (Witness.lean). Not stated in Lean are: vector
     potentials A in H^1 \ L^inf, the collar-separated and co-foliated examples in Theorem 1(a), the
-    flux equality in Theorem 2(a), the explicit neck formula (T3b) and bottleneck ceilings/cut trace
-    bound in Theorem 3(b), equality and sharpness in Theorems 1(c), 1(d), and 4(b), twisted periodic
-    wires and finite-wire L -> inf limit in Theorem 1(d), the second claim of Corollary 2.1(i), the
-    periodic mu^Bloch and reduced-stiffness variants and integrated-ceiling pinning comparison in
-    Theorem 4(a), other azimuths at angle theta and the sqrt(e . M e) form in Theorem 4(b)(i),
-    restriction from Omega to Omega_N in Theorem 4(c)(1) and outer-to-subslab barrier decay in Theorem
-    4(c)(2), existence and uniqueness of the closed harmonic circulation 1-form and thin-ring limit in
-    Theorem 5, the weak TDGL PDE derivation, separate b_c Robin contact term, T V_bar in 2 pi Z,
-    T -> inf, uniform-flux cylinder, and R_w <= R_n variants in Theorem 6, and numerical
-    simulations/tables. (T4a-2) has the same formula as (T1a) and is covered by thm_master_a.
-    CLAIM_MAP.tsv has one row for each of the 13 compared theorems and 20 library results, with their
-    main hypotheses.
+    flux equality in Theorem 2(a), the explicit neck formula (T3b) and bottleneck ceilings/cut
+    trace bound in Theorem 3(b), equality and sharpness in Theorems 1(c), 1(d), and 4(b), twisted
+    periodic wires and finite-wire L -> inf limit in Theorem 1(d), the transversely periodic cell
+    in Theorem 4(b)(i) and Corollary 2.1(i), the second claim of Corollary 2.1(i), the periodic
+    mu^Bloch and reduced-stiffness variants and integrated-ceiling pinning comparison in Theorem
+    4(a), other azimuths at angle theta and the sqrt(e . M e) form in Theorem 4(b), restriction
+    from Omega to Omega_N in Theorem 4(c)(1) and outer-to-subslab barrier decay in Theorem 4(c)(2),
+    existence and uniqueness of the closed harmonic circulation 1-form and 3D thin-ring convergence
+    diam(Sigma)/R -> 0 in Theorem 5, T V_bar in 2 pi Z, T -> inf, uniform-flux cylinder, and
+    R_w <= R_n variants in Theorem 6(a), full Step-6 temporal-gauge product-rule derivation from
+    H^1 alone in Theorem 6(b), and numerical simulations/tables. (T4a-2) has the same formula as
+    (T1a) and is covered by thm_master_a_full. CLAIM_MAP.tsv has one row for each of the 12
+    compared theorems and 30 library results, with their main hypotheses.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -176,20 +211,33 @@ automation:
 fidelity:
   divergences: >-
     Vector potentials A in GLCoeffs are bounded (L^inf; the paper's alternative A in H^1 is not
-    covered). GLDomain requires Omega open, bounded, and connected in arbitrary dimension d (d = 3 in
-    Theorem 4(b)(i)), not Lipschitz; arbitrary measure surf; measurable pieces Gamma_0, Gamma_1,
+    covered). GLDomain requires Omega open, bounded, and connected in arbitrary dimension d (d = 3
+    in Theorem 4(b)), not Lipschitz; arbitrary measure surf; measurable pieces Gamma_0, Gamma_1,
     Gamma_N, Gamma_R with Disjoint Gamma_0 Gamma_1 (closures may meet, either may have measure zero,
     Gamma_N and Gamma_R may overlap each other and the contacts, and pieces need not cover or lie in
-    partial Omega); b >= b_min > 0 a.e. on Gamma_R (no upper bound on b); and Omega need not be a
-    cylinder in Theorems 2(a)/4(b)(i) or a ring in Theorem 5(a). Periodic spaces IsPer are abstract
-    predicates on WeakH1C. TraceOp is any pair of maps that is linear, preserves constants, conjugates,
-    and real parts, and is L^2 on Gamma_R (boundedness and agreement with boundary values are not
-    required; the product, chain, and positive-part rules in ClassicalSobolevCalculus also include the
-    matching trace rule; the classical Lipschitz boundary trace is the intended case). In Theorem
-    4(c)(1), h is in H^1 intersect L^inf (H^1 in the paper) and psi solves (GL-w) directly on D_N.
-    Weak elliptic potentials (IsHarmonicPotential, IsWeakTorsion, IsScreenedBarrier) and mixed-boundary
-    Poincare positivity (hPoincare) enter as explicit typed hypotheses. WHAT_TO_READ.md gives full
-    details.
+    partial Omega); b >= b_min > 0 a.e. on Gamma_R (no upper bound on b); Omega need not be a
+    cylinder in Theorems 2(a)/4(b) (S_0 is any set — it need not be an end face and may have
+    measure zero — chi_0 is any function, and A(L, .) = A(0, .) + grad chi_0 is not required) or a
+    ring in Theorem 5(a); Theorem 4(b)(i) covers a channel with one Floquet condition along
+    e(theta) (the transversely periodic cell is not covered); and thm_inhom_b_wire takes
+    QuasiMeasurePreserving (· + L e(theta)) (surf.restrict S_0) surf for opposite-face
+    compatibility. TraceOp is any pair of maps that is linear, preserves constants, conjugates, and
+    real parts, is L^2 on Gamma_R, and satisfies multiplicative, smooth-multiplier, C^1-composition,
+    and positive-part trace compatibility (boundedness and agreement with classical boundary values
+    are not required; the classical Lipschitz boundary trace is the intended case). All bulk Sobolev
+    calculus rules are proved internally from HasWeakGradR. In Theorem 4(c)(1), h is in H^1
+    intersect L^inf (H^1 in the paper) and psi solves (GL-w) directly on D_N. In Theorem 6(a),
+    thm_tdgl_a_genuine assumes positive conductance int grad w . sigma grad w > 0, psi(t) in H^1
+    intersect L^inf at every t (the paper uses L^2(0,T;H^1), a.e. t) with uniform L^inf bound
+    hpsi_Linf on Omega x [0,T], Bochner H^1(0,T;L^2) weak time derivatives for psi and A, and
+    observable time-integrability; NSNContactBC.robin requires measurability and
+    b_c >= b_{c,min} > 0 on Gamma_0 union Gamma_1 without adding an extra L^2(Gamma_0 union Gamma_1)
+    trace field to TraceOp (so the intended Robin model additionally satisfies
+    traceC psi in L^2(Gamma_0 union Gamma_1)); and |psi(t)|^2 <= M_inf^2 is proved for every t in
+    [0,T] without requiring gamma >= 0 (the gamma d/dt term integrates to zero by T-periodicity). Weak elliptic potentials
+    (IsHarmonicPotential, IsWeakTorsion, IsScreenedBarrier), mixed-boundary Poincare positivity
+    (hPoincare), and nonzero admissible test functions (hNonempty) enter as explicit typed
+    hypotheses. WHAT_TO_READ.md gives full details.
 review:
   status: agent-reviewed
   reviewers: [Claude]
@@ -197,55 +245,51 @@ review:
 alignment:
   namespace: SuperconductorCurrentLaw
   statements:
-  - source: "Lemma 2: weak Stampacchia maximum principle |psi(x)|^2 <= M_inf^2 a.e. for weak steady GL solutions, given ClassicalSobolevCalculus and TraceOp."
-    lean: SuperconductorCurrentLaw.lem_maxp
+  - source: "Lemma 2 + Theorem 1(a), eq. (T1a): proves |psi|^2 <= M_inf^2 a.e. and the 3D gauge-shift ceiling for chi = 0 on Gamma_0 union Gamma_1 and any H^1 intersect L^inf functions theta, w with chi^2 grad theta = q grad w for some q > 0 (bounding int grad w . J, which equals I when w is admissible; also covers (T4a-2)), given TraceOp only (zero bulk Sobolev axioms)."
+    lean: SuperconductorCurrentLaw.thm_master_a_full
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 1(a), eq. (T1a): 3D gauge-shift ceiling for chi = 0 on Gamma_0 union Gamma_1 and any H^1 intersect L^inf functions theta, w with chi^2 grad theta = q grad w (bounding int grad w . J, which equals I when w = 0 on Gamma_0 and w = 1 on Gamma_1; also covers (T4a-2)), given ClassicalSobolevCalculus, TraceOp, and |psi|^2 <= M_inf^2 (supplied by lem_maxp)."
-    lean: SuperconductorCurrentLaw.thm_master_a
+  - source: "Lemma 2 + Theorem 1(b)/(b') + Theorem 3(a), eqs. (T1b), (T1b'): proves |psi|^2 <= M_inf^2 a.e., the harmonic eta-modulus ceiling for every lambda > 0, and the parameter-free corner-safe ceiling at lambda = sqrt 2 with exact constants pi/(2 sqrt 2), 1/(8 sqrt 2) and explicit upper bounds 1.111, 0.0884 without C^2 regularity, given TraceOp and weak M-harmonic potential."
+    lean: SuperconductorCurrentLaw.thm_master_b_full
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 1(b), eq. (T1b): harmonic eta-modulus ceiling for every lambda > 0, given ClassicalSobolevCalculus, TraceOp, |psi|^2 <= M_inf^2 (supplied by lem_maxp), and weak M-harmonic potential."
-    lean: SuperconductorCurrentLaw.thm_master_b
+  - source: "Lemma 2 + Theorem 1(c), eq. (T1c): proves |psi|^2 <= M_inf^2 a.e. and the short-bridge Aslamazov-Larkin torsion ceiling (upper bound) for A = 0, zero Robin measure, constant contact traces rho_j e^{i phi_j} (0 <= rho_j <= M_inf), alpha/beta <= M_inf^2, pure coefficient bound hF_coeff, weak harmonic potential, weak torsion function, TraceOp, and mixed-boundary Poincare positivity lambda_1^mix > 0."
+    lean: SuperconductorCurrentLaw.thm_master_c_full
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 1(b'), eq. (T1b'): parameter-free ceiling at lambda = sqrt 2 with exact constants pi/(2 sqrt 2), 1/(8 sqrt 2) and explicit upper bounds 1.111, 0.0884, given ClassicalSobolevCalculus, TraceOp, |psi|^2 <= M_inf^2 (supplied by lem_maxp), and weak M-harmonic potential."
-    lean: SuperconductorCurrentLaw.thm_master_b_paramfree
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 1(c), eq. (T1c): short-bridge Aslamazov-Larkin torsion ceiling (upper bound) for A = 0, zero Robin measure, constant contact traces rho_j e^{i phi_j} with 0 <= rho_j <= M_inf, bulk forcing bound |alpha - beta|psi|^2||psi| <= F_max a.e., weak harmonic potential, weak torsion function, ClassicalSobolevCalculus, TraceOp, and mixed-boundary Poincare positivity lambda_1^mix > 0 (Evans §5.8.1; Ziemer Cor. 4.5.2)."
-    lean: SuperconductorCurrentLaw.thm_master_c
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 2(a), eq. (T2a): for M = I, alpha = beta = 1 a.e., Vol = A L, unit e, and any predicate IsPer on a bounded connected open set, proves |I| <= (2/(3 sqrt 3)) A (1 - lambda_1^Bloch)_+^(3/2) and I = 0 when lambda_1^Bloch >= 1, using TraceOp only (no ClassicalSobolevCalculus); flux equality not stated."
+  - source: "Theorem 2(a), eq. (T2a): for M = I, alpha = beta = 1 a.e., Vol = A L, unit e, and concrete magnetic-Floquet periodicity IsFloquetPeriodic along L e, proves |I| <= (2/(3 sqrt 3)) A (1 - lambda_1^Bloch)_+^(3/2) and I = 0 when lambda_1^Bloch >= 1, given TraceOp; flux equality not stated."
     lean: SuperconductorCurrentLaw.thm_magnetic_a
     module: RegistryChallenge
     status: proved
-  - source: "Corollary 2.2, eq. (T2d) (mixed case): for M = I, bounded measurable A_ext, and measurable A_self with |A_self| <= c_self a.e., proves max(sqrt(lambda_1^mix(A_ext)) - c_self, 0) <= sqrt(lambda_1^mix(A_ext + A_self)), using TraceOp and assuming the test space contains a function with positive L^2 norm (no ClassicalSobolevCalculus; kappa does not appear in Lean)."
+  - source: "Corollary 2.2, eq. (T2d) (mixed case): for M = I, bounded measurable A_ext, and measurable A_self with |A_self| <= c_self a.e., proves max(sqrt(lambda_1^mix(A_ext)) - c_self, 0) <= sqrt(lambda_1^mix(A_ext + A_self)), given TraceOp and a nonzero L^2 test function vanishing on contacts (kappa does not appear in Lean)."
     lean: SuperconductorCurrentLaw.cor_selffield_mix
     module: RegistryChallenge
     status: proved
-  - source: "Corollary 2.2, eq. (T2d) (Bloch case): for M = I, bounded measurable A_ext, and measurable A_self with |A_self| <= c_self a.e., proves max(sqrt(lambda_1^Bloch(A_ext)) - c_self, 0) <= sqrt(lambda_1^Bloch(A_ext + A_self)), using TraceOp and assuming the test space contains a function with positive L^2 norm (no ClassicalSobolevCalculus; kappa does not appear in Lean)."
+  - source: "Corollary 2.2, eq. (T2d) (Bloch case): for M = I, bounded measurable A_ext, and measurable A_self with |A_self| <= c_self a.e., proves max(sqrt(lambda_1^Bloch(A_ext)) - c_self, 0) <= sqrt(lambda_1^Bloch(A_ext + A_self)), given TraceOp, concrete IsFloquetPeriodic, and a nonzero L^2 Floquet-periodic test function (kappa does not appear in Lean)."
     lean: SuperconductorCurrentLaw.cor_selffield_bloch
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 3(a): global harmonic-conductance ceilings (T1b) and the first line of (T1b') without C^2 regularity (decimal line in thm_master_b_paramfree), given ClassicalSobolevCalculus, TraceOp, |psi|^2 <= M_inf^2 (supplied by lem_maxp), and weak M-harmonic potential."
-    lean: SuperconductorCurrentLaw.thm_bends_a
+  - source: "Lemma 2 + Theorem 4(a), eq. (T4a-1): proves |psi|^2 <= M_inf^2 a.e. and the inhomogeneous shifted-eigenvalue ceiling for int grad w . J using mu_1^mix (contact case), given TraceOp only."
+    lean: SuperconductorCurrentLaw.thm_inhom_a_mu_full
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 4(a), eq. (T4a-1): inhomogeneous shifted-eigenvalue ceiling for int grad w . J using mu_1^mix (contact case), given ClassicalSobolevCalculus, TraceOp, and |psi|^2 <= M_inf^2 (supplied by lem_maxp)."
-    lean: SuperconductorCurrentLaw.thm_inhom_a_mu
-    module: RegistryChallenge
-    status: proved
-  - source: "Theorem 4(b)(i), eq. (T4b): in 3D for M = uniaxialMatrix gamma (gamma >= 1), alpha = beta = 1 a.e., Vol = A L, and any predicate IsPer, proves the uniaxial anisotropic ceiling along the single direction (cos theta, 0, sin theta) using TraceOp only (no ClassicalSobolevCalculus); other azimuths at angle theta, the sqrt(e . M e) form, and sharpness are not stated."
+  - source: "Theorem 4(b)(i), eq. (T4b): in 3D for M = uniaxialMatrix gamma (gamma >= 1), alpha = beta = 1 a.e., Vol = A L, proves the bound (T4b) for a channel with one Floquet condition IsFloquetPeriodic along tiltedDir theta = (cos theta, 0, sin theta), given TraceOp (transversely periodic cell, other azimuths, sqrt(e . M e) form, and sharpness not covered)."
     lean: SuperconductorCurrentLaw.thm_inhom_b_sheet
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 4(c)(1): weak screened normal-metal barrier comparison |psi(x)| <= h(x) a.e. for weak GL solutions on the barrier domain D_N directly with alpha <= -kappa_N^2 a.e., IsScreenedBarrier h (h in H^1 intersect L^inf), and |psi| <= h in trace on Gamma_0 union Gamma_1 of D_N, proved via anisotropic Kato inequality and DCT given ClassicalSobolevCalculus and TraceOp."
+  - source: "Theorem 4(b)(ii), eq. (T4b'): in 3D for M = uniaxialMatrix gamma (gamma >= 1), alpha = beta = 1 a.e., Vol = A L, concrete IsFloquetPeriodic, and opposite-face QuasiMeasurePreserving hFace, proves the insulated/Robin finite-width wire anisotropy ceiling along tiltedDir theta = (cos theta, 0, sin theta), proving both transverse-multiplier invariances internally, given TraceOp."
+    lean: SuperconductorCurrentLaw.thm_inhom_b_wire
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(c)(1): weak screened normal-metal barrier comparison |psi(x)| <= h(x) a.e. for weak GL solutions directly on the barrier domain D_N with alpha <= -kappa_N^2 a.e., IsScreenedBarrier h (h in H^1 intersect L^inf), and |psi| <= h in trace on contacts of D_N, proved via self-contained anisotropic Kato inequality and DCT given TraceOp."
     lean: SuperconductorCurrentLaw.thm_inhom_c_barrier
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 5(a), eq. (T5a): for Gamma_0 = Gamma_1 = empty, |psi|^2 <= M_inf^2 as a hypothesis, and any real vector field omega in L^2, proves the flux-shifted ceiling (T5a) for both signs s = +/-1 using TraceOp only (if |psi|^2 <= M_inf^2 is taken from lem_maxp, ClassicalSobolevCalculus is also needed; closedness and circulation 2 pi are not required)."
-    lean: SuperconductorCurrentLaw.thm_ring_a
+  - source: "Lemma 2 + Theorem 5(a), eq. (T5a): for Gamma_0 = Gamma_1 = empty, alpha/beta <= M_inf^2, and any real vector field omega in L^2, proves |psi|^2 <= M_inf^2 a.e. and the flux-shifted ceiling (T5a) for both signs s = +/-1, given TraceOp only (closedness and circulation 2 pi not required)."
+    lean: SuperconductorCurrentLaw.thm_ring_a_full
+    module: RegistryChallenge
+    status: proved
+  - source: "Parabolic maximum principle + Theorem 6(a), eq. (T6a): from genuine weak 3D (TDGL-1) and (TDGL-2) a.e. t, Bochner H^1(0,T;L^2) weak time derivatives for psi and A, psi(t) in H^1 intersect L^inf at every t with uniform L^inf bound, T-periodicity up to global phase, weak sigma-harmonic potential w with positive conductance, equipotential contacts, and observable time-integrability, proves |psi(t)|^2 <= M_inf^2 for every t in [0,T] and all four voltage and Joule-dissipation floors of (T6a) with I_tot computed from any admissible ramp w_any (ramp-invariance used in the proof), given TraceOp and IsHarmonicPotential."
+    lean: SuperconductorCurrentLaw.thm_tdgl_a_genuine
     module: RegistryChallenge
     status: proved

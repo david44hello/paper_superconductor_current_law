@@ -80,7 +80,6 @@ theorem integral_cos_sq_quarter {δ : ℝ} (hδ : 0 < δ) :
 given the collar-separated pair `(χ, w)` of Step 1 on a homogeneous isotropic cylinder of length `L`
 and cross-sectional area `A` (with slice integration `∫_Ω g(x₁) = A ∫_0^L g`), Theorem 1(a) gives (T2b). -/
 theorem thm_magnetic_b {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     (hM_one : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = 1)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
@@ -116,7 +115,7 @@ theorem thm_magnetic_b {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Tr
     bound := q * w.bound, bound_nonneg := mul_nonneg hq.le w.bound_nonneg,
     ae_le := by filter_upwards [w.ae_le] with x hx; rw [abs_mul, abs_of_nonneg hq.le]; exact mul_le_mul_of_nonneg_left hx hq.le
   }
-  have h1a := thm_master_a hSob hψ zero_le_one hψ_le χ θ w hχ_van hq hχw_rel
+  have h1a := thm_master_a hψ zero_le_one hψ_le χ θ w hχ_van hq hχw_rel
   have heq : ∫ x in D.Ω,
       phiM 1
         (χ.val x ^ 2 * (C.α x - lambdaMix D C.M C.A tr + matNormSqR (C.M x) (θ.grad x)) +
@@ -263,7 +262,6 @@ homogeneous isotropic cylinder (`M = 1, α = β = 1, |ψ|² ≤ 1`), given `λ�
 `L ≥ 2π / √(1 - λ₁^mix)`, and the collar test pair `(χ, w)` satisfying `hSlice` at the optimal
 `δ = π / (2 √(1 - λ₁^mix))` and `q = (L - 2 δ) √((1 - λ₁^mix) / 3)`. -/
 theorem thm_magnetic_b_closed_current {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     (hM_one : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = 1)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
@@ -312,7 +310,7 @@ theorem thm_magnetic_b_closed_current {d : ℕ} {D : GLDomain d} {C : GLCoeffs d
     have h2 : 2 * Real.pi / Real.sqrt a = 2 * (Real.pi / Real.sqrt a) := by ring
     linarith
   have hq_pos : 0 < q := mul_pos (sub_pos.mpr hδ_half) (Real.sqrt_pos.mpr (by positivity))
-  have h2b := thm_magnetic_b hSob hψ hM_one hα_one hβ_one hψ_le hA hL_pos hδ_pos hδ_half hq_pos χ w hχ_van hχw_rel hSlice
+  have h2b := thm_magnetic_b hψ hM_one hα_one hβ_one hψ_le hA hL_pos hδ_pos hδ_half hq_pos χ w hχ_van hχw_rel hSlice
   have h2b' := thm_magnetic_b_closed hA hlam hL_ge
   exact le_trans h2b h2b'
 
@@ -322,26 +320,27 @@ theorem thm_magnetic_b_closed_current {d : ℕ} {D : GLDomain d} {C : GLCoeffs d
 homogeneous isotropic gauge-periodic wire containing the constant function `1` in `IsPer`,
 we prove `λ₁^Bloch = 0` and deduce `|I| ≤ (2 / (3√3)) A` for every `L > 0`! -/
 theorem thm_master_d_periodic {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω}
-    {tr : TraceOp D} {IsPer : WeakH1C D.Ω → Prop} {ψ : WeakH1LinfC D.Ω}
-    (hψ : IsWeakPeriodicGLSolution D C tr IsPer ψ)
+    {tr : TraceOp D} {S₀ : Set (Ed d)} {L : ℝ} {e : Fin d → ℝ} {χ₀ : Ed d → ℝ}
+    {ψ : WeakH1LinfC D.Ω}
+    (hψ : IsWeakPeriodicGLSolution D C tr S₀ L e χ₀ ψ)
     (hM_one : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = 1)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
     (hβ_one : ∀ᵐ x ∂volume.restrict D.Ω, C.β x = 1)
     (hA0 : ∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, C.A x i = 0)
     (hΓR : D.surf.restrict D.Γ_R = 0)
-    (hPer_one : ∃ u : WeakH1C D.Ω, IsPer u ∧ (∀ x, u.val x = 1) ∧ (∀ x i, u.grad x i = 0))
-    {A L : ℝ} (hA : 0 < A) (hL : 0 < L)
+    (hPer_one : ∃ u : WeakH1C D.Ω, IsFloquetPeriodic tr S₀ L e χ₀ u ∧ (∀ x, u.val x = 1) ∧ (∀ x i, u.grad x i = 0))
+    {A : ℝ} (hA : 0 < A) (hL : 0 < L)
     (hVol : (volume D.Ω).toReal = A * L)
-    {e : Fin d → ℝ} (he_unit : ∑ i : Fin d, e i ^ 2 = 1) :
+    (he_unit : ∑ i : Fin d, e i ^ 2 = 1) :
     |periodicCurrent D.Ω L e C.M C.A ψ.toWeakH1C| ≤ (2 / (3 * Real.sqrt 3)) * A := by
-  have hlam0 : lambdaBloch D C.M C.A tr IsPer e = 0 := by
+  have hlam0 : lambdaBloch D C.M C.A tr S₀ L e χ₀ = 0 := by
     apply le_antisymm
     · obtain ⟨u, hu_per, hu_val, hu_grad⟩ := hPer_one
       have hu_norm : ∫ x in D.Ω, ‖u.val x‖ ^ 2 = A * L := by
         have h1 : (fun x => ‖u.val x‖ ^ 2) = fun _ => (1 : ℝ) := funext fun x => by rw [hu_val x]; simp
         rw [h1, setIntegral_const, smul_eq_mul, Measure.real, hVol, mul_one]
       have hpos : 0 < ∫ x in D.Ω, ‖u.val x‖ ^ 2 := by rw [hu_norm]; positivity
-      have hRR := lambdaBloch_mul_le (C := C) (tr := tr) (IsPer := IsPer) (e := e) 0 u hu_per
+      have hRR := lambdaBloch_mul_le (C := C) (tr := tr) (S₀ := S₀) (L := L) (e := e) (χ₀ := χ₀) 0 u hu_per
       have hD0 : ∫ x in D.Ω, matNormSqC (C.M x) (covGradShift C.A (fun _ i => 0 * e i) u.val u.grad x) = 0 := by
         have hA_all : ∀ᵐ x ∂volume.restrict D.Ω, ∀ i, C.A x i = 0 := ae_all_iff.mpr hA0
         have hae : (fun x => matNormSqC (C.M x) (covGradShift C.A (fun _ i => 0 * e i) u.val u.grad x))
@@ -359,7 +358,7 @@ theorem thm_master_d_periodic {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω}
       have hu_norm : ∫ x in D.Ω, ‖u.val x‖ ^ 2 = A * L := by
         have h1 : (fun x => ‖u.val x‖ ^ 2) = fun _ => (1 : ℝ) := funext fun x => by rw [hu_val x]; simp
         rw [h1, setIntegral_const, smul_eq_mul, Measure.real, hVol, mul_one]
-      have hS_ne : ({ r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsPer φ ∧
+      have hS_ne : ({ r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsFloquetPeriodic tr S₀ L e χ₀ φ ∧
           0 < ∫ x in D.Ω, ‖φ.val x‖ ^ 2 ∧
           r = ((∫ x in D.Ω, matNormSqC (C.M x) (covGradShift C.A (fun _ i => k * e i) φ.val φ.grad x)) +
                (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) /
@@ -408,7 +407,6 @@ solution `ψ` with `‖ψ‖² ≤ M_inf_sq` a.e. (`0 ≤ M_inf_sq`), and a weak
 proves `(T1b)` (for every `lam > 0`) and the first (exact-constant) line of `(T1b')` without `C²`
 regularity or `∇ψ_harm ∈ L^∞` (the decimal line of `(T1b')` is proved in `thm_master_b_paramfree`). -/
 theorem thm_bends_a {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     {ψh : WeakH1LinfR D.Ω} (hψh : IsHarmonicPotential D C.M tr ψh)
     {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
@@ -424,8 +422,8 @@ theorem thm_bends_a {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Trace
       (Real.pi / (2 * Real.sqrt 2)) * M_inf_sq * conductance D.Ω C.M ψh.toWeakH1R +
       (1 / (8 * Real.sqrt 2)) *
         ∫ x in D.Ω, Real.sin (Real.pi * ψh.val x) * ((max (C.α x) 0) ^ 2 / C.β x) :=
-  ⟨fun _ hlam => thm_master_b hSob hψ hψh hM0 hψ_le hlam,
-   (thm_master_b_paramfree hSob hψ hψh hM0 hψ_le).1⟩
+  ⟨fun _ hlam => thm_master_b hψ hψh hM0 hψ_le hlam,
+   (thm_master_b_paramfree hψ hψh hM0 hψ_le).1⟩
 
 /-- Restrict a `WeakH1LinfC` from `Ω` to an open subset `U ⊆ Ω`. -/
 def WeakH1LinfC.restrict {d : ℕ} {U Ω : Set (Ed d)} (hΩ_meas : MeasurableSet Ω) (hU : U ⊆ Ω)
@@ -445,7 +443,6 @@ inherits `‖ψ|_U‖² ≤ M_inf_sq`, and preserves the exact transport current
 on `U` additionally requires `ClassicalSobolevCalculus` on `U`). -/
 theorem thm_bends_b {d : ℕ} {D D_U : GLDomain d} {C : GLCoeffs d D.Ω}
     {tr : TraceOp D} {tr_U : TraceOp D_U}
-    (hSob : ClassicalSobolevCalculus D tr)
     (hSep : SeparatingSubdomain D tr D_U tr_U)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     (htr_ψ_agree : ∀ ψ_U : WeakH1C D_U.Ω, (∀ x, ψ_U.val x = ψ.val x) →
@@ -462,6 +459,7 @@ theorem thm_bends_b {d : ℕ} {D D_U : GLDomain d} {C : GLCoeffs d D.Ω}
       transportCurrent D_U.Ω C_U.M C_U.A ψ_U.toWeakH1C w_U.toWeakH1R =
         transportCurrent D.Ω C.M C.A ψ.toWeakH1C w.toWeakH1R := by
   intro C_U
+  have hSob := provedSobolevCalculus D tr
   let ψ_U := ψ.restrict D.isOpen_Ω.measurableSet hSep.subset_Ω
   have htr_agree : ∀ᵐ x ∂D.surf.restrict D_U.Γ_R, tr_U.traceC ψ_U.toWeakH1C x = tr.traceC ψ.toWeakH1C x :=
     htr_ψ_agree ψ_U.toWeakH1C (fun _ => rfl)

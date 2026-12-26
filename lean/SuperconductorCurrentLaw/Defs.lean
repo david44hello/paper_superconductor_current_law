@@ -2,6 +2,7 @@
 -- Author: Dave Goel
 module
 
+public import SuperconductorCurrentLaw.WeakTime
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
@@ -26,10 +27,10 @@ This file collects all shared definitions used by the compared main statements
 Ginzburg–Landau Superconductors*.
 
 All Sobolev spaces are defined genuinely via distributional weak gradients against
-`C_c^∞(Ω)` test functions. The classical Sobolev calculus rules cited in the paper
-(Evans 2010 §§5.2, 5.5; Kinderlehrer–Stampacchia 2000 Ch. II Lemma A.4;
-Gilbarg–Trudinger 2001 Lemmas 7.5–7.6) are isolated in `TraceOp` and
-`ClassicalSobolevCalculus` and passed explicitly as typed hypotheses where used.
+`C_c^∞(Ω)` test functions. The bulk Sobolev calculus rules (`mulCC`, `compC1`,
+Stampacchia `posPart`, and `grad_zero_on_zero`) are proved directly in `SobolevBridge.lean`
+from `HasWeakGradR` via `TauCeti.W1p`. Only the cited Lipschitz boundary trace operator
+(Evans 2010 §5.5 Theorem 1) is passed explicitly via `TraceOp`.
 -/
 
 @[expose] public section
@@ -225,6 +226,25 @@ structure TraceOp {d : ℕ} (D : GLDomain d) where
   traceC_re : ∀ (u : WeakH1C D.Ω) (ur : WeakH1R D.Ω),
     (∀ᵐ x ∂volume.restrict D.Ω, ur.val x = (u.val x).re) →
     ∀ᵐ x ∂D.surf, traceR ur x = (traceC u x).re
+  /-- Multiplicative trace compatibility on `H¹(Ω; ℂ) ∩ L^∞(Ω; ℂ)` (Evans §§5.3, 5.5). -/
+  traceC_mul : ∀ (u v w : WeakH1LinfC D.Ω),
+    (∀ᵐ x ∂volume.restrict D.Ω, w.val x = u.val x * v.val x) →
+    ∀ᵐ x ∂D.surf, traceC w.toWeakH1C x = traceC u.toWeakH1C x * traceC v.toWeakH1C x
+  /-- Smooth-multiplier trace compatibility on `H¹(Ω; ℂ)` (Evans §§5.3, 5.5). -/
+  traceC_mul_contDiff : ∀ (f : Ed d → ℂ), ContDiff ℝ (⊤ : ℕ∞) f →
+    ∀ (u w : WeakH1C D.Ω),
+      (∀ᵐ x ∂volume.restrict D.Ω, w.val x = f x * u.val x) →
+      ∀ᵐ x ∂D.surf, traceC w x = f x * traceC u x
+  /-- `C¹`-composition trace compatibility on `H¹(Ω; ℝ) ∩ L^∞(Ω)` (Evans §§5.3, 5.5). -/
+  traceR_compC1 : ∀ (u w : WeakH1LinfR D.Ω) (f f' : ℝ → ℝ),
+    (∀ t ∈ Icc (-u.bound) u.bound, HasDerivAt f (f' t) t) →
+    ContinuousOn f' (Icc (-u.bound) u.bound) →
+    (∀ᵐ x ∂volume.restrict D.Ω, w.val x = f (u.val x)) →
+    ∀ᵐ x ∂D.surf, traceR w.toWeakH1R x = f (traceR u.toWeakH1R x)
+  /-- Positive-part trace compatibility on `H¹(Ω; ℝ)` (Evans §§5.3, 5.5). -/
+  traceR_posPart : ∀ (u w : WeakH1R D.Ω),
+    (∀ᵐ x ∂volume.restrict D.Ω, w.val x = max (u.val x) 0) →
+    ∀ᵐ x ∂D.surf, traceR w x = max (traceR u x) 0
 
 /-- Predicate that `u ∈ H¹(Ω; ℂ)` vanishes in trace on `S ⊆ ∂Ω`. -/
 def VanishesOnC {d : ℕ} {D : GLDomain d} (tr : TraceOp D) (S : Set (Ed d)) (u : WeakH1C D.Ω) : Prop :=
@@ -237,36 +257,6 @@ def VanishesOnR {d : ℕ} {D : GLDomain d} (tr : TraceOp D) (S : Set (Ed d)) (u 
 /-- Predicate that `u ∈ H¹(Ω; ℝ)` has constant trace `c` on `S ⊆ ∂Ω`. -/
 def HasConstTraceR {d : ℕ} {D : GLDomain d} (tr : TraceOp D) (S : Set (Ed d)) (u : WeakH1R D.Ω) (c : ℝ) : Prop :=
   ∀ᵐ x ∂D.surf.restrict S, tr.traceR u x = c
-
-/-- Classical Sobolev product rule, `C¹` chain rule, and Stampacchia truncation lemma
-(External input O.2: Evans 2010 §§5.2, 5.5; Kinderlehrer–Stampacchia 2000 Ch. II Lemma A.4;
-Gilbarg–Trudinger 2001 Lemmas 7.5–7.6). -/
-structure ClassicalSobolevCalculus {d : ℕ} (D : GLDomain d) (tr : TraceOp D) where
-  /-- Product rule in `H¹(Ω; ℂ) ∩ L^∞(Ω; ℂ)` (Evans §5.2.3; Gilbarg–Trudinger §7.4). -/
-  mulCC : ∀ (u v : WeakH1LinfC D.Ω),
-    ∃ w : WeakH1LinfC D.Ω,
-      (∀ x, w.val x = u.val x * v.val x) ∧
-      (∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, w.grad x i = u.grad x i * v.val x + u.val x * v.grad x i) ∧
-      (∀ᵐ x ∂D.surf, tr.traceC w.toWeakH1C x = tr.traceC u.toWeakH1C x * tr.traceC v.toWeakH1C x)
-  /-- `C¹` composition chain rule in `H¹(Ω; ℝ) ∩ L^∞(Ω)` (Gilbarg–Trudinger Lemma 7.5). -/
-  compC1 : ∀ (u : WeakH1LinfR D.Ω) (f f' : ℝ → ℝ),
-    (∀ t ∈ Icc (-u.bound) u.bound, HasDerivAt f (f' t) t) →
-    ContinuousOn f' (Icc (-u.bound) u.bound) →
-    ∃ w : WeakH1LinfR D.Ω,
-      (∀ x, w.val x = f (u.val x)) ∧
-      (∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, w.grad x i = f' (u.val x) * u.grad x i) ∧
-      (∀ᵐ x ∂D.surf, tr.traceR w.toWeakH1R x = f (tr.traceR u.toWeakH1R x))
-  /-- Stampacchia positive-part truncation `(u)_+ = max(u, 0)` in `H¹(Ω; ℝ)` (O.2:
-  Kinderlehrer–Stampacchia Ch. II Lemma A.4; Gilbarg–Trudinger Lemma 7.6). -/
-  posPart : ∀ (u : WeakH1R D.Ω),
-    ∃ w : WeakH1R D.Ω,
-      (∀ x, w.val x = max (u.val x) 0) ∧
-      (∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, w.grad x i = if 0 < u.val x then u.grad x i else 0) ∧
-      (∀ᵐ x ∂D.surf, tr.traceR w x = max (tr.traceR u x) 0)
-  /-- Stampacchia zero-gradient-on-level-set property `∇u = 0` a.e. on `{u = 0}` (O.2:
-  Gilbarg–Trudinger Lemma 7.7). -/
-  grad_zero_on_zero : ∀ (u : WeakH1R D.Ω) (i : Fin d),
-    ∀ᵐ x ∂volume.restrict D.Ω, u.val x = 0 → u.grad x i = 0
 
 /-! ## 6. Weak Steady GL Equation, Transport Current, Harmonic Potential, and Eigenvalues -/
 
@@ -331,22 +321,33 @@ noncomputable def muMix {d : ℕ} (D : GLDomain d) (M : Ed d → Matrix (Fin d) 
 
 /-! ## 7. Gauge-Periodic Cylinders (Theorems 2 & 4(b)), Rings (Theorem 5), and TDGL (Theorem 6) -/
 
-/-- Weak gauge-periodic GL space `H¹_{per,χ₀}(Ω)` on a cylindrical conductor `Ω = (0,L) × Σ`
-(Theorem 2(a) & Theorem 4(b)), given as a predicate `IsPer : WeakH1C Ω → Prop` representing
-the matching Floquet/gauge-periodic boundary condition `φ(L, ·) = e^{i χ₀} φ(0, ·)`. -/
+/-- Concrete magnetic-Floquet gauge-periodic boundary condition
+`φ(x + L e) = e^{i χ₀(x)} φ(x)` a.e. on the entrance face `Σ₀` (`H¹_{per,χ₀}(Ω)`),
+matching Theorems 2(a) and 4(b) of the paper. -/
+def IsFloquetPeriodic {d : ℕ} {D : GLDomain d} (tr : TraceOp D)
+    (S₀ : Set (Ed d)) (L : ℝ) (e : Fin d → ℝ) (χ₀ : Ed d → ℝ) (φ : WeakH1C D.Ω) : Prop :=
+  ∀ᵐ x ∂D.surf.restrict S₀,
+    tr.traceC φ (x + WithLp.toLp 2 (fun i => L * e i)) =
+      Complex.exp (Complex.I * (χ₀ x : ℂ)) * tr.traceC φ x
+
+/-- Weak gauge-periodic GL solution in `H¹_{per,χ₀}(Ω)` on a cylindrical conductor
+of length `L` along `e` with entrance face `S₀` and transition phase `χ₀`
+(Theorems 2(a) and 4(b)). -/
 def IsWeakPeriodicGLSolution {d : ℕ} (D : GLDomain d) (C : GLCoeffs d D.Ω)
-    (tr : TraceOp D) (IsPer : WeakH1C D.Ω → Prop) (ψ : WeakH1LinfC D.Ω) : Prop :=
-  IsPer ψ.toWeakH1C ∧
-  ∀ φ : WeakH1C D.Ω, IsPer φ →
+    (tr : TraceOp D) (S₀ : Set (Ed d)) (L : ℝ) (e : Fin d → ℝ) (χ₀ : Ed d → ℝ)
+    (ψ : WeakH1LinfC D.Ω) : Prop :=
+  IsFloquetPeriodic tr S₀ L e χ₀ ψ.toWeakH1C ∧
+  ∀ φ : WeakH1C D.Ω, IsFloquetPeriodic tr S₀ L e χ₀ φ →
     (∫ x in D.Ω, matInnerC (C.M x) (covGrad C.A φ.val φ.grad x) (covGrad C.A ψ.val ψ.grad x)) +
     (∫ x in D.Γ_R, ((1 / D.b x : ℝ) : ℂ) * star (tr.traceC φ x) * tr.traceC ψ.toWeakH1C x ∂D.surf) =
     ∫ x in D.Ω, star (φ.val x) * ((C.α x - C.β x * ‖ψ.val x‖ ^ 2 : ℝ) : ℂ) * ψ.val x
 
-/-- Floquet-minimized magnetic ground eigenvalue `λ₁^Bloch(Ω; A, M)` along direction `e`
-(Theorem 2(a), Theorem 4(b)). -/
+/-- Floquet-minimized magnetic ground eigenvalue `λ₁^Bloch(Ω; A, M)` over `H¹_{per,χ₀}(Ω)`
+along direction `e` (Theorem 2(a), Theorem 4(b)). -/
 noncomputable def lambdaBloch {d : ℕ} (D : GLDomain d) (M : Ed d → Matrix (Fin d) (Fin d) ℝ)
-    (A : Ed d → Fin d → ℝ) (tr : TraceOp D) (IsPer : WeakH1C D.Ω → Prop) (e : Fin d → ℝ) : ℝ :=
-  sInf { r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsPer φ ∧
+    (A : Ed d → Fin d → ℝ) (tr : TraceOp D) (S₀ : Set (Ed d)) (L : ℝ) (e : Fin d → ℝ)
+    (χ₀ : Ed d → ℝ) : ℝ :=
+  sInf { r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsFloquetPeriodic tr S₀ L e χ₀ φ ∧
     0 < ∫ x in D.Ω, ‖φ.val x‖ ^ 2 ∧
     r = ((∫ x in D.Ω, matNormSqC (M x) (covGradShift A (fun _ i => k * e i) φ.val φ.grad x)) +
          (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) /
@@ -469,5 +470,118 @@ def IsScreenedBarrier {d : ℕ} (D_N : GLDomain d) (M : Ed d → Matrix (Fin d) 
     (∫ x in D_N.Ω, matInnerR (M x) (ζ.grad x) (h.grad x)) +
     κ_N ^ 2 * (∫ x in D_N.Ω, ζ.val x * h.val x) +
     (∫ x in D_N.Γ_R, (1 / D_N.b x) * tr.traceR ζ x * tr.traceR h.toWeakH1R x ∂D_N.surf) = 0
+
+/-! ## 9. Genuine Weak 3D Time-Dependent Ginzburg–Landau (TDGL) System (Theorem 6) -/
+
+/-- Contact boundary condition on `Γ₀ ∪ Γ₁` for Theorem 6(a) (NSN normal-metal Dirichlet
+`ψ|_{Γ₀∪Γ₁} = 0` or de Gennes Robin `n·M Dψ + b_c⁻¹ ψ = 0` with `b_c ≥ b_{c,-} > 0`). -/
+inductive NSNContactBC {d : ℕ} (D : GLDomain d) where
+  | dirichlet
+  | robin (b_c : Ed d → ℝ) (b_c_min : ℝ) (b_c_min_pos : 0 < b_c_min)
+      (b_c_meas : AEStronglyMeasurable b_c (D.surf.restrict (D.Γ₀ ∪ D.Γ₁)))
+      (b_c_ae_ge : ∀ᵐ x ∂D.surf.restrict (D.Γ₀ ∪ D.Γ₁), b_c_min ≤ b_c x)
+
+/-- Admissible test-space membership for NSN contact boundary conditions:
+`V₀` for homogeneous Dirichlet contacts, full `H¹(Ω; ℂ)` for Robin contacts. -/
+def nsnAdmissible {d : ℕ} {D : GLDomain d} (tr : TraceOp D) :
+    NSNContactBC D → WeakH1C D.Ω → Prop
+  | .dirichlet, φ => VanishesOnC tr (D.Γ₀ ∪ D.Γ₁) φ
+  | .robin _ _ _ _ _, _ => True
+
+/-- Complex contact Robin sesquilinear form `∫_{Γ₀∪Γ₁} b_c⁻¹ φ* ψ dS` (`0` for Dirichlet). -/
+noncomputable def nsnContactForm {d : ℕ} (D : GLDomain d) (tr : TraceOp D) :
+    NSNContactBC D → WeakH1C D.Ω → WeakH1C D.Ω → ℂ
+  | .dirichlet, _, _ => 0
+  | .robin b_c _ _ _ _, φ, ψ =>
+      ∫ x in D.Γ₀ ∪ D.Γ₁, ((1 / b_c x : ℝ) : ℂ) * star (tr.traceC φ x) * tr.traceC ψ x ∂D.surf
+
+/-- Real contact Robin quadratic form `∫_{Γ₀∪Γ₁} b_c⁻¹ |φ|² dS` (`0` for Dirichlet). -/
+noncomputable def nsnContactEnergy {d : ℕ} (D : GLDomain d) (tr : TraceOp D) :
+    NSNContactBC D → WeakH1C D.Ω → ℝ
+  | .dirichlet, _ => 0
+  | .robin b_c _ _ _ _, φ =>
+      ∫ x in D.Γ₀ ∪ D.Γ₁, (1 / b_c x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf
+
+/-- Lowest NSN Dirichlet/Robin magnetic Schrödinger eigenvalue `λ₁^NSN(Ω; A, M, b, b_c)` (Theorem 6(a)). -/
+noncomputable def lambdaNSN {d : ℕ} (D : GLDomain d) (M : Ed d → Matrix (Fin d) (Fin d) ℝ)
+    (A : Ed d → Fin d → ℝ) (tr : TraceOp D) (bc : NSNContactBC D) : ℝ :=
+  sInf { r : ℝ | ∃ φ : WeakH1C D.Ω, nsnAdmissible tr bc φ ∧
+    0 < ∫ x in D.Ω, ‖φ.val x‖ ^ 2 ∧
+    r = ((∫ x in D.Ω, matNormSqC (M x) (covGrad A φ.val φ.grad x)) +
+         (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf) +
+         nsnContactEnergy D tr bc φ) /
+        (∫ x in D.Ω, ‖φ.val x‖ ^ 2) }
+
+/-- Time-infimum NSN eigenvalue `λ₁^NSN := inf_{t ∈ [0, T]} λ₁^NSN(Ω; A(t), M, b, b_c)`. -/
+noncomputable def lambdaNSNInf {d : ℕ} (T : ℝ) (D : GLDomain d) (M : Ed d → Matrix (Fin d) (Fin d) ℝ)
+    (A : ℝ → Ed d → Fin d → ℝ) (tr : TraceOp D) (bc : NSNContactBC D) : ℝ :=
+  sInf { r : ℝ | ∃ t ∈ Icc (0 : ℝ) T, r = lambdaNSN D M (A t) tr bc }
+
+/-- Infimal NSN supercurrent ceiling `I_bound^NSN` (Theorem 6(a)). -/
+noncomputable def tdglNSNBound {d : ℕ} (D : GLDomain d) (C : GLCoeffs d D.Ω)
+    (M_inf_sq lam_nsn : ℝ) (w : WeakH1LinfR D.Ω) : ℝ :=
+  sInf { r : ℝ | ∃ q : ℝ, 0 < q ∧
+    r = (1 / (2 * q)) * ∫ x in D.Ω,
+      phiM M_inf_sq (C.α x - lam_nsn + q ^ 2 * matNormSqR (C.M x) (w.grad x)) (C.β x) }
+
+/-- Normal-current density `J_n = σ E` for symmetric elliptic conductivity tensor `σ`. -/
+def normalCurrent {d : ℕ} (σ : Ed d → Matrix (Fin d) (Fin d) ℝ)
+    (E : Ed d → Fin d → ℝ) (x : Ed d) (i : Fin d) : ℝ :=
+  ∑ j : Fin d, σ x i j * E x j
+
+/-- Total current `I_w(t) = ∫_Ω ∇w · (J_s + J_n) dV` (TDGL-2). -/
+noncomputable def tdglTotalCurrent {d : ℕ} (Ω : Set (Ed d))
+    (M σ : Ed d → Matrix (Fin d) (Fin d) ℝ) (A E : Ed d → Fin d → ℝ)
+    (ψ : WeakH1C Ω) (w : WeakH1R Ω) : ℝ :=
+  ∫ x in Ω, vecDotR (w.grad x) (fun i => supercurrent M A ψ.val ψ.grad x i + normalCurrent σ E x i)
+
+/-- Ginzburg–Landau free energy `F_GL[ψ] = ∫_Ω (|Dψ|_M² - α|ψ|² + (β/2)|ψ|⁴) dV + ∫_{Γ_R} b⁻¹ |ψ|² dS`. -/
+noncomputable def glFreeEnergy {d : ℕ} (D : GLDomain d) (C : GLCoeffs d D.Ω)
+    (tr : TraceOp D) (ψ : WeakH1LinfC D.Ω) : ℝ :=
+  (∫ x in D.Ω, (matNormSqC (C.M x) (covGrad C.A ψ.val ψ.grad x) -
+    C.α x * ‖ψ.val x‖ ^ 2 + (C.β x / 2) * (‖ψ.val x‖ ^ 2) ^ 2)) +
+  (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ∂D.surf)
+
+/-- Weak form of the 3D gauge-invariant TDGL equation (TDGL-1) at time `t` with contact BC `bc`:
+`γ ∫ φ* (∂_t ψ + i Φ_el ψ) + ∫ (Dφ)* · M Dψ + ∫_{Γ_R} b⁻¹ φ* ψ + contactForm = ∫ φ* (α - β |ψ|²) ψ`. -/
+def SatisfiesWeakTDGL1At {d : ℕ} (D : GLDomain d) (C : GLCoeffs d D.Ω)
+    (tr : TraceOp D) (bc : NSNContactBC D) (γ : ℝ)
+    (A : Ed d → Fin d → ℝ) (ψ : WeakH1LinfC D.Ω) (dtψ : Ed d → ℂ) (Φ_el : WeakH1R D.Ω) : Prop :=
+  ∀ φ : WeakH1C D.Ω, nsnAdmissible tr bc φ →
+    (γ : ℂ) * (∫ x in D.Ω, star (φ.val x) * (dtψ x + Complex.I * (Φ_el.val x : ℂ) * ψ.val x)) +
+    (∫ x in D.Ω, matInnerC (C.M x) (covGrad A φ.val φ.grad x) (covGrad A ψ.val ψ.grad x)) +
+    (∫ x in D.Γ_R, ((1 / D.b x : ℝ) : ℂ) * star (tr.traceC φ x) * tr.traceC ψ.toWeakH1C x ∂D.surf) +
+    nsnContactForm D tr bc φ ψ.toWeakH1C =
+    ∫ x in D.Ω, star (φ.val x) * ((C.α x - C.β x * ‖ψ.val x‖ ^ 2 : ℝ) : ℂ) * ψ.val x
+
+/-- Weak charge conservation (TDGL-2) at time `t`: `∫_Ω ∇ζ · (J_s + σ E) dV = 0` for every
+`ζ ∈ H¹(Ω; ℝ)` vanishing in trace on `Γ₀ ∪ Γ₁`. -/
+def SatisfiesWeakChargeConsAt {d : ℕ} (D : GLDomain d)
+    (M σ : Ed d → Matrix (Fin d) (Fin d) ℝ) (tr : TraceOp D)
+    (A E : Ed d → Fin d → ℝ) (ψ : WeakH1C D.Ω) : Prop :=
+  ∀ ζ : WeakH1R D.Ω, VanishesOnR tr (D.Γ₀ ∪ D.Γ₁) ζ →
+    ∫ x in D.Ω, vecDotR (ζ.grad x) (fun i => supercurrent M A ψ.val ψ.grad x i + normalCurrent σ E x i) = 0
+
+/-! ## 10. Real-Hilbert Embeddings and 1D Thin-Ring Spectrum -/
+
+/-- Real-Hilbert embedding `ℂ ≃ ℝ²` preserving Euclidean norm and `Re(z* w)`. -/
+def toR2 (z : ℂ) : EuclideanSpace ℝ (Fin 2) :=
+  WithLp.toLp 2 ![z.re, z.im]
+
+/-- Real-Hilbert embedding `(Fin d → ℂ) ≃ ℝ^{d × 2}` preserving Euclidean norm and `∑ i Re(u_i* v_i)`. -/
+def toRVec {d : ℕ} (v : Fin d → ℂ) : EuclideanSpace ℝ (Fin d × Fin 2) :=
+  WithLp.toLp 2 fun p => if p.2 = 0 then (v p.1).re else (v p.1).im
+
+/-- 1D thin-ring Rayleigh quotient on the circle `[0, 2 π R]` with magnetic flux shift `α = f + q`. -/
+noncomputable def thinRingRayleigh (R α : ℝ) (u du : ℝ → ℂ) : ℝ :=
+  (∫ x in (0 : ℝ)..(2 * Real.pi * R), ‖du x - Complex.I * ((α / R : ℝ) : ℂ) * u x‖ ^ 2) /
+  (∫ x in (0 : ℝ)..(2 * Real.pi * R), ‖u x‖ ^ 2)
+
+/-- Exact 1D thin-ring shifted magnetic Schrödinger eigenvalue `λ₁^ring(R; α)` minimized over
+nonzero `2 π R`-periodic `C¹` functions on `ℝ`. -/
+noncomputable def thinRingLambda (R α : ℝ) : ℝ :=
+  sInf { r : ℝ | ∃ u : ℝ → ℂ, ContDiff ℝ 1 u ∧ Function.Periodic u (2 * Real.pi * R) ∧
+    0 < (∫ x in (0 : ℝ)..(2 * Real.pi * R), ‖u x‖ ^ 2) ∧
+    r = thinRingRayleigh R α u (deriv u) }
 
 end SuperconductorCurrentLaw

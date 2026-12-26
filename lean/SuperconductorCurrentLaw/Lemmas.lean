@@ -233,12 +233,13 @@ theorem lem_cons_invariance {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr
 /-- **Lemma 2 (`lem:maxp`)**: Every weak steady GL solution `ψ ∈ H¹(Ω; ℂ) ∩ L^∞(Ω; ℂ)` satisfies
 `|ψ(x)|² ≤ M_∞²` a.e. in `Ω`, where `M_∞² ≥ max(0, ess sup_Ω α/β, ess sup_{Γ₀∪Γ₁} |ψ|²)`. -/
 theorem lem_maxp {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr) {ψ : WeakH1LinfC D.Ω}
+    {ψ : WeakH1LinfC D.Ω}
     (hψ : IsWeakGLSolution D C tr ψ)
     {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
     (hM_bulk : ∀ᵐ x ∂volume.restrict D.Ω, C.α x / C.β x ≤ M_inf_sq)
     (hM_bdry : ∀ᵐ x ∂D.surf.restrict (D.Γ₀ ∪ D.Γ₁), ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ≤ M_inf_sq) :
     ∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf_sq := by
+  have hSob := provedSobolevCalculus D tr
   obtain ⟨ns, hns_val, hns_grad, hns_tr⟩ := normSq_exists hSob ψ
   let cM : WeakH1LinfR D.Ω := WeakH1LinfR.const D.vol_ne_top M_inf_sq
   let diff : WeakH1LinfR D.Ω := ns.sub cM

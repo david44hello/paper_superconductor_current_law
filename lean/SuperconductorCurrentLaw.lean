@@ -6,7 +6,9 @@ public import SuperconductorCurrentLaw.Defs
 public import SuperconductorCurrentLaw.PhiM
 public import SuperconductorCurrentLaw.WeakGrad
 public import SuperconductorCurrentLaw.SobolevHelpers
+public import SuperconductorCurrentLaw.SobolevBridge
 public import SuperconductorCurrentLaw.CalcDerived
+public import SuperconductorCurrentLaw.WeakTime
 public import SuperconductorCurrentLaw.Lemmas
 public import SuperconductorCurrentLaw.LemmaB
 public import SuperconductorCurrentLaw.Theorem1
@@ -16,6 +18,10 @@ public import SuperconductorCurrentLaw.Theorem2b_3
 public import SuperconductorCurrentLaw.Theorem4
 public import SuperconductorCurrentLaw.Theorem4c_Barrier
 public import SuperconductorCurrentLaw.Theorem5
+public import SuperconductorCurrentLaw.Theorem5b_CircleSpec
 public import SuperconductorCurrentLaw.Theorem6
 public import SuperconductorCurrentLaw.Theorem6_Steps13
+public import SuperconductorCurrentLaw.Theorem6_Hilbert
+public import SuperconductorCurrentLaw.Theorem6_TDGL_PartA
+public import SuperconductorCurrentLaw.Theorem6_TDGL_PartB
 public import SuperconductorCurrentLaw.Witness

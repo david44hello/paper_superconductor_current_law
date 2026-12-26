@@ -1,1 +1,22 @@
 Copyright (C) Dave Goel 2026--now.
+
+This product includes files adapted from two public Lean 4 libraries licensed
+under the Apache License, Version 2.0 (LICENSE). Copyright and modification
+notices in the source files are retained. lean/THIRD_PARTY.md describes the
+files and changes.
+
+1. Tau Ceti (https://github.com/TauCetiProject/TauCeti), as used in
+   google-deepmind/formal-papers (https://github.com/google-deepmind/formal-papers)
+   at commit da9b15ab8c97.
+   Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+   - lean/SuperconductorCurrentLaw/SobolevSupport/TauCeti/: 45 modules extracted
+     for distributional weak derivatives, mollification, and W^{1,p} Sobolev
+     calculus (shortened to the declarations needed here, re-rooted under
+     SuperconductorCurrentLaw.SobolevSupport, and adapted to Lean 4.37.1 /
+     Mathlib v4.37.1).
+
+2. Weak-time Bochner FTC and Hilbert-space W^{1,1}(0, T) energy-identity proof
+   pattern adapted from Yu Wang, arXiv:2610.02983v2 (Apache-2.0).
+   - lean/SuperconductorCurrentLaw/WeakTime.lean: adapted and extended with
+     weighted symmetric-operator energy identities and scalar FTC for the
+     time-dependent Ginzburg-Landau formalization.

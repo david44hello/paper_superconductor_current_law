@@ -318,7 +318,9 @@ theorem lem_masterB_step5_self {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} 
     traceC_add := tr.traceC_add, traceC_smul := tr.traceC_smul,
     traceR_add := tr.traceR_add, traceR_smul := tr.traceR_smul,
     traceR_const := tr.traceR_const, trace_ofReal := tr.trace_ofReal,
-    traceC_conj := tr.traceC_conj, traceC_re := tr.traceC_re
+    traceC_conj := tr.traceC_conj, traceC_re := tr.traceC_re,
+    traceC_mul := tr.traceC_mul, traceC_mul_contDiff := tr.traceC_mul_contDiff,
+    traceR_compC1 := tr.traceR_compC1, traceR_posPart := tr.traceR_posPart
   }
   let hSob' : ClassicalSobolevCalculus D' tr' := {
     mulCC := hSob.mulCC, compC1 := hSob.compC1,

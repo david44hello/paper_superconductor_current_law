@@ -95,7 +95,6 @@ theorem muMix_mul_le {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Trac
 on `Γ₀ ∪ Γ₁`, `q > 0`, and `χ² ∇θ = q ∇w` a.e., proves the shifted-eigenvalue ceiling (T4a-1) for
 `transportCurrent` (which equals `I` when `w` is admissible). -/
 theorem thm_inhom_a_mu {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
     (hψ_le : ∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf_sq)
@@ -109,6 +108,7 @@ theorem thm_inhom_a_mu {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Tr
         (χ.val x ^ 2 * (-muMix D C.M C.A C.α tr + matNormSqR (C.M x) (θ.grad x)) +
           matNormSqR (C.M x) (χ.grad x))
         (χ.val x ^ 2 * C.β x) := by
+  have hSob := provedSobolevCalculus D tr
   let mu := muMix D C.M C.A C.α tr
   have hbound_sign : ∀ s : ℝ, s ^ 2 = 1 →
       2 * q * (s * transportCurrent D.Ω C.M C.A ψ.toWeakH1C w.toWeakH1R) ≤
@@ -435,14 +435,14 @@ solution `ψ` in 3D for predicate `IsPer`, `1 ≤ γ`, `0 < A`, `0 < L`, `C.M = 
 `C.α = 1`, `C.β = 1` a.e., and `(volume D.Ω).toReal = A * L`, proves the uniaxial anisotropic
 ceiling (T4b) along `tiltedDir ϑ` (no `ClassicalSobolevCalculus` required). -/
 theorem thm_inhom_b_sheet {D : GLDomain 3} {C : GLCoeffs 3 D.Ω}
-    {tr : TraceOp D} {IsPer : WeakH1C D.Ω → Prop} {ψ : WeakH1LinfC D.Ω}
-    (hψ : IsWeakPeriodicGLSolution D C tr IsPer ψ)
-    {γ ϑ A L : ℝ} (hγ : 1 ≤ γ) (hA : 0 < A) (hL : 0 < L)
+    {tr : TraceOp D} {S₀ : Set E3} {γ ϑ A L : ℝ} {χ₀ : E3 → ℝ} {ψ : WeakH1LinfC D.Ω}
+    (hψ : IsWeakPeriodicGLSolution D C tr S₀ L (tiltedDir ϑ) χ₀ ψ)
+    (hγ : 1 ≤ γ) (hA : 0 < A) (hL : 0 < L)
     (hM_aniso : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = uniaxialMatrix γ)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
     (hβ_one : ∀ᵐ x ∂volume.restrict D.Ω, C.β x = 1)
     (hVol : (volume D.Ω).toReal = A * L) :
-    let lam := lambdaBloch D C.M C.A tr IsPer (tiltedDir ϑ)
+    let lam := lambdaBloch D C.M C.A tr S₀ L (tiltedDir ϑ) χ₀
     |periodicCurrent D.Ω L (tiltedDir ϑ) C.M C.A ψ.toWeakH1C| ≤
       (2 / (3 * Real.sqrt 3)) * A * Real.sqrt (Real.cos ϑ ^ 2 + γ⁻¹ ^ 2 * Real.sin ϑ ^ 2) *
         (max (1 - lam) 0) ^ ((3 : ℝ) / 2) := by
@@ -455,31 +455,109 @@ theorem thm_inhom_b_sheet {D : GLDomain 3} {C : GLCoeffs 3 D.Ω}
   exact (periodic_anisotropic_depairing_bound hψ hM_aniso hα_one hβ_one hA hL hVol hme_pos
     (uniaxial_quad_eq γ ϑ)).1
 
+private theorem floquet_trans_lin_invariance {D : GLDomain 3} {tr : TraceOp D}
+    {S₀ : Set E3} {ϑ L : ℝ} {χ₀ : E3 → ℝ} {ψ : WeakH1LinfC D.Ω}
+    (hψ_fl : IsFloquetPeriodic tr S₀ L (tiltedDir ϑ) χ₀ ψ.toWeakH1C)
+    (hFace : Measure.QuasiMeasurePreserving
+      (fun x : E3 => x + WithLp.toLp 2 (fun i => L * tiltedDir ϑ i))
+      (D.surf.restrict S₀) D.surf)
+    (v : Fin 3 → ℝ) (hv : vecDotR v (tiltedDir ϑ) = 0)
+    (φ : WeakH1C D.Ω)
+    (hφ_val : ∀ x, φ.val x = Complex.I * ((∑ i : Fin 3, v i * x i : ℝ) : ℂ) * ψ.val x) :
+    IsFloquetPeriodic tr S₀ L (tiltedDir ϑ) χ₀ φ ∧
+      (∀ᵐ x ∂D.surf.restrict D.Γ_R,
+        tr.traceC φ x = Complex.I * ((∑ i : Fin 3, v i * x i : ℝ) : ℂ) * tr.traceC ψ.toWeakH1C x) := by
+  let f : E3 → ℂ := fun x => Complex.I * ((∑ i : Fin 3, v i * x i : ℝ) : ℂ)
+  have hf_cd : ContDiff ℝ (⊤ : ℕ∞) f := by
+    have hsum : ContDiff ℝ (⊤ : ℕ∞) (fun x : E3 => ∑ i : Fin 3, v i * x i) :=
+      ContDiff.sum (s := Finset.univ) (f := fun i (x : E3) => v i * x i)
+        fun i _ => contDiff_const.mul (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) i).contDiff
+    exact contDiff_const.mul (Complex.ofRealCLM.contDiff.comp hsum)
+  have htr_mul := tr.traceC_mul_contDiff f hf_cd ψ.toWeakH1C φ (ae_of_all _ fun x => hφ_val x)
+  have hf_shift : ∀ x : E3, f (x + WithLp.toLp 2 (fun i => L * tiltedDir ϑ i)) = f x := by
+    intro x; dsimp only [f]
+    have hsum : (∑ i : Fin 3, v i * (x + WithLp.toLp 2 (fun j => L * tiltedDir ϑ j)) i) =
+        ∑ i : Fin 3, v i * x i := by
+      have h1 : ∀ i : Fin 3, v i * (x + WithLp.toLp 2 (fun j => L * tiltedDir ϑ j)) i =
+          v i * x i + L * (v i * tiltedDir ϑ i) := fun i => by
+        change v i * (x i + L * tiltedDir ϑ i) = _; ring
+      simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
+      have h0 : ∑ i : Fin 3, v i * tiltedDir ϑ i = 0 := hv
+      rw [h0, mul_zero, add_zero]
+    rw [hsum]
+  refine ⟨?_, ae_restrict_of_ae htr_mul⟩
+  filter_upwards [ae_of_ae_map hFace.1 (hFace.2.ae_le htr_mul),
+      ae_restrict_of_ae htr_mul, hψ_fl] with x htr_sh htr_x hψx
+  rw [htr_sh, hf_shift x, hψx, htr_x]; ring
+
+private theorem floquet_trans_exp_invariance {D : GLDomain 3} {tr : TraceOp D}
+    {S₀ : Set E3} {ϑ L : ℝ} {χ₀ : E3 → ℝ} {ψ : WeakH1LinfC D.Ω}
+    (hψ_fl : IsFloquetPeriodic tr S₀ L (tiltedDir ϑ) χ₀ ψ.toWeakH1C)
+    (hFace : Measure.QuasiMeasurePreserving
+      (fun x : E3 => x + WithLp.toLp 2 (fun i => L * tiltedDir ϑ i))
+      (D.surf.restrict S₀) D.surf)
+    (u : Fin 3 → ℝ) (hu : vecDotR u (tiltedDir ϑ) = 0)
+    (φ : WeakH1C D.Ω)
+    (hφ_val : ∀ x, φ.val x = Complex.exp (-Complex.I * ((∑ i : Fin 3, u i * x i : ℝ) : ℂ)) * ψ.val x) :
+    IsFloquetPeriodic tr S₀ L (tiltedDir ϑ) χ₀ φ ∧
+      (∀ᵐ x ∂D.surf.restrict D.Γ_R, ‖tr.traceC φ x‖ = ‖tr.traceC ψ.toWeakH1C x‖) := by
+  let f : E3 → ℂ := fun x => Complex.exp (-Complex.I * ((∑ i : Fin 3, u i * x i : ℝ) : ℂ))
+  have hf_cd : ContDiff ℝ (⊤ : ℕ∞) f := by
+    have hsum : ContDiff ℝ (⊤ : ℕ∞) (fun x : E3 => ∑ i : Fin 3, u i * x i) :=
+      ContDiff.sum (s := Finset.univ) (f := fun i (x : E3) => u i * x i)
+        fun i _ => contDiff_const.mul (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) i).contDiff
+    exact Complex.contDiff_exp.comp (contDiff_const.mul (Complex.ofRealCLM.contDiff.comp hsum))
+  have htr_mul := tr.traceC_mul_contDiff f hf_cd ψ.toWeakH1C φ (ae_of_all _ fun x => hφ_val x)
+  have hf_shift : ∀ x : E3, f (x + WithLp.toLp 2 (fun i => L * tiltedDir ϑ i)) = f x := by
+    intro x; dsimp only [f]
+    have hsum : (∑ i : Fin 3, u i * (x + WithLp.toLp 2 (fun j => L * tiltedDir ϑ j)) i) =
+        ∑ i : Fin 3, u i * x i := by
+      have h1 : ∀ i : Fin 3, u i * (x + WithLp.toLp 2 (fun j => L * tiltedDir ϑ j)) i =
+          u i * x i + L * (u i * tiltedDir ϑ i) := fun i => by
+        change u i * (x i + L * tiltedDir ϑ i) = _; ring
+      simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
+      have h0 : ∑ i : Fin 3, u i * tiltedDir ϑ i = 0 := hu
+      rw [h0, mul_zero, add_zero]
+    rw [hsum]
+  refine ⟨?_, ?_⟩
+  · filter_upwards [ae_of_ae_map hFace.1 (hFace.2.ae_le htr_mul),
+        ae_restrict_of_ae htr_mul, hψ_fl] with x htr_sh htr_x hψx
+    rw [htr_sh, hf_shift x, hψx, htr_x]; ring
+  · filter_upwards [ae_restrict_of_ae htr_mul] with x htr_x
+    rw [htr_x, norm_mul]
+    have hne : ‖f x‖ = 1 := by
+      dsimp only [f]
+      have : -Complex.I * ((∑ i : Fin 3, u i * x i : ℝ) : ℂ) =
+          ((-(∑ i : Fin 3, u i * x i) : ℝ) : ℂ) * Complex.I := by push_cast; ring
+      rw [this, Complex.norm_exp_ofReal_mul_I]
+    rw [hne, one_mul]
+
+set_option maxHeartbeats 400000 in
 /-- **Theorem 4(b)(ii) (`thm:inhom` (b)(ii), eq. (T4b'))**: Finite-width insulated / Robin-clad
-anisotropic wire ceiling, using `HasWeakGradC.mul_contDiff_complex` and the transverse-multiplier
-invariance hypotheses `hPer_trans_lin` and `hPer_trans_exp` (no `ClassicalSobolevCalculus`). -/
+anisotropic wire ceiling. Uses concrete magnetic-Floquet periodicity `IsFloquetPeriodic` and
+PROVES both transverse-multiplier invariances (`i (u_⊥ · x)` and `e^{-i c (u_⊥ · x)}`) directly
+from `u_⊥ ⊥ e(ϑ)`, `tr.traceC_mul_contDiff`, and opposite-face surface-measure compatibility
+`hFace : QuasiMeasurePreserving (· + L e(ϑ)) (surf.restrict S₀) surf`. -/
 theorem thm_inhom_b_wire {D : GLDomain 3} {C : GLCoeffs 3 D.Ω}
-    {tr : TraceOp D} {IsPer : WeakH1C D.Ω → Prop} {ψ : WeakH1LinfC D.Ω}
-    (hψ : IsWeakPeriodicGLSolution D C tr IsPer ψ)
-    {γ ϑ A L : ℝ} (hγ : 1 ≤ γ) (hA : 0 < A) (hL : 0 < L)
+    {tr : TraceOp D} {S₀ : Set E3} {γ ϑ A L : ℝ} {χ₀ : E3 → ℝ} {ψ : WeakH1LinfC D.Ω}
+    (hψ : IsWeakPeriodicGLSolution D C tr S₀ L (tiltedDir ϑ) χ₀ ψ)
+    (hFace : Measure.QuasiMeasurePreserving
+      (fun x : E3 => x + WithLp.toLp 2 (fun i => L * tiltedDir ϑ i))
+      (D.surf.restrict S₀) D.surf)
+    (hγ : 1 ≤ γ) (hA : 0 < A) (hL : 0 < L)
     (hM_aniso : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = uniaxialMatrix γ)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
     (hβ_one : ∀ᵐ x ∂volume.restrict D.Ω, C.β x = 1)
-    (hVol : (volume D.Ω).toReal = A * L)
-    -- Transverse invariance of `H¹_{per,χ₀}` under `x_1`-independent smooth multipliers (e.g. `v · x_⊥`, `e^{-i c u_⊥ · x_⊥}`):
-    (hPer_trans_lin : ∀ (v : Fin 3 → ℝ), vecDotR v (tiltedDir ϑ) = 0 →
-      ∀ (φ : WeakH1C D.Ω), (∀ x, φ.val x = Complex.I * ((∑ i : Fin 3, v i * x i : ℝ) : ℂ) * ψ.val x) →
-        (∀ x i, φ.grad x i = Complex.I * (v i : ℂ) * ψ.val x + Complex.I * ((∑ j : Fin 3, v j * x j : ℝ) : ℂ) * ψ.grad x i) →
-        IsPer φ ∧ (∀ᵐ x ∂D.surf.restrict D.Γ_R, tr.traceC φ x = Complex.I * ((∑ i : Fin 3, v i * x i : ℝ) : ℂ) * tr.traceC ψ.toWeakH1C x))
-    (hPer_trans_exp : ∀ (u : Fin 3 → ℝ), vecDotR u (tiltedDir ϑ) = 0 →
-      ∀ (φ : WeakH1C D.Ω), (∀ x, φ.val x = Complex.exp (-Complex.I * ((∑ i : Fin 3, u i * x i : ℝ) : ℂ)) * ψ.val x) →
-        (∀ x i, φ.grad x i = (-Complex.I * (u i : ℂ) * ψ.val x + ψ.grad x i) * Complex.exp (-Complex.I * ((∑ j : Fin 3, u j * x j : ℝ) : ℂ))) →
-        IsPer φ ∧ (∀ᵐ x ∂D.surf.restrict D.Γ_R, ‖tr.traceC φ x‖ = ‖tr.traceC ψ.toWeakH1C x‖)) :
-    let lam := lambdaBloch D C.M C.A tr IsPer (tiltedDir ϑ)
+    (hVol : (volume D.Ω).toReal = A * L) :
+    let lam := lambdaBloch D C.M C.A tr S₀ L (tiltedDir ϑ) χ₀
     |periodicCurrent D.Ω L (tiltedDir ϑ) C.M C.A ψ.toWeakH1C| ≤
       (2 / (3 * Real.sqrt 3)) * (A / Real.sqrt (Real.cos ϑ ^ 2 + γ ^ 2 * Real.sin ϑ ^ 2)) *
         (max (1 - lam) 0) ^ ((3 : ℝ) / 2) := by
   intro lam
+  have hPer_trans_lin := fun v hv φ hφ_val (_ : ∀ x i, φ.grad x i = Complex.I * (v i : ℂ) * ψ.val x + Complex.I * ((∑ j : Fin 3, v j * x j : ℝ) : ℂ) * ψ.grad x i) =>
+    floquet_trans_lin_invariance hψ.1 hFace v hv φ hφ_val
+  have hPer_trans_exp := fun u hu φ hφ_val (_ : ∀ x i, φ.grad x i = (-Complex.I * (u i : ℂ) * ψ.val x + ψ.grad x i) * Complex.exp (-Complex.I * ((∑ j : Fin 3, u j * x j : ℝ) : ℂ))) =>
+    floquet_trans_exp_invariance hψ.1 hFace u hu φ hφ_val
   have hγp : 0 < γ := by linarith
   let e := tiltedDir ϑ
   let M0 := uniaxialMatrix γ
@@ -735,7 +813,7 @@ theorem thm_inhom_b_wire {D : GLDomain 3} {C : GLCoeffs 3 D.Ω}
       }
       have ⟨hφ_per, hφ_rob_norm⟩ := hPer_trans_exp su hsu_orth φ (fun _ => rfl) (fun _ _ => rfl)
       -- Apply `lambdaBloch_mul_le` to `φ` with longitudinal shift `k = s * c * kwire`!
-      have hRR := lambdaBloch_mul_le (C := C) (tr := tr) (IsPer := IsPer) (e := e) (s * c * kwire) φ hφ_per
+      have hRR := lambdaBloch_mul_le (C := C) (tr := tr) (S₀ := S₀) (L := L) (e := e) (χ₀ := χ₀) (s * c * kwire) φ hφ_per
       have hnorm_e : ∀ x : E3, ‖Complex.exp (-Complex.I * (η x : ℂ))‖ = 1 := fun x => by
         have : -Complex.I * (η x : ℂ) = ((-(η x) : ℝ) : ℂ) * Complex.I := by push_cast; ring
         rw [this, Complex.norm_exp_ofReal_mul_I]
@@ -972,7 +1050,6 @@ On a sub-slab `U_a = [L_N/2 - a, L_N/2 + a] × Σ` of length `2 a` (`0 < a ≤ L
 and `G_M(U_a) = m₁ A / (2 a)`, applying Theorem 1(b) with `λ = √(2 + 16 a² κ̃_N² / π²)` kills the
 interior integral identically and yields (T4c). -/
 theorem thm_inhom_c_slab {d : ℕ} {D_a : GLDomain d} {C : GLCoeffs d D_a.Ω} {tr : TraceOp D_a}
-    (hSob : ClassicalSobolevCalculus D_a tr)
     {ψ : WeakH1LinfC D_a.Ω} (hψ : IsWeakGLSolution D_a C tr ψ)
     {ψh : WeakH1LinfR D_a.Ω} (hψh : IsHarmonicPotential D_a C.M tr ψh)
     {M_inf m₁ A a L_N κ_N : ℝ}
@@ -991,7 +1068,7 @@ theorem thm_inhom_c_slab {d : ℕ} {D_a : GLDomain d} {C : GLCoeffs d D_a.Ω} {t
   let M_a_sq : ℝ := (M_inf * Real.cosh (κ_tilde * a) / Real.cosh (κ_tilde * (L_N / 2))) ^ 2
   let lam : ℝ := Real.sqrt (2 + 16 * a ^ 2 * κ_tilde ^ 2 / Real.pi ^ 2)
   have hlam : 0 < lam := Real.sqrt_pos.mpr (by positivity)
-  have h1b := thm_master_b hSob hψ hψh (sq_nonneg _) hψ_slab hlam
+  have h1b := thm_master_b hψ hψh (sq_nonneg _) hψ_slab hlam
   -- Show the interior `phiM` integrand vanishes a.e. because its linear coefficient `≤ 0`!
   have hlam2 : lam ^ 2 = 2 + 16 * a ^ 2 * κ_tilde ^ 2 / Real.pi ^ 2 := Real.sq_sqrt (by positivity)
   have hκt2 : κ_tilde ^ 2 * m₁ = κ_N ^ 2 := by
@@ -1088,5 +1165,26 @@ theorem thm_inhom_c_exp {M_inf m₁ A L_N κ_N : ℝ}
   have hstep2 := mul_le_mul_of_nonneg_right hpref
     (by positivity : 0 ≤ M_inf ^ 2 * Real.sqrt m₁ * κ_N * A * Real.exp (-(κ_tilde * L_N)))
   linarith
+
+/-- **End-to-End Lemma 2 + Theorem 4(a) (`thm_inhom_a_mu_full`, eq. (T4a-1))**:
+Inlines `lem_maxp` so `‖ψ‖² ≤ M_inf_sq` is proved rather than assumed. -/
+theorem thm_inhom_a_mu_full {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
+    {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
+    {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
+    (hBulk : ∀ᵐ x ∂volume.restrict D.Ω, C.α x / C.β x ≤ M_inf_sq)
+    (hBdry : ∀ᵐ x ∂D.surf.restrict (D.Γ₀ ∪ D.Γ₁), ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ≤ M_inf_sq)
+    (χ θ w : WeakH1LinfR D.Ω)
+    (hχ : VanishesOnR tr (D.Γ₀ ∪ D.Γ₁) χ.toWeakH1R)
+    {q : ℝ} (hq : 0 < q)
+    (hrel : ∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, χ.val x ^ 2 * θ.grad x i = q * w.grad x i) :
+    (∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf_sq) ∧
+    |transportCurrent D.Ω C.M C.A ψ.toWeakH1C w.toWeakH1R| ≤
+    (1 / (2 * q)) * ∫ x in D.Ω,
+      phiM M_inf_sq
+        (χ.val x ^ 2 * (-muMix D C.M C.A C.α tr + matNormSqR (C.M x) (θ.grad x)) +
+          matNormSqR (C.M x) (χ.grad x))
+        (χ.val x ^ 2 * C.β x) := by
+  have hψ_le := lem_maxp hψ hM0 hBulk hBdry
+  exact ⟨hψ_le, thm_inhom_a_mu hψ hM0 hψ_le χ θ w hχ hq hrel⟩
 
 end SuperconductorCurrentLaw

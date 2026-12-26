@@ -49,13 +49,13 @@ set_option maxHeartbeats 800000 in
 a.e., every weak GL solution `ψ` with `‖ψ‖ ≤ h` on the interfaces `Γ₀ ∪ Γ₁` satisfies
 `‖ψ(x)‖ ≤ h(x)` a.e. in `Ω_N`, independent of `A` and vortices! -/
 theorem thm_inhom_c_barrier {d : ℕ} {D_N : GLDomain d} {C : GLCoeffs d D_N.Ω} {tr : TraceOp D_N}
-    (hSob : ClassicalSobolevCalculus D_N tr)
     {ψ : WeakH1LinfC D_N.Ω} (hψ : IsWeakGLSolution D_N C tr ψ)
     {κ_N : ℝ} (hκ : 0 < κ_N)
     (hα_neg : ∀ᵐ x ∂volume.restrict D_N.Ω, C.α x ≤ -(κ_N ^ 2))
     {h : WeakH1LinfR D_N.Ω} (hh : IsScreenedBarrier D_N C.M tr κ_N h)
     (hbdry : ∀ᵐ x ∂D_N.surf.restrict (D_N.Γ₀ ∪ D_N.Γ₁), ‖tr.traceC ψ.toWeakH1C x‖ ≤ tr.traceR h.toWeakH1R x) :
     ∀ᵐ x ∂volume.restrict D_N.Ω, ‖ψ.val x‖ ≤ h.val x := by
+  have hSob := provedSobolevCalculus D_N tr
   obtain ⟨ns, hns_val, hns_grad, hns_tr⟩ := normSq_exists hSob ψ
   -- For each `n : ℕ`, let `ε = 1 / (n + 1) > 0` and derive the finite-`ε` barrier inequality!
   let ε : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
@@ -890,7 +890,6 @@ on the barrier sub-slab `D_a` with `α ≤ -κ_N²`, `ClassicalSobolevCalculus`,
 `h ≤ M_∞ cosh(κ̃_N a) / cosh(κ̃_N L_N / 2)` a.e., proves `‖ψ‖ ≤ h` a.e. via `thm_inhom_c_barrier`
 and deduces the exact cylindrical SNS barrier supercurrent ceiling (T4c). -/
 theorem thm_inhom_c_slab_full {d : ℕ} {D_a : GLDomain d} {C : GLCoeffs d D_a.Ω} {tr : TraceOp D_a}
-    (hSob : ClassicalSobolevCalculus D_a tr)
     {ψ : WeakH1LinfC D_a.Ω} (hψ : IsWeakGLSolution D_a C tr ψ)
     {ψh : WeakH1LinfR D_a.Ω} (hψh : IsHarmonicPotential D_a C.M tr ψh)
     {M_inf m₁ A a L_N κ_N : ℝ}
@@ -907,13 +906,13 @@ theorem thm_inhom_c_slab_full {d : ℕ} {D_a : GLDomain d} {C : GLCoeffs d D_a.�
       M_inf ^ 2 * m₁ * A *
         (Real.pi / (4 * a * Real.sqrt (2 + 16 * a ^ 2 * κ_tilde ^ 2 / Real.pi ^ 2))) *
         (Real.cosh (κ_tilde * a) ^ 2 / Real.cosh (κ_tilde * L_N / 2) ^ 2) := by
-  have hbar := thm_inhom_c_barrier hSob hψ hκ hα_neg hh hbdry
+  have hbar := thm_inhom_c_barrier hψ hκ hα_neg hh hbdry
   have hψ_slab : ∀ᵐ x ∂volume.restrict D_a.Ω,
       ‖ψ.val x‖ ^ 2 ≤ (M_inf * Real.cosh (κ_N / Real.sqrt m₁ * a) / Real.cosh (κ_N / Real.sqrt m₁ * (L_N / 2))) ^ 2 := by
     filter_upwards [hbar, hh_slab] with x h1 h2
     have hle : ‖ψ.val x‖ ≤ M_inf * Real.cosh (κ_N / Real.sqrt m₁ * a) / Real.cosh (κ_N / Real.sqrt m₁ * (L_N / 2)) :=
       le_trans h1 h2
     nlinarith [norm_nonneg (ψ.val x)]
-  exact thm_inhom_c_slab hSob hψ hψh hM_nn hm₁ hA ha hκ hα_neg hgrad_ψh hG_eq hψ_slab
+  exact thm_inhom_c_slab hψ hψh hM_nn hm₁ hA ha hκ hα_neg hgrad_ψh hG_eq hψ_slab
 
 end SuperconductorCurrentLaw

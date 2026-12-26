@@ -2,7 +2,7 @@
 -- Author: Dave Goel
 module
 
-public import SuperconductorCurrentLaw.SobolevHelpers
+public import SuperconductorCurrentLaw.SobolevBridge
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring

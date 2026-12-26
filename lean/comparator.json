@@ -1,25 +1,25 @@
 {
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
-  "definition_names": [],
   "theorem_names": [
-    "SuperconductorCurrentLaw.lem_maxp",
-    "SuperconductorCurrentLaw.thm_master_a",
-    "SuperconductorCurrentLaw.thm_master_b",
-    "SuperconductorCurrentLaw.thm_master_b_paramfree",
-    "SuperconductorCurrentLaw.thm_master_c",
+    "SuperconductorCurrentLaw.thm_master_a_full",
+    "SuperconductorCurrentLaw.thm_master_b_full",
+    "SuperconductorCurrentLaw.thm_master_c_full",
     "SuperconductorCurrentLaw.thm_magnetic_a",
     "SuperconductorCurrentLaw.cor_selffield_mix",
     "SuperconductorCurrentLaw.cor_selffield_bloch",
-    "SuperconductorCurrentLaw.thm_bends_a",
-    "SuperconductorCurrentLaw.thm_inhom_a_mu",
+    "SuperconductorCurrentLaw.thm_inhom_a_mu_full",
     "SuperconductorCurrentLaw.thm_inhom_b_sheet",
+    "SuperconductorCurrentLaw.thm_inhom_b_wire",
     "SuperconductorCurrentLaw.thm_inhom_c_barrier",
-    "SuperconductorCurrentLaw.thm_ring_a"
+    "SuperconductorCurrentLaw.thm_ring_a_full",
+    "SuperconductorCurrentLaw.thm_tdgl_a_genuine"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ]
+  ],
+  "enable_nanoda": true
 }

@@ -65,7 +65,6 @@ traces `ρ₀ e^{i φ₀}` on `Γ₀` and `ρ₁ e^{i φ₁}` on `Γ₁` (`0 ≤
 bounded by `τ_max ≥ 0`, and mixed-boundary Poincaré positivity `0 < lambdaMix` (Evans §5.8.1;
 Ziemer Cor. 4.5.2), proves (T1c). -/
 theorem thm_master_c {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    (hSob : ClassicalSobolevCalculus D tr)
     {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
     {ψh : WeakH1LinfR D.Ω} (hψh : IsHarmonicPotential D C.M tr ψh)
     (hA0 : ∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, C.A x i = 0)
@@ -83,6 +82,7 @@ theorem thm_master_c {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : Trac
       4 * M_inf * F_max * τ_max * conductance D.Ω C.M ψh.toWeakH1R +
       F_max ^ 2 * τ_max ^ ((3 : ℝ) / 2) *
         Real.sqrt ((volume D.Ω).toReal * conductance D.Ω C.M ψh.toWeakH1R) := by
+  have hSob := provedSobolevCalculus D tr
   let z₀ : ℂ := (ρ₀ : ℂ) * Complex.exp (Complex.I * (φ₀ : ℂ))
   let z₁ : ℂ := (ρ₁ : ℂ) * Complex.exp (Complex.I * (φ₁ : ℂ))
   let c1 : WeakH1LinfR D.Ω := WeakH1LinfR.const D.vol_ne_top 1
@@ -848,5 +848,46 @@ theorem thm_master_c_uniform_bridge {A L : ℝ} (hA : 0 < A) (hL : 0 < L) :
   ring_nf
   rw [hsq3]
   ring
+
+/-- **End-to-End Lemma 2 + Theorem 1(c) (`thm_master_c_full`, eq. (T1c))**:
+Exact Short-Bridge Aslamazov–Larkin Law with `lem_maxp` inlined: derives the bulk modulus bound
+`‖ψ‖ ≤ M_inf` and forcing bound `|α - β |ψ|²| |ψ| ≤ F_max` directly from `hBulk : α / β ≤ M_inf²`
+and the pure coefficient bound `hF_coeff`, with ZERO assumed `hF_ae` and ZERO `ClassicalSobolevCalculus`. -/
+theorem thm_master_c_full {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
+    {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
+    {ψh : WeakH1LinfR D.Ω} (hψh : IsHarmonicPotential D C.M tr ψh)
+    (hA0 : ∀ i : Fin d, ∀ᵐ x ∂volume.restrict D.Ω, C.A x i = 0)
+    (hΓR : D.surf.restrict D.Γ_R = 0)
+    {ρ₀ ρ₁ φ₀ φ₁ M_inf F_max τ_max : ℝ}
+    (hρ₀_nn : 0 ≤ ρ₀) (hρ₁_nn : 0 ≤ ρ₁) (hρ₀_le : ρ₀ ≤ M_inf) (hρ₁_le : ρ₁ ≤ M_inf)
+    (hM_nn : 0 ≤ M_inf) (hF_nn : 0 ≤ F_max) (hτ_nn : 0 ≤ τ_max)
+    (hψ_bdry0 : ∀ᵐ x ∂D.surf.restrict D.Γ₀, tr.traceC ψ.toWeakH1C x = (ρ₀ : ℂ) * Complex.exp (Complex.I * (φ₀ : ℂ)))
+    (hψ_bdry1 : ∀ᵐ x ∂D.surf.restrict D.Γ₁, tr.traceC ψ.toWeakH1C x = (ρ₁ : ℂ) * Complex.exp (Complex.I * (φ₁ : ℂ)))
+    (hBulk : ∀ᵐ x ∂volume.restrict D.Ω, C.α x / C.β x ≤ M_inf ^ 2)
+    (hF_coeff : ∀ᵐ x ∂volume.restrict D.Ω, ∀ r : ℝ, 0 ≤ r → r ≤ M_inf → |C.α x - C.β x * r ^ 2| * r ≤ F_max)
+    {τ : WeakH1LinfR D.Ω} (hτ : IsWeakTorsion D C.M tr τ τ_max)
+    (hPoincare : 0 < lambdaMix D C.M C.A tr) :
+    (∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf ^ 2) ∧
+    |transportCurrent D.Ω C.M C.A ψ.toWeakH1C ψh.toWeakH1R| ≤
+      ρ₀ * ρ₁ * conductance D.Ω C.M ψh.toWeakH1R +
+      4 * M_inf * F_max * τ_max * conductance D.Ω C.M ψh.toWeakH1R +
+      F_max ^ 2 * τ_max ^ ((3 : ℝ) / 2) *
+        Real.sqrt ((volume D.Ω).toReal * conductance D.Ω C.M ψh.toWeakH1R) := by
+  have hBdry0 : ∀ᵐ x ∂D.surf.restrict D.Γ₀, ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ≤ M_inf ^ 2 := by
+    filter_upwards [hψ_bdry0] with x hx
+    rw [hx, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hρ₀_nn,
+        mul_comm Complex.I, Complex.norm_exp_ofReal_mul_I, mul_one]
+    nlinarith
+  have hBdry1 : ∀ᵐ x ∂D.surf.restrict D.Γ₁, ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ≤ M_inf ^ 2 := by
+    filter_upwards [hψ_bdry1] with x hx
+    rw [hx, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hρ₁_nn,
+        mul_comm Complex.I, Complex.norm_exp_ofReal_mul_I, mul_one]
+    nlinarith
+  have hψ_le := lem_maxp hψ (sq_nonneg M_inf) hBulk (ae_restrict_union hBdry0 hBdry1)
+  have hF_ae : ∀ᵐ x ∂volume.restrict D.Ω, |C.α x - C.β x * ‖ψ.val x‖ ^ 2| * ‖ψ.val x‖ ≤ F_max := by
+    filter_upwards [hψ_le, hF_coeff] with x hψ2 hFc
+    have hψ_norm : ‖ψ.val x‖ ≤ M_inf := by nlinarith [norm_nonneg (ψ.val x)]
+    exact hFc ‖ψ.val x‖ (norm_nonneg _) hψ_norm
+  exact ⟨hψ_le, thm_master_c hψ hψh hA0 hΓR hρ₀_nn hρ₁_nn hρ₀_le hρ₁_le hM_nn hF_nn hτ_nn hψ_bdry0 hψ_bdry1 hF_ae hτ hPoincare⟩
 
 end SuperconductorCurrentLaw

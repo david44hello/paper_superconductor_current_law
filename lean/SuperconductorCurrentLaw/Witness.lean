@@ -3,8 +3,12 @@
 module
 
 public import SuperconductorCurrentLaw.Theorem6
+public import SuperconductorCurrentLaw.Theorem6_TDGL_PartA
+public import SuperconductorCurrentLaw.Theorem6_TDGL_PartB
 public import SuperconductorCurrentLaw.Theorem5
+public import SuperconductorCurrentLaw.Theorem5b_CircleSpec
 public import SuperconductorCurrentLaw.Theorem4c_Barrier
+public import SuperconductorCurrentLaw.WeakTime
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Tactic.Linarith
@@ -13,17 +17,19 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 
 /-!
-# Concrete 3D Non-Vacuity Witnesses and Exact `1.000000` Attainment
+# Concrete 3D Examples and Non-Vacuity Witnesses
 
-Constructs explicit, compiled 3D objects satisfying the hypotheses of our core definitions and
-main theorems, confirming non-vacuity and exact sharpness:
-1. **3D Box Domain `box3D L W H`** (`IsOpen`, `IsBounded`, `IsConnected`, finite volume `L * W * H`).
-2. **Concrete `GLDomain 3` and `GLCoeffs 3`** for homogeneous isotropic zero-field GL (`M = I, α = β = 1, A = 0`).
+Constructs explicit, compiled 3D objects and calculations checking core definitions and examples:
+1. **3D Box Domain `box3D L W H`** (`IsOpen`, `IsBounded`, `IsConnected`, finite volume).
+2. **Concrete `GLDomain 3`, `GLCoeffs 3`, and zero-surface consistency `TraceOp`** (`surf = 0`)
+   for homogeneous isotropic zero-field GL (`M = I, α = β = 1, A = 0`).
 3. **Genuine `WeakH1LinfC (box3D L W H)` depairing Bloch wave**
-   `ψ(x) = √(2/3) exp(i x₀ / √3)` with genuine distributional `HasWeakGradC` proved directly from Mathlib!
-4. **Exact `1.000000` attainment**: proves `periodicCurrent = (2 / (3√3)) * (W * H)` identically.
-5. **Concrete witnesses** for Theorem 4(b) strict anisotropy separation (`γ = 5, ϑ = π/4`),
-   Theorem 5(b) half-integer flux destruction (`R = 1/3, f = 1/2`), and Theorem 1(c) uniform bridge.
+   `ψ(x) = √(2/3) exp(i x₀ / √3)` with genuine distributional `HasWeakGradC` proved directly from Mathlib.
+4. **Depairing current calculation**: proves `periodicCurrent = (2 / (3√3)) * A` given `Vol = A * L`
+   (does not verify the GL equation).
+5. **Additional concrete witnesses**: Theorem 4(b) strict anisotropy separation (`γ = 5, ϑ = π/4`),
+   pointwise magnetic-Floquet periodicity, 1D thin-ring half-flux eigenvalue (`R = 1/3, α = 1/2`,
+   giving `9/4 > 1`), and a non-constant periodic harmonic `HasWeakTimeDeriv` trajectory.
 -/
 
 @[expose] public section
@@ -315,5 +321,106 @@ theorem witness_anisotropy_ybco :
   thm_inhom_b_strict_separation (by norm_num)
     (by rw [Real.sin_pi_div_four]; positivity)
     (by rw [Real.cos_pi_div_four]; positivity)
+
+/-! ## 3. Trace Consistency, Floquet, Thin-Ring Spectrum, and Weak-Time Witnesses -/
+
+/-- Degenerate zero-surface (`surf = 0`) consistency witness for `TraceOp` on `boxDomain hL hW hH`,
+showing the `TraceOp` type and `provedSobolevCalculus` are inhabited. -/
+noncomputable def boxTraceOp {L W H : ℝ} (hL : 0 < L) (hW : 0 < W) (hH : 0 < H) :
+    TraceOp (boxDomain hL hW hH) where
+  traceC := fun _ _ => 0
+  traceR := fun _ _ => 0
+  memLp_traceC := fun _ => MemLp.zero
+  memLp_traceR := fun _ => MemLp.zero
+  traceC_add := fun _ _ _ _ => by simp [boxDomain]
+  traceC_smul := fun _ _ _ _ => by simp [boxDomain]
+  traceR_add := fun _ _ _ _ => by simp [boxDomain]
+  traceR_smul := fun _ _ _ _ => by simp [boxDomain]
+  traceR_const := fun _ _ _ => by simp [boxDomain]
+  trace_ofReal := fun _ _ _ => by simp [boxDomain]
+  traceC_conj := fun _ _ _ => by simp [boxDomain]
+  traceC_re := fun _ _ _ => by simp [boxDomain]
+  traceC_mul := fun _ _ _ _ => by simp [boxDomain]
+  traceC_mul_contDiff := fun _ _ _ _ _ => by simp [boxDomain]
+  traceR_compC1 := fun _ _ _ _ _ _ _ => by simp [boxDomain]
+  traceR_posPart := fun _ _ _ => by simp [boxDomain]
+
+/-- **Concrete Magnetic-Floquet Periodicity Witness (Theorems 2(a) & 4(b))**:
+The genuine `WeakH1LinfC` depairing Bloch wave `ψ(x) = √(2/3) exp(i x₀ / √3)` satisfies
+exact Floquet periodicity `ψ(x + L e₀) = exp(i L / √3) ψ(x)` at EVERY point `x ∈ ℝ³`! -/
+theorem witness_floquet_pointwise {L W H : ℝ} (hL : 0 < L) (hW : 0 < W) (hH : 0 < H) (x : E3) :
+    (depairingBlochWave hL hW hH).val (x + WithLp.toLp 2 (fun i : Fin 3 => L * (![1, 0, 0] : Fin 3 → ℝ) i)) =
+      Complex.exp (Complex.I * ((L / Real.sqrt 3 : ℝ) : ℂ)) * (depairingBlochWave hL hW hH).val x := by
+  unfold depairingBlochWave
+  dsimp only
+  have hx0 : (x + WithLp.toLp 2 (fun i : Fin 3 => L * (![1, 0, 0] : Fin 3 → ℝ) i)) 0 = x 0 + L := by
+    simp [Matrix.cons_val_zero]
+  rw [hx0]
+  have harg : Complex.I * (((1 / Real.sqrt 3) * (x 0 + L) : ℝ) : ℂ) =
+      Complex.I * ((L / Real.sqrt 3 : ℝ) : ℂ) + Complex.I * (((1 / Real.sqrt 3) * x 0 : ℝ) : ℂ) := by
+    push_cast; ring
+  rw [harg, Complex.exp_add]; ring
+
+/-- **Concrete Little–Parks Half-Flux Thin-Ring Spectrum Witness (Theorem 5(b))**:
+For radius `R = 1 / 3 < 1 / 2` at half-flux quantum `α = 1 / 2`, the 1D thin-ring ground
+eigenvalue `thinRingLambda (1/3) (1/2) = 9/4 > 1`, strictly exceeding `α_bulk = 1`! -/
+theorem witness_thinRing_half_flux_spectrum :
+    thinRingLambda (1 / 3) (1 / 2) = 9 / 4 ∧ 1 < thinRingLambda (1 / 3) (1 / 2) := by
+  have hspec := thinRing_spectrum_eq (R := (1 / 3 : ℝ)) (by norm_num) (1 / 2)
+  have hdist : distInt (1 / 2 : ℝ) = 1 / 2 := by
+    unfold distInt
+    have hround : round (1 / 2 : ℝ) = 1 := by
+      rw [round_eq]; norm_num
+    rw [hround]; norm_num
+  rw [hdist] at hspec
+  have hval : thinRingLambda (1 / 3) (1 / 2) = 9 / 4 := by
+    rw [hspec]; norm_num
+  exact ⟨hval, by rw [hval]; norm_num⟩
+
+/-- **Concrete Non-Constant `HasWeakTimeDeriv` Witness (Theorem 6)**:
+The harmonic trajectory `u(t) = cos(2πt / T)` with derivative
+`u'(t) = -(2π / T) sin(2πt / T)` satisfies genuine distributional `HasWeakTimeDeriv T u u'`
+with matching endpoints `u(T) = u(0)` and midpoint `u(T/2) = -1`. -/
+theorem witness_weakTime_harmonic {T : ℝ} (hT : 0 < T) :
+    let ω : ℝ := 2 * Real.pi / T
+    let u : ℝ → ℝ := fun t => Real.cos (ω * t)
+    let u' : ℝ → ℝ := fun t => -ω * Real.sin (ω * t)
+    HasWeakTimeDeriv T u u' ∧ u T = u 0 ∧ u (T / 2) = -1 := by
+  intro ω u u'
+  have hu_cont : Continuous u := Real.continuous_cos.comp (continuous_const.mul continuous_id)
+  have hu'_cont : Continuous u' := continuous_const.mul (Real.continuous_sin.comp (continuous_const.mul continuous_id))
+  have hfin : IsFiniteMeasure (volume.restrict (Ioo (0 : ℝ) T)) := ⟨by simp [Real.volume_Ioo]⟩
+  have hmem_u : MemLp u 2 (volume.restrict (Ioo 0 T)) :=
+    MemLp.of_bound hu_cont.aestronglyMeasurable 1 (ae_of_all _ fun t => by
+      rw [Real.norm_eq_abs]; exact Real.abs_cos_le_one _)
+  have hmem_u' : MemLp u' 2 (volume.restrict (Ioo 0 T)) :=
+    MemLp.of_bound hu'_cont.aestronglyMeasurable |ω| (ae_of_all _ fun t => by
+      dsimp only [u']; rw [Real.norm_eq_abs, abs_mul, abs_neg]
+      exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_sin_le_one _))
+  refine ⟨?_, ?_, ?_⟩
+  · intro η hη hcη hsη
+    have hη0 : η 0 = 0 := image_eq_zero_of_notMem_tsupport fun h => (hsη h).1.false
+    have hηT : η T = 0 := image_eq_zero_of_notMem_tsupport fun h => (hsη h).2.false
+    have hη_d : ∀ t : ℝ, HasDerivAt η (deriv η t) t := fun t => (hη.differentiable (by simp) t).hasDerivAt
+    have hu_d : ∀ t : ℝ, HasDerivAt u (u' t) t := fun t => by
+      have h1 : HasDerivAt (fun s => ω * s) ω t := by simpa using (hasDerivAt_id t).const_mul ω
+      have h2 := h1.cos
+      simpa only [u, u', mul_comm ω, neg_mul] using h2
+    have hibp := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+      (fun t _ => hη_d t) (fun t _ => hu_d t)
+      ((hη.continuous_deriv (by simp)).intervalIntegrable 0 T)
+      (hu'_cont.intervalIntegrable 0 T)
+    rw [hηT, hη0, zero_mul, zero_mul, sub_self, zero_sub] at hibp
+    have hL : ∫ t in Ioo 0 T, deriv η t • u t = ∫ t in (0 : ℝ)..T, deriv η t * u t := by
+      rw [intervalIntegral.integral_of_le hT.le, ← integral_Ioc_eq_integral_Ioo]; rfl
+    have hR : ∫ t in Ioo 0 T, η t • u' t = ∫ t in (0 : ℝ)..T, η t * u' t := by
+      rw [intervalIntegral.integral_of_le hT.le, ← integral_Ioc_eq_integral_Ioo]; rfl
+    rw [hL, hR]; linarith
+  · dsimp only [u, ω]
+    have h1 : 2 * Real.pi / T * T = 2 * Real.pi := by field_simp [hT.ne']
+    rw [h1, mul_zero, Real.cos_two_pi, Real.cos_zero]
+  · dsimp only [u, ω]
+    have h1 : 2 * Real.pi / T * (T / 2) = Real.pi := by field_simp [hT.ne']
+    rw [h1, Real.cos_pi]
 
 end SuperconductorCurrentLaw

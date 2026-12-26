@@ -55,9 +55,9 @@ theorem matNormSqC_one {d : ℕ} (v : Fin d → ℂ) :
 /-! ## Helper: Rayleigh–Ritz Lower Bound from `lambdaBloch` -/
 
 theorem lambdaBloch_mul_le {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
-    {IsPer : WeakH1C D.Ω → Prop} {e : Fin d → ℝ}
-    (k : ℝ) (φ : WeakH1C D.Ω) (hφ : IsPer φ) :
-    lambdaBloch D C.M C.A tr IsPer e * (∫ x in D.Ω, ‖φ.val x‖ ^ 2) ≤
+    {S₀ : Set (Ed d)} {L : ℝ} {e : Fin d → ℝ} {χ₀ : Ed d → ℝ}
+    (k : ℝ) (φ : WeakH1C D.Ω) (hφ : IsFloquetPeriodic tr S₀ L e χ₀ φ) :
+    lambdaBloch D C.M C.A tr S₀ L e χ₀ * (∫ x in D.Ω, ‖φ.val x‖ ^ 2) ≤
     (∫ x in D.Ω, matNormSqC (C.M x) (covGradShift C.A (fun _ i => k * e i) φ.val φ.grad x)) +
     (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf) := by
   have hnorm_nn : 0 ≤ ∫ x in D.Ω, ‖φ.val x‖ ^ 2 := integral_nonneg fun x => sq_nonneg _
@@ -72,7 +72,7 @@ theorem lambdaBloch_mul_le {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr 
     positivity
   rcases eq_or_lt_of_le hnorm_nn with h0 | hpos
   · rw [← h0, mul_zero]; exact add_nonneg hD_nn hR_nn
-  · have hbdd : BddBelow { r : ℝ | ∃ (k' : ℝ) (ψ : WeakH1C D.Ω), IsPer ψ ∧
+  · have hbdd : BddBelow { r : ℝ | ∃ (k' : ℝ) (ψ : WeakH1C D.Ω), IsFloquetPeriodic tr S₀ L e χ₀ ψ ∧
         0 < ∫ x in D.Ω, ‖ψ.val x‖ ^ 2 ∧
         r = ((∫ x in D.Ω, matNormSqC (C.M x) (covGradShift C.A (fun _ i => k' * e i) ψ.val ψ.grad x)) +
              (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC ψ x‖ ^ 2 ∂D.surf)) /
@@ -89,7 +89,7 @@ theorem lambdaBloch_mul_le {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr 
         have hbp : 0 < D.b x := lt_of_lt_of_le D.b_min_pos hb
         positivity
       exact div_nonneg (add_nonneg h1 h2) hψp.le
-    have hle : lambdaBloch D C.M C.A tr IsPer e ≤
+    have hle : lambdaBloch D C.M C.A tr S₀ L e χ₀ ≤
         ((∫ x in D.Ω, matNormSqC (C.M x) (covGradShift C.A (fun _ i => k * e i) φ.val φ.grad x)) +
          (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) /
         (∫ x in D.Ω, ‖φ.val x‖ ^ 2) :=
@@ -99,18 +99,19 @@ theorem lambdaBloch_mul_le {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr 
 /-! ## Theorem 2(a): Exact Periodic / Long-Wire Magnetic-Field Suppression Law (`T2a`) -/
 
 /-- General constant-stiffness periodic supercurrent ceiling (unifies Theorem 2(a) and
-Theorem 4(b)(i) with zero duplication and 100% unconditionally from Mathlib!). -/
+Theorem 4(b)(i) with concrete magnetic-Floquet periodicity `IsFloquetPeriodic`). -/
 theorem periodic_anisotropic_depairing_bound {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω}
-    {tr : TraceOp D} {IsPer : WeakH1C D.Ω → Prop} {ψ : WeakH1LinfC D.Ω}
-    (hψ : IsWeakPeriodicGLSolution D C tr IsPer ψ)
+    {tr : TraceOp D} {S₀ : Set (Ed d)} {L : ℝ} {e : Fin d → ℝ} {χ₀ : Ed d → ℝ}
+    {ψ : WeakH1LinfC D.Ω}
+    (hψ : IsWeakPeriodicGLSolution D C tr S₀ L e χ₀ ψ)
     {M0 : Matrix (Fin d) (Fin d) ℝ}
     (hM_const : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = M0)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
     (hβ_one : ∀ᵐ x ∂volume.restrict D.Ω, C.β x = 1)
-    {A L : ℝ} (hA : 0 < A) (hL : 0 < L)
+    {A : ℝ} (hA : 0 < A) (hL : 0 < L)
     (hVol : (volume D.Ω).toReal = A * L)
-    {e : Fin d → ℝ} {me : ℝ} (hme_pos : 0 < me) (hme : matNormSqR M0 e = me) :
-    let lam := lambdaBloch D C.M C.A tr IsPer e
+    {me : ℝ} (hme_pos : 0 < me) (hme : matNormSqR M0 e = me) :
+    let lam := lambdaBloch D C.M C.A tr S₀ L e χ₀
     |periodicCurrent D.Ω L e C.M C.A ψ.toWeakH1C| ≤
       (2 / (3 * Real.sqrt 3)) * A * Real.sqrt me * (max (1 - lam) 0) ^ ((3 : ℝ) / 2) ∧
     (1 ≤ lam → periodicCurrent D.Ω L e C.M C.A ψ.toWeakH1C = 0) := by
@@ -132,7 +133,7 @@ theorem periodic_anisotropic_depairing_bound {d : ℕ} {D : GLDomain d} {C : GLC
         have : IsFiniteMeasure (volume.restrict D.Ω) := ⟨by simp [D.vol_ne_top.lt_top]⟩
         exact memLp_const (k * e i)
       have hIDA := lem_masterA_const_one hGL_self ω hω
-      have hRR := lambdaBloch_mul_le (C := C) (tr := tr) (IsPer := IsPer) (e := e) k ψ.toWeakH1C hψ.1
+      have hRR := lambdaBloch_mul_le (C := C) (tr := tr) (S₀ := S₀) (L := L) (e := e) (χ₀ := χ₀) k ψ.toWeakH1C hψ.1
       have hcur : ∫ x in D.Ω, vecDotR (ω x) (supercurrent C.M C.A ψ.val ψ.grad x) =
           q * (s * periodicCurrent D.Ω L e C.M C.A ψ.toWeakH1C) := by
         unfold periodicCurrent
@@ -305,20 +306,21 @@ theorem periodic_anisotropic_depairing_bound {d : ℕ} {D : GLDomain d} {C : GLC
     linarith
 
 /-- **Theorem 2(a) (`thm:magnetic`, eq. (T2a))**: Exact 3D Magnetic-Field Suppression Ceiling.
-Given `TraceOp`, a weak periodic GL solution `ψ` for predicate `IsPer` with `C.M = 1`, `C.α = 1`,
-`C.β = 1` a.e., `0 < A`, `0 < L`, `(volume D.Ω).toReal = A * L`, and unit direction `e`
-(`∑ i, e i ^ 2 = 1`), proves `|I| ≤ (2 / (3√3)) A (max (1 - λ₁^Bloch) 0)^{3/2}` and `I = 0` when
-`1 ≤ λ₁^Bloch` (no `ClassicalSobolevCalculus` required). -/
+Given `TraceOp`, a weak magnetic-Floquet gauge-periodic GL solution `ψ ∈ H¹_{per,χ₀}(Ω)` on a
+channel of length `L > 0` along unit direction `e` with entrance face `S₀`, transition phase `χ₀`,
+`C.M = 1`, `C.α = 1`, `C.β = 1` a.e., `0 < A`, and `(volume D.Ω).toReal = A * L`, proves
+`|I| ≤ (2 / (3√3)) A (max (1 - λ₁^Bloch) 0)^{3/2}` and `I = 0` when `1 ≤ λ₁^Bloch`. -/
 theorem thm_magnetic_a {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω}
-    {tr : TraceOp D} {IsPer : WeakH1C D.Ω → Prop} {ψ : WeakH1LinfC D.Ω}
-    (hψ : IsWeakPeriodicGLSolution D C tr IsPer ψ)
+    {tr : TraceOp D} {S₀ : Set (Ed d)} {L : ℝ} {e : Fin d → ℝ} {χ₀ : Ed d → ℝ}
+    {ψ : WeakH1LinfC D.Ω}
+    (hψ : IsWeakPeriodicGLSolution D C tr S₀ L e χ₀ ψ)
     (hM_one : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = 1)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
     (hβ_one : ∀ᵐ x ∂volume.restrict D.Ω, C.β x = 1)
-    {A L : ℝ} (hA : 0 < A) (hL : 0 < L)
+    {A : ℝ} (hA : 0 < A) (hL : 0 < L)
     (hVol : (volume D.Ω).toReal = A * L)
-    {e : Fin d → ℝ} (he_unit : ∑ i : Fin d, e i ^ 2 = 1) :
-    let lam := lambdaBloch D C.M C.A tr IsPer e
+    (he_unit : ∑ i : Fin d, e i ^ 2 = 1) :
+    let lam := lambdaBloch D C.M C.A tr S₀ L e χ₀
     |periodicCurrent D.Ω L e C.M C.A ψ.toWeakH1C| ≤
       (2 / (3 * Real.sqrt 3)) * A * (max (1 - lam) 0) ^ ((3 : ℝ) / 2) ∧
     (1 ≤ lam → periodicCurrent D.Ω L e C.M C.A ψ.toWeakH1C = 0) := by
@@ -332,15 +334,16 @@ theorem thm_magnetic_a {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω}
 /-- **Corollary 2.1(i) (`cor:hc2hc3`)**: On a transversely magnetic-Bloch quasi-periodic bulk cell
 with `λ₁^Bloch = B / B_{c2}`, Theorem 2(a) yields `|I| ≤ (2/(3√3)) A (1 - B/B_{c2})_+^{3/2}`. -/
 theorem cor_hc2hc3_bulk {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω}
-    {tr : TraceOp D} {IsPer : WeakH1C D.Ω → Prop} {ψ : WeakH1LinfC D.Ω}
-    (hψ : IsWeakPeriodicGLSolution D C tr IsPer ψ)
+    {tr : TraceOp D} {S₀ : Set (Ed d)} {L : ℝ} {e : Fin d → ℝ} {χ₀ : Ed d → ℝ}
+    {ψ : WeakH1LinfC D.Ω}
+    (hψ : IsWeakPeriodicGLSolution D C tr S₀ L e χ₀ ψ)
     (hM_one : ∀ᵐ x ∂volume.restrict D.Ω, C.M x = 1)
     (hα_one : ∀ᵐ x ∂volume.restrict D.Ω, C.α x = 1)
     (hβ_one : ∀ᵐ x ∂volume.restrict D.Ω, C.β x = 1)
-    {A L B Bc2 : ℝ} (hA : 0 < A) (hL : 0 < L)
+    {A B Bc2 : ℝ} (hA : 0 < A) (hL : 0 < L)
     (hVol : (volume D.Ω).toReal = A * L)
-    {e : Fin d → ℝ} (he_unit : ∑ i : Fin d, e i ^ 2 = 1)
-    (hLandau : lambdaBloch D C.M C.A tr IsPer e = B / Bc2) :
+    (he_unit : ∑ i : Fin d, e i ^ 2 = 1)
+    (hLandau : lambdaBloch D C.M C.A tr S₀ L e χ₀ = B / Bc2) :
     |periodicCurrent D.Ω L e C.M C.A ψ.toWeakH1C| ≤
       (2 / (3 * Real.sqrt 3)) * A * (max (1 - B / Bc2) 0) ^ ((3 : ℝ) / 2) := by
   have h := (thm_magnetic_a hψ hM_one hα_one hβ_one hA hL hVol he_unit).1
@@ -616,16 +619,16 @@ Given `TraceOp`, predicate `IsPer`, direction `e`, measurable `L^∞`-bounded fi
 `0 ≤ c_self`), and a nonzero `L²` test function `φ` satisfying `IsPer` (`hNonempty`), proves
 `max (√(λ₁^Bloch(A_ext)) - c_self) 0 ≤ √(λ₁^Bloch(A_ext + A_self))` (no `ClassicalSobolevCalculus`). -/
 theorem cor_selffield_bloch {d : ℕ} {D : GLDomain d} {tr : TraceOp D}
-    {IsPer : WeakH1C D.Ω → Prop} {e : Fin d → ℝ}
+    {S₀ : Set (Ed d)} {L : ℝ} {e : Fin d → ℝ} {χ₀ : Ed d → ℝ}
     {A_ext A_self : Ed d → Fin d → ℝ} {A_ext_bd c_self : ℝ}
     (hAext_bd_nn : 0 ≤ A_ext_bd) (hc_nn : 0 ≤ c_self)
     (hAext_meas : ∀ i, AEStronglyMeasurable (fun x => A_ext x i) (volume.restrict D.Ω))
     (hAext_le : ∀ i, ∀ᵐ x ∂volume.restrict D.Ω, |A_ext x i| ≤ A_ext_bd)
     (hAself_meas : ∀ i, AEStronglyMeasurable (fun x => A_self x i) (volume.restrict D.Ω))
     (hAself_bd : ∀ᵐ x ∂volume.restrict D.Ω, ∑ i : Fin d, A_self x i ^ 2 ≤ c_self ^ 2)
-    (hNonempty : ∃ φ : WeakH1C D.Ω, IsPer φ ∧ 0 < ∫ x in D.Ω, ‖φ.val x‖ ^ 2) :
-    max (Real.sqrt (lambdaBloch D (fun _ => 1) A_ext tr IsPer e) - c_self) 0 ≤
-    Real.sqrt (lambdaBloch D (fun _ => 1) (fun x i => A_ext x i + A_self x i) tr IsPer e) := by
+    (hNonempty : ∃ φ : WeakH1C D.Ω, IsFloquetPeriodic tr S₀ L e χ₀ φ ∧ 0 < ∫ x in D.Ω, ‖φ.val x‖ ^ 2) :
+    max (Real.sqrt (lambdaBloch D (fun _ => 1) A_ext tr S₀ L e χ₀) - c_self) 0 ≤
+    Real.sqrt (lambdaBloch D (fun _ => 1) (fun x i => A_ext x i + A_self x i) tr S₀ L e χ₀) := by
   let M1 : Ed d → Matrix (Fin d) (Fin d) ℝ := fun _ => 1
   let Atot : Ed d → Fin d → ℝ := fun x i => A_ext x i + A_self x i
   have hM1_ell : ∀ x : Ed d, IsSymmetricElliptic (1 : Matrix (Fin d) (Fin d) ℝ) 1 1 := fun _ =>
@@ -636,12 +639,12 @@ theorem cor_selffield_bloch {d : ℕ} {D : GLDomain d} {tr : TraceOp D}
     have h1 : A_self x i ^ 2 ≤ ∑ j : Fin d, A_self x j ^ 2 :=
       Finset.single_le_sum (fun j _ => sq_nonneg (A_self x j)) (Finset.mem_univ i)
     exact abs_le_of_sq_le_sq (le_trans h1 hx) hc_nn
-  have h_le_all : ∀ r ∈ { r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsPer φ ∧
+  have h_le_all : ∀ r ∈ { r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsFloquetPeriodic tr S₀ L e χ₀ φ ∧
       0 < ∫ x in D.Ω, ‖φ.val x‖ ^ 2 ∧
       r = ((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift Atot (fun _ i => k * e i) φ.val φ.grad x)) +
            (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) /
           (∫ x in D.Ω, ‖φ.val x‖ ^ 2) },
-      (max (Real.sqrt (lambdaBloch D M1 A_ext tr IsPer e) - c_self) 0) ^ 2 ≤ r := by
+      (max (Real.sqrt (lambdaBloch D M1 A_ext tr S₀ L e χ₀) - c_self) 0) ^ 2 ≤ r := by
     rintro r ⟨k, φ, hφ_per, hφ_pos, rfl⟩
     let Aext_k : Ed d → Fin d → ℝ := fun x i => A_ext x i + k * e i
     let e_max : ℝ := ∑ i : Fin d, |e i|
@@ -730,31 +733,31 @@ theorem cor_selffield_bloch {d : ℕ} {D : GLDomain d} {tr : TraceOp D}
       A := A_ext, A_bound := A_ext_bd, A_bound_nonneg := hAext_bd_nn,
       A_meas := hAext_meas, A_ae_le := hAext_le
     }
-    have hlam_ext_le : lambdaBloch D M1 A_ext tr IsPer e ≤
+    have hlam_ext_le : lambdaBloch D M1 A_ext tr S₀ L e χ₀ ≤
         ((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift A_ext (fun _ i => k * e i) φ.val φ.grad x)) +
          (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) / N :=
-      (le_div_iff₀ hφ_pos).mpr (lambdaBloch_mul_le (C := Cext0) (IsPer := IsPer) (e := e) k φ hφ_per)
-    have hstep2 : max (Real.sqrt (lambdaBloch D M1 A_ext tr IsPer e) - c_self) 0 ≤
+      (le_div_iff₀ hφ_pos).mpr (lambdaBloch_mul_le (C := Cext0) (S₀ := S₀) (L := L) (e := e) (χ₀ := χ₀) k φ hφ_per)
+    have hstep2 : max (Real.sqrt (lambdaBloch D M1 A_ext tr S₀ L e χ₀) - c_self) 0 ≤
         Real.sqrt (((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift Atot (fun _ i => k * e i) φ.val φ.grad x)) +
           (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) / N) :=
       le_trans (max_le_max (sub_le_sub_right (Real.sqrt_le_sqrt hlam_ext_le) c_self) le_rfl) hstep1
     have hq_nn : 0 ≤ ((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift Atot (fun _ i => k * e i) φ.val φ.grad x)) +
         (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) / N := by
       rw [← hVtot_sq]; positivity
-    calc (max (Real.sqrt (lambdaBloch D M1 A_ext tr IsPer e) - c_self) 0) ^ 2
+    calc (max (Real.sqrt (lambdaBloch D M1 A_ext tr S₀ L e χ₀) - c_self) 0) ^ 2
         ≤ (Real.sqrt (((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift Atot (fun _ i => k * e i) φ.val φ.grad x)) +
             (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) / N)) ^ 2 := by
-          nlinarith [le_max_right (Real.sqrt (lambdaBloch D M1 A_ext tr IsPer e) - c_self) 0, Real.sqrt_nonneg (((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift Atot (fun _ i => k * e i) φ.val φ.grad x)) + (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) / N)]
+          nlinarith [le_max_right (Real.sqrt (lambdaBloch D M1 A_ext tr S₀ L e χ₀) - c_self) 0, Real.sqrt_nonneg (((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift Atot (fun _ i => k * e i) φ.val φ.grad x)) + (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) / N)]
       _ = _ := Real.sq_sqrt hq_nn
   obtain ⟨φ₀, hφ₀_per, hφ₀_pos⟩ := hNonempty
-  have hS_ne : ({ r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsPer φ ∧
+  have hS_ne : ({ r : ℝ | ∃ (k : ℝ) (φ : WeakH1C D.Ω), IsFloquetPeriodic tr S₀ L e χ₀ φ ∧
       0 < ∫ x in D.Ω, ‖φ.val x‖ ^ 2 ∧
       r = ((∫ x in D.Ω, matNormSqC (M1 x) (covGradShift Atot (fun _ i => k * e i) φ.val φ.grad x)) +
            (∫ x in D.Γ_R, (1 / D.b x) * ‖tr.traceC φ x‖ ^ 2 ∂D.surf)) /
           (∫ x in D.Ω, ‖φ.val x‖ ^ 2) }).Nonempty :=
     ⟨_, 0, φ₀, hφ₀_per, hφ₀_pos, rfl⟩
-  have hle_inf : (max (Real.sqrt (lambdaBloch D M1 A_ext tr IsPer e) - c_self) 0) ^ 2 ≤
-      lambdaBloch D M1 Atot tr IsPer e :=
+  have hle_inf : (max (Real.sqrt (lambdaBloch D M1 A_ext tr S₀ L e χ₀) - c_self) 0) ^ 2 ≤
+      lambdaBloch D M1 Atot tr S₀ L e χ₀ :=
     le_csInf hS_ne h_le_all
   rw [← Real.sqrt_sq (le_max_right _ 0)]
   exact Real.sqrt_le_sqrt hle_inf

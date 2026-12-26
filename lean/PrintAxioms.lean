@@ -2,31 +2,24 @@
 -- Author: Dave Goel
 module
 
-import SuperconductorCurrentLaw
+public import RegistrySolution
 
-#check @SuperconductorCurrentLaw.lem_maxp
-#print axioms SuperconductorCurrentLaw.lem_maxp
-#check @SuperconductorCurrentLaw.thm_master_a
-#print axioms SuperconductorCurrentLaw.thm_master_a
-#check @SuperconductorCurrentLaw.thm_master_b
-#print axioms SuperconductorCurrentLaw.thm_master_b
-#check @SuperconductorCurrentLaw.thm_master_b_paramfree
-#print axioms SuperconductorCurrentLaw.thm_master_b_paramfree
-#check @SuperconductorCurrentLaw.thm_master_c
-#print axioms SuperconductorCurrentLaw.thm_master_c
-#check @SuperconductorCurrentLaw.thm_magnetic_a
+/-!
+# Axiom Verification for All 12 Compared Main Theorems
+
+Run `lake env lean PrintAxioms.lean` to verify that every compared theorem depends strictly on
+Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+-/
+
+#print axioms SuperconductorCurrentLaw.thm_master_a_full
+#print axioms SuperconductorCurrentLaw.thm_master_b_full
+#print axioms SuperconductorCurrentLaw.thm_master_c_full
 #print axioms SuperconductorCurrentLaw.thm_magnetic_a
-#check @SuperconductorCurrentLaw.cor_selffield_mix
 #print axioms SuperconductorCurrentLaw.cor_selffield_mix
-#check @SuperconductorCurrentLaw.cor_selffield_bloch
 #print axioms SuperconductorCurrentLaw.cor_selffield_bloch
-#check @SuperconductorCurrentLaw.thm_bends_a
-#print axioms SuperconductorCurrentLaw.thm_bends_a
-#check @SuperconductorCurrentLaw.thm_inhom_a_mu
-#print axioms SuperconductorCurrentLaw.thm_inhom_a_mu
-#check @SuperconductorCurrentLaw.thm_inhom_b_sheet
+#print axioms SuperconductorCurrentLaw.thm_inhom_a_mu_full
 #print axioms SuperconductorCurrentLaw.thm_inhom_b_sheet
-#check @SuperconductorCurrentLaw.thm_inhom_c_barrier
+#print axioms SuperconductorCurrentLaw.thm_inhom_b_wire
 #print axioms SuperconductorCurrentLaw.thm_inhom_c_barrier
-#check @SuperconductorCurrentLaw.thm_ring_a
-#print axioms SuperconductorCurrentLaw.thm_ring_a
+#print axioms SuperconductorCurrentLaw.thm_ring_a_full
+#print axioms SuperconductorCurrentLaw.thm_tdgl_a_genuine

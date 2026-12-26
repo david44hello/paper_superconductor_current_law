@@ -464,4 +464,26 @@ theorem thm_ring_b_nonreciprocity {R f : ℝ} {n_pos n_neg : ℤ}
   have hsq_pos : 0 < (((n_pos + n_neg : ℤ) : ℝ) / 2 - f) ^ 2 := sq_pos_of_ne_zero hk_ne
   nlinarith
 
+/-- **End-to-End Lemma 2 + Theorem 5(a) (`thm_ring_a_full`, eq. (T5a))**:
+On a closed ring (`Γ₀ = Γ₁ = ∅`), inlines `lem_maxp` (with vacuous contact boundary) so
+`‖ψ‖² ≤ M_inf_sq` is proved directly from `α / β ≤ M_inf_sq` a.e. -/
+theorem thm_ring_a_full {d : ℕ} {D : GLDomain d} {C : GLCoeffs d D.Ω} {tr : TraceOp D}
+    {ψ : WeakH1LinfC D.Ω} (hψ : IsWeakGLSolution D C tr ψ)
+    (hClosed : D.Γ₀ = ∅ ∧ D.Γ₁ = ∅)
+    {M_inf_sq : ℝ} (hM0 : 0 ≤ M_inf_sq)
+    (hBulk : ∀ᵐ x ∂volume.restrict D.Ω, C.α x / C.β x ≤ M_inf_sq)
+    (ω : Ed d → Fin d → ℝ) (hω : ∀ i, MemLp (fun x => ω x i) 2 (volume.restrict D.Ω))
+    {s q : ℝ} (hs2 : s ^ 2 = 1) (hq : 0 < q) :
+    let ω_sq : Ed d → Fin d → ℝ := fun x i => (s * q) * ω x i
+    (∀ᵐ x ∂volume.restrict D.Ω, ‖ψ.val x‖ ^ 2 ≤ M_inf_sq) ∧
+    s * ringCurrent D.Ω ω C.M C.A ψ.toWeakH1C ≤
+    (1 / (4 * Real.pi * q)) * ∫ x in D.Ω,
+      phiM M_inf_sq
+        (C.α x - lambdaNeuShift D C.M C.A ω_sq tr + q ^ 2 * matNormSqR (C.M x) (ω x))
+        (C.β x) := by
+  have hBdry : ∀ᵐ x ∂D.surf.restrict (D.Γ₀ ∪ D.Γ₁), ‖tr.traceC ψ.toWeakH1C x‖ ^ 2 ≤ M_inf_sq := by
+    rw [hClosed.1, hClosed.2, Set.empty_union, Measure.restrict_empty]; simp
+  have hψ_le := lem_maxp hψ hM0 hBulk hBdry
+  exact ⟨hψ_le, thm_ring_a hψ hClosed hM0 hψ_le ω hω hs2 hq⟩
+
 end SuperconductorCurrentLaw
